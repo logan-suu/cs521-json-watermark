@@ -1,4 +1,4 @@
-"""Grammar masking and entropy observation, without any watermark bias."""
+"""Grammar-constrained generation with pre-watermark entropy and optional KGW."""
 
 import importlib.metadata
 import platform
@@ -28,12 +28,14 @@ class Generator:
         self.model = AutoModelForCausalLM.from_pretrained(
             model_name, dtype=dtype, attn_implementation="eager", **kwargs).to(device).eval()
         self.tokenizer_data = build_token_enforcer_tokenizer_data(self.tokenizer)
+        self.vocab_size = self.model.config.vocab_size
         self.provenance = {
             "model_id": model_name,
             "requested_revision": revision,
             "resolved_revision": getattr(self.model.config, "_commit_hash", None),
             "tokenizer_id": self.tokenizer.name_or_path,
             "device": device, "dtype": str(dtype),
+            "model_vocab_size": self.vocab_size,
             "python_version": platform.python_version(),
             "packages": {p: importlib.metadata.version(p) for p in
                          ("torch", "transformers", "lm-format-enforcer", "jsonschema", "huggingface-hub",
@@ -46,9 +48,10 @@ class Generator:
         elif self.device == "mps":
             self.torch.mps.synchronize()
 
-    def generate(self, messages, schema, seed):
+    def generate(self, messages, schema, seed, watermark=None):
         from transformers import GenerationConfig, LogitsProcessor, LogitsProcessorList, set_seed
         from .grammar import constrained_prefix
+        from .sampling import sampling_step
 
         torch = self.torch
         set_seed(seed)
@@ -60,20 +63,10 @@ class Generator:
 
         class GrammarAndEntropy(LogitsProcessor):
             def __call__(self, input_ids, scores):
-                if scores.shape[0] != 1:
-                    raise ValueError("Pilot supports single-sequence generation only")
                 allowed = prefix_fn(0, input_ids[0])
-                masked = torch.full_like(scores, float("-inf"))
-                masked[0, allowed] = scores[0, allowed]
-                finite = torch.isfinite(masked[0])
-                if not finite.any():
-                    raise ValueError("No finite continuation: grammar allows {} tokens; raw finite logits={}".format(
-                        len(allowed), int(torch.isfinite(scores).sum().item())))
-                # Temperature is the only sampling transformation in this pilot:
-                # top-k/top-p truncation are explicitly disabled below.
-                logp = torch.log_softmax(masked[0].float() / temperature, dim=-1)
-                entropy = -(logp[finite].exp() * logp[finite]).sum().item()
-                trace.append({"entropy_nats": entropy, "allowed_token_count": int(finite.sum().item())})
+                masked, step = sampling_step(scores, allowed, temperature,
+                                             int(input_ids[0, -1].item()), watermark)
+                trace.append(step)
                 return masked
 
         eos = self.tokenizer.eos_token_id
@@ -97,9 +90,11 @@ class Generator:
             raise RuntimeError("Token trace length does not match generated tokens")
         for step, token_id in zip(trace, generated):
             step["token_id"] = token_id
+            if watermark is not None:
+                step["is_green"] = watermark.is_green(step["previous_token_id"], token_id)
         text_trace = trace[:-1] if ended else trace
         count = len(text_trace)
-        return {
+        result = {
             "output_text": self.tokenizer.decode(text_tokens, skip_special_tokens=False,
                                                    clean_up_tokenization_spaces=False),
             "token_ids": text_tokens, "generated_token_ids": generated,
@@ -110,6 +105,13 @@ class Generator:
                 "mean_nats": sum(t["entropy_nats"] for t in text_trace) / count if count else None,
                 "singleton_support_fraction": sum(t["allowed_token_count"] == 1 for t in text_trace) / count
                 if count else None,
-                "definition": "after grammar mask and temperature; before sampling; excludes EOS",
+                "definition": "after grammar mask and temperature; before watermark bias; excludes EOS",
             },
         }
+        if watermark is not None:
+            result["watermark_diagnostic"] = watermark.token_diagnostic(text_tokens)
+            result["watermark_summary"] = {
+                "bias_applied_fraction": sum(t["watermark_bias_applied"] for t in text_trace) / count if count else None,
+                "effective_bias_fraction": sum(t["watermark_effective"] for t in text_trace) / count if count else None,
+            }
+        return result

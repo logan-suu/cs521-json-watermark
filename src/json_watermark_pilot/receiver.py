@@ -12,9 +12,10 @@ from jsonschema import Draft202012Validator
 
 from .audit import strict_json
 from .data import digest, load_data
+from .watermark import KGW, PILOT_KEY
 
 
-def verify_run(project_root, run_dir, require_all_correct=False):
+def verify_run(project_root, run_dir, require_all_correct=False, watermark_key=PILOT_KEY):
     root = Path(project_root).resolve()
     run = Path(run_dir)
     run = (root / run).resolve() if not run.is_absolute() else run.resolve()
@@ -34,6 +35,14 @@ def verify_run(project_root, run_dir, require_all_correct=False):
     def check(condition, message):
         if not condition:
             errors.append(message)
+
+    watermark = None
+    if config["method"] == "kgw":
+        watermark = KGW.from_descriptor(manifest["watermark"], watermark_key)
+        for name in ("partition_version", "gamma", "delta", "key_id"):
+            check(config["watermark"][name] == watermark.descriptor[name], "Watermark configuration mismatch: " + name)
+        check(config["key_id"] == watermark.descriptor["key_id"], "Watermark key_id mismatch")
+        check(manifest["runtime"]["model_vocab_size"] == watermark.vocab_size, "Watermark vocabulary mismatch")
 
     check(handoff.get("run_id") == run.name, "handoff run_id does not match directory")
     check(bool(expected_ids), "No planned samples")
@@ -101,6 +110,27 @@ def verify_run(project_root, run_dir, require_all_correct=False):
         check(all(math.isfinite(step["entropy_nats"]) and step["entropy_nats"] >= -1e-6
                   and step["allowed_token_count"] >= 1 for step in trace), sid + ": invalid entropy/support values")
         text_trace = trace[:-1] if eos else trace
+        if watermark is not None:
+            check(row.get("watermark_diagnostic") == watermark.token_diagnostic(tokens),
+                  sid + ": watermark diagnostic mismatch")
+            for index, step in enumerate(trace):
+                previous = step["previous_token_id"]
+                if index:
+                    check(previous == generated[index - 1], sid + ": watermark context mismatch")
+                check(step["is_green"] is watermark.is_green(previous, step["token_id"]),
+                      sid + ": watermark green-list mismatch")
+                support, green = step["allowed_token_count"], step["allowed_green_count"]
+                check(0 <= green <= support and 0 <= step["green_probability_before_bias"] <= 1.000001,
+                      sid + ": invalid watermark support/probability")
+                check(step["watermark_bias_applied"] is bool(green and watermark.delta > 0),
+                      sid + ": watermark bias flag mismatch")
+                check(step["watermark_effective"] is bool(0 < green < support and watermark.delta > 0),
+                      sid + ": watermark effective flag mismatch")
+            if text_trace:
+                for field, flag in (("bias_applied_fraction", "watermark_bias_applied"),
+                                    ("effective_bias_fraction", "watermark_effective")):
+                    check(math.isclose(row["watermark_summary"][field], sum(t[flag] for t in text_trace) / len(text_trace)),
+                          sid + ": watermark summary mismatch")
         if text_trace:
             mean = sum(step["entropy_nats"] for step in text_trace) / len(text_trace)
             check(math.isclose(row["entropy_summary"]["mean_nats"], mean, rel_tol=1e-6, abs_tol=1e-8),
