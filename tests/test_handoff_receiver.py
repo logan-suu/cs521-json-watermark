@@ -1,0 +1,99 @@
+import hashlib
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from json_watermark_pilot.data import PROJECT_ROOT
+from json_watermark_pilot.receiver import verify_run, write_report
+
+
+class ReceiverChecks(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        shutil.copytree(PROJECT_ROOT / 'data', self.root / 'data')
+        self.run = self.root / 'runs/pilot-no-watermark-seed42'
+        shutil.copytree(PROJECT_ROOT / 'runs/pilot-no-watermark-seed42', self.run)
+
+    def rows(self):
+        return [json.loads(line) for line in (self.run / 'results.jsonl').read_text().splitlines()]
+
+    def save_rows(self, rows):
+        (self.run / 'results.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+
+    def refresh_hashes(self):
+        path = self.run / 'handoff.json'
+        handoff = json.loads(path.read_text())
+        for name in handoff['sha256']:
+            handoff['sha256'][name] = hashlib.sha256((self.root / name).read_bytes()).hexdigest()
+        path.write_text(json.dumps(handoff))
+
+    def test_real_published_pilot_recomputes_scores_and_preserves_artifacts(self):
+        before = (self.run / 'results.jsonl').read_bytes()
+        report = verify_run(self.root, self.run, require_all_correct=True)
+        self.assertTrue(report['passed'], report['errors'])
+        self.assertEqual(report['metrics']['reference_exact_match_count'], 20)
+        self.assertEqual(report['human_acceptance'], 'pending_receiver_confirmation')
+        write_report(report, self.root / 'reports/receiver')
+        self.assertEqual((self.run / 'results.jsonl').read_bytes(), before)
+        self.assertTrue((self.root / 'reports/receiver/REPORT.md').is_file())
+
+    def test_file_tampering_is_detected(self):
+        path = self.run / 'environment-freeze.txt'
+        path.write_text(path.read_text() + '\nchanged\n')
+        report = verify_run(self.root, self.run)
+        self.assertFalse(report['passed'])
+        self.assertTrue(any('checksum mismatch' in e for e in report['errors']))
+
+    def test_cached_claim_is_not_treated_as_a_recomputed_result(self):
+        rows = self.rows()
+        rows[0]['reference_exact_match'] = False
+        self.save_rows(rows)
+        self.refresh_hashes()
+        report = verify_run(self.root, self.run)
+        self.assertEqual(report['metrics']['reference_exact_match_count'], 20)
+        self.assertFalse(report['integrity_passed'])
+        self.assertTrue(any('recorded flag disagrees' in e for e in report['errors']))
+
+    def test_wrong_answer_is_reported_separately_from_integrity(self):
+        rows = self.rows()
+        wrong = json.loads(rows[0]['output_text'])
+        wrong['status'] = 'shipped'
+        rows[0].update(output_text=json.dumps(wrong), parsed_output=wrong, reference_exact_match=False)
+        self.save_rows(rows)
+        summary = json.loads((self.run / 'summary.json').read_text())
+        summary['reference_exact_match_count'] = 19
+        (self.run / 'summary.json').write_text(json.dumps(summary))
+        self.refresh_hashes()
+        report = verify_run(self.root, self.run, require_all_correct=True)
+        self.assertTrue(report['integrity_passed'], report['errors'])
+        self.assertEqual(report['metrics']['reference_exact_match_count'], 19)
+        self.assertFalse(report['passed'])
+        self.assertTrue(verify_run(self.root, self.run)['passed'])
+
+    def test_duplicate_samples_and_broken_token_logs_are_detected(self):
+        rows = self.rows()
+        rows[-1] = rows[0]
+        rows[1]['token_trace'][0]['token_id'] += 1
+        self.save_rows(rows)
+        self.refresh_hashes()
+        report = verify_run(self.root, self.run)
+        self.assertFalse(report['passed'])
+        self.assertTrue(any('Duplicate result' in e for e in report['errors']))
+        self.assertTrue(any('token trace mismatch' in e for e in report['errors']))
+
+    def test_checksum_paths_cannot_escape_the_project(self):
+        path = self.run / 'handoff.json'
+        handoff = json.loads(path.read_text())
+        handoff['sha256']['../outside'] = 'unused'
+        path.write_text(json.dumps(handoff))
+        report = verify_run(self.root, self.run)
+        self.assertFalse(report['passed'])
+        self.assertTrue(any('escapes project' in e for e in report['errors']))
+
+
+if __name__ == '__main__':
+    unittest.main()

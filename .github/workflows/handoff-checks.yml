@@ -1,0 +1,44 @@
+name: Handoff checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  receiver-checks:
+    name: Offline handoff checks (no model)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install lightweight review dependency
+        run: python -m pip install -r requirements-review.txt
+      - name: Test data and receiver checks
+        run: python -m unittest discover -s tests -p 'test_handoff*.py' -v
+      - name: Recompute pilot handoff checks
+        if: ${{ !cancelled() }}
+        run: python -m json_watermark_pilot verify --run runs/pilot-no-watermark-seed42 --report-dir reports/pilot-no-watermark-seed42 --require-all-correct
+      - name: Show receiver report in workflow summary
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f reports/pilot-no-watermark-seed42/REPORT.md ]; then
+            cat reports/pilot-no-watermark-seed42/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Save receiver report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: handoff-report-${{ github.sha }}
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14

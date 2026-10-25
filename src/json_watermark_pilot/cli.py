@@ -114,6 +114,10 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     prep = commands.add_parser("prepare", help="Create two fixed schemas and 20 pilot inputs")
     prep.add_argument("--data-dir", type=Path, default=PROJECT_ROOT / "data")
+    verify = commands.add_parser("verify", help="Verify a published handoff without loading a model")
+    verify.add_argument("--run", type=Path, required=True)
+    verify.add_argument("--report-dir", type=Path)
+    verify.add_argument("--require-all-correct", action="store_true", help="Require 100%% correctness for pilot acceptance")
     generate = commands.add_parser("run", help="Generate and log unwatermarked constrained JSON")
     generate.add_argument("--data-dir", type=Path, default=PROJECT_ROOT / "data")
     generate.add_argument("--output-dir", type=Path, default=PROJECT_ROOT / "outputs" / "pilot-seed42")
@@ -128,5 +132,21 @@ def main():
     args = parser.parse_args()
     if args.command == "prepare":
         print("Prepared {} pilot inputs in {}".format(prepare(args.data_dir), args.data_dir))
+    elif args.command == "verify":
+        from .receiver import verify_run, write_report
+
+        run_dir = args.run.resolve()
+        output = args.report_dir or PROJECT_ROOT / "reports" / run_dir.name
+        if output.resolve().is_relative_to(run_dir):
+            parser.error("Reports must be outside the immutable run directory")
+        try:
+            report = verify_run(PROJECT_ROOT, run_dir, args.require_all_correct)
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            report = {"run_id": run_dir.name, "passed": False, "errors": [str(exc)], "metrics": {},
+                      "human_acceptance": "pending_receiver_confirmation"}
+        write_report(report, output)
+        print("{}: {} — report: {}".format(run_dir.name, "PASS" if report["passed"] else "FAIL", output))
+        if not report["passed"]:
+            raise SystemExit(1)
     else:
         run(args)

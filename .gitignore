@@ -1,6 +1,8 @@
 .venv/
+.venv-review/
 .cache/
 outputs/
+reports/
 __pycache__/
 *.pyc
 *.egg-info/

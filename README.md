@@ -9,6 +9,8 @@
 - [Google Docs：完整 Scope、实验规则与双人分工](https://docs.google.com/document/d/1e4QaFRrZUhxy1eXmLjob3UcY-0oss8w9QlDTrXnkP30)。在线讨论版本。
 - [完整 Scope 的仓库快照](docs/PROJECT_SCOPE.md)。便于仓库成员直接阅读，包含 Google 文档全部正文；范围调整后手动同步。
 - [CONTRIBUTING.md：协作与发布细则](CONTRIBUTING.md)。README 提供完整协作概览，该文件保留操作细节。
+- [交接通知、测试与接收操作指南](docs/HANDOFF_WORKFLOW.md)：如何开交接 Issue、订阅通知、查看 Actions 和独立验收。
+- [当前 A → B 交接单](docs/handoffs/pilot-no-watermark-seed42.md)：这次交付了什么、B 如何验收、需要回传什么。
 - [运行记录索引](runs/README.md)与首轮 [pilot-no-watermark-seed42](runs/pilot-no-watermark-seed42/)。读取结果无需下载模型权重。
 - [当前 pilot 输入与参考答案](data/pilot.jsonl)、[schema](data/schemas/)。
 
@@ -61,7 +63,35 @@
 4. **生成和评测可以并行。** B 先用固定样例开发评分和检测，随后离线读取 A 的结果；共享 GPU 时由 A 管理生成队列。
 5. **问题精确定位。** B 回报运行编号、样本编号、方法、种子、实际现象与预期；A 修复后交一个小批次复核。
 
-目前的运行记录较小，随 Git 共享。未来的大型结果可存入共享存储，仓库保留位置、配置及文件校验值。当前没有自动同步 Google 文档、自动发布运行记录或自动验收命令；这些步骤按文档执行。
+目前的运行记录较小，随 Git 共享。未来的大型结果可存入共享存储，仓库保留位置、配置及文件校验值。Google 文档同步与运行记录发布仍按文档手动进行；交接自动验收已提供命令，并接入 GitHub Actions。
+
+## 如何通知对方、查看测试、确认接收
+
+**一次交付对应一个交接 Issue；检查结果看 Actions；接收结论由接收方回复。**
+
+| 要做什么 | 在哪里操作 |
+| --- | --- |
+| 告诉对方交付了什么 | Issues → New issue → 双人项目交接；填运行编号、提交、文件链接、验收命令和预期结果 |
+| 让对方持续看到更新 | 把接收方设为 assignee，双方 Subscribe 该 Issue；通知遵循各自 GitHub 设置 |
+| 查看自动测试 | Actions → Handoff checks → 对应提交；PR 中也可点 Checks |
+| 查看结果报告 | 该次运行的 Summary；Artifacts 可下载 REPORT.md／report.json，当前保留 14 天 |
+| 表示收到与接收 | 接收方先回复“已收到”，验收后回复报告和接收／退回结论；通过后关闭 Issue |
+| B 向 A 交付数据／评测 | 同一表单选择 B → A，附数据版本或输入 run_id、复现命令与结果 |
+
+接收方可独立运行验收，不需要安装生成模型：
+
+```bash
+# 首次准备（仓库根目录）
+uv --cache-dir .cache/uv venv --python 3.11 .venv-review
+uv --cache-dir .cache/uv pip install --python .venv-review/bin/python -r requirements-review.txt
+
+# 当前 pilot 的验收入口
+PYTHONPATH=src .venv-review/bin/python -m json_watermark_pilot verify --run runs/pilot-no-watermark-seed42 --require-all-correct
+```
+
+报告生成到 `reports/pilot-no-watermark-seed42/REPORT.md` 和 `report.json`。程序从原始文本及参考答案重新计算分数，核对指纹、覆盖和日志结构；不加载 tokenizer，不重算 token 解码或模型概率。`--require-all-correct` 要求当前 pilot 全部答对，正式实验可省略该选项并单独报告正确率。CI 执行轻量接收端检查，不在云端重跑模型生成。
+
+**ready、自动检查 PASS、人工接收是三个不同状态。** 自动检查不会代替 B 确认接收，也不会代任何人发布交接通知。完整步骤和回复模板见[操作指南](docs/HANDOFF_WORKFLOW.md)。
 
 ## 什么时候交接、交接什么
 

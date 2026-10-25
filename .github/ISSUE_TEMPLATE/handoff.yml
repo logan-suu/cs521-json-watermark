@@ -1,0 +1,58 @@
+name: 双人项目交接
+description: 说明交付内容、版本、验收入口，供接收方回报结果。
+title: "[交接] <运行编号或数据版本>"
+body:
+  - type: markdown
+    attributes:
+      value: "发起方填写交付信息；接收方在本 Issue 回复收到、测试报告和接收／退回结论。自动检查通过不等于人工接收。"
+  - type: dropdown
+    id: direction
+    attributes:
+      label: 交接方向
+      options:
+        - A → B：生成结果／方法
+        - B → A：数据／评测结果
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 运行编号、数据版本及提交 SHA
+      placeholder: pilot-no-watermark-seed42，commit SHA
+    validations:
+      required: true
+  - type: input
+    id: receiver
+    attributes:
+      label: 接收方 GitHub 用户名
+      description: 发布后指定接收方为 assignee，并由双方订阅此 Issue。
+    validations:
+      required: true
+  - type: textarea
+    id: contents
+    attributes:
+      label: 本次交付与范围
+      description: 列出文件链接、变更、数量、配置及已知限制。
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: 如何验收
+      description: 写出验收命令、Actions 链接、报告位置与预期结果。
+      value: |
+        命令：python -m json_watermark_pilot verify --run runs/<run_id>
+        Actions：
+        报告：reports/<run_id>/REPORT.md
+        预期／接收标准：
+    validations:
+      required: true
+  - type: textarea
+    id: progress
+    attributes:
+      label: 交接状态（由对应负责人更新）
+      value: |
+        - [ ] 发起方：已交付并附版本／链接
+        - [ ] 接收方：已收到，开始验收
+        - [ ] 接收方：已回复测试报告及接收／退回结论
+        人工接收通过后关闭 Issue；需要修改时保持打开并记录新版本。

@@ -1,0 +1,2 @@
+# Receiver-side checks only; no model, PyTorch or Transformers required.
+jsonschema==4.25.1
