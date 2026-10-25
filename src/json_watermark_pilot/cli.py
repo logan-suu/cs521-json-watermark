@@ -1,13 +1,15 @@
 import argparse
 import hashlib
+import importlib.metadata
 import json
 import math
 import os
+import subprocess
 from pathlib import Path
 from datetime import datetime, timezone
 
 from .audit import check_existing, summarize, validate_output
-from .data import PROJECT_ROOT, build_messages, digest, load_data, prepare, read_jsonl
+from .data import PROJECT_ROOT, build_messages, digest, load_data, prepare, read_jsonl, schema_key
 from .watermark import KGW, PARTITION_VERSION, PILOT_KEY
 
 
@@ -26,15 +28,25 @@ def run(args):
         raise ValueError("Require 0 < gamma < 1 and a finite, nonnegative delta")
     if not args.watermark_key:
         raise ValueError("Watermark key must not be empty")
+    if args.method == "entropy_kgw":
+        if args.entropy_threshold is None or not math.isfinite(args.entropy_threshold) or args.entropy_threshold < 0:
+            raise ValueError("entropy_kgw requires an explicit finite --entropy-threshold >= 0")
+    elif args.entropy_threshold is not None:
+        raise ValueError("--entropy-threshold is only used with entropy_kgw")
     watermark_config = ({"partition_version": PARTITION_VERSION, "gamma": args.gamma, "delta": args.delta,
                          "key_id": hashlib.sha256(args.watermark_key.encode()).hexdigest()}
-                        if args.method == "kgw" else None)
+                        if args.method in ("kgw", "entropy_kgw") else None)
     if args.output_dir is None:
-        args.output_dir = PROJECT_ROOT / "outputs" / ("pilot-{}-v02-seed{}".format(args.method, args.seed))
+        args.output_dir = PROJECT_ROOT / "outputs" / ("pilot-{}-v03-seed{}".format(args.method, args.seed))
+    data_dir = args.data_dir.resolve()
+    if not data_dir.is_relative_to(PROJECT_ROOT):
+        raise ValueError("Data directory must be inside the project for reproducible handoff")
     schemas, samples = load_data(args.data_dir)
     samples = samples[:args.limit]
     config = {
-        "pipeline_version": "0.2.0", "method": args.method,
+        "pipeline_version": "0.3.0", "method": args.method,
+        "data_directory": str(data_dir.relative_to(PROJECT_ROOT)),
+        "scoring_contract": "exact-or-enum-alias-v1", "entropy_threshold": args.entropy_threshold,
         "source_sha256": digest({p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                  for p in sorted(Path(__file__).parent.glob("*.py"))}),
         "key_id": watermark_config["key_id"] if watermark_config else None,
@@ -59,6 +71,7 @@ def run(args):
         if result_path.exists():
             raise ValueError("Results exist without a manifest; inspect them instead of overwriting")
         manifest = {"config_id": config_id, "config": config,
+                    "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=PROJECT_ROOT, text=True).strip(),
                     "created_at": datetime.now(timezone.utc).isoformat()}
         write_json(manifest_path, manifest)
     records = read_jsonl(result_path)
@@ -91,40 +104,47 @@ def run(args):
     else:
         manifest["runtime"] = generator.provenance
         write_json(manifest_path, manifest)
+    freeze = args.output_dir / "environment-freeze.txt"
+    if not freeze.exists():
+        packages = sorted({d.metadata["Name"].lower(): d.version for d in importlib.metadata.distributions()
+                           if d.metadata["Name"].lower() != "json-watermark-pilot"}.items())
+        freeze.write_text("# Actual generation environment; Python {}\n".format(generator.provenance["python_version"]) +
+                          "\n".join(name + "==" + version for name, version in packages) + "\n-e .\n")
 
     # Warmup is explicitly excluded from recorded per-sample generation latency.
     warm = pending[0]
     print("Warming up generation and grammar caches", flush=True)
-    generator.generate(build_messages(warm, schemas[warm["schema_family"]]),
-                       schemas[warm["schema_family"]], args.seed, watermark)
+    generator.generate(build_messages(warm, schemas[schema_key(warm)]),
+                       schemas[schema_key(warm)], args.seed, watermark, args.entropy_threshold)
     for sample in pending:
-        schema = schemas[sample["schema_family"]]
-        record = {"format_version": 1, "config_id": config_id, "sample_id": sample["sample_id"],
+        schema = schemas[schema_key(sample)]
+        record = {"format_version": 2, "config_id": config_id, "sample_id": sample["sample_id"],
                   "schema_family": sample["schema_family"], "constraint_level": sample["constraint_level"],
                   "split": sample["split"], "method": args.method, "seed": args.seed,
                   "key_id": config["key_id"], "model_id": args.model,
                   "model_revision": generator.provenance["resolved_revision"],
                   "tokenizer_id": generator.provenance["tokenizer_id"],
                   "created_at": datetime.now(timezone.utc).isoformat()}
+        record.update({field: sample[field] for field in ("input_id", "schema_id") if field in sample})
         error = None
         try:
-            record.update(generator.generate(build_messages(sample, schema), schema, args.seed, watermark))
-            record.update(validate_output(record["output_text"], schema, sample["reference"]))
+            record.update(generator.generate(build_messages(sample, schema), schema, args.seed, watermark, args.entropy_threshold))
+            record.update(validate_output(record["output_text"], schema, sample["reference"], sample.get("scoring")))
             record["status"] = ("truncated" if record["finish_reason"] == "length" else
                                 "invalid_json" if not record["json_valid"] else
                                 "schema_invalid" if not record["schema_valid"] else "ok")
         except Exception as exc:
             error = exc
-            record.update(status="generation_error", error_type=type(exc).__name__, error_message=str(exc))
+            record.update(status="generation_error", semantic_correct=False, error_type=type(exc).__name__, error_message=str(exc))
         with result_path.open("a", encoding="utf-8") as output:
             output.write(json.dumps(record, ensure_ascii=False) + "\n")
             output.flush()
             os.fsync(output.fileno())
         records.append(record)
         write_json(args.output_dir / "summary.json", summarize(records, len(samples)))
-        print("[{}/{}] {} status={} exact={} tokens={}".format(
+        print("[{}/{}] {} status={} semantic={} exact={} tokens={}".format(
             len(records), len(samples), sample["sample_id"], record["status"],
-            record.get("reference_exact_match"), record.get("num_tokens")), flush=True)
+            record.get("semantic_correct"), record.get("reference_exact_match"), record.get("num_tokens")), flush=True)
         if error is not None:
             raise RuntimeError("Generation failed; the failure record was saved. Inspect before restarting.") from error
     print(json.dumps(summarize(records, len(samples)), ensure_ascii=False, indent=2))
@@ -135,6 +155,8 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     prep = commands.add_parser("prepare", help="Create two fixed schemas and 20 pilot inputs")
     prep.add_argument("--data-dir", type=Path, default=PROJECT_ROOT / "data")
+    dev = commands.add_parser("prepare-development", help="Create 10 development inputs with 3 alias constraints")
+    dev.add_argument("--data-dir", type=Path, default=PROJECT_ROOT / "data/development-v1")
     verify = commands.add_parser("verify", help="Verify a published handoff without loading a model")
     verify.add_argument("--run", type=Path, required=True)
     verify.add_argument("--report-dir", type=Path)
@@ -151,13 +173,17 @@ def main():
     generate.add_argument("--limit", type=int, default=20)
     generate.add_argument("--temperature", type=float, default=0.8)
     generate.add_argument("--max-new-tokens", type=int, default=128)
-    generate.add_argument("--method", choices=["no_watermark", "kgw"], default="no_watermark")
+    generate.add_argument("--method", choices=["no_watermark", "kgw", "entropy_kgw"], default="no_watermark")
+    generate.add_argument("--entropy-threshold", type=float, help="Pre-bias entropy threshold in nats; required for entropy_kgw")
     generate.add_argument("--gamma", type=float, default=0.25)
     generate.add_argument("--delta", type=float, default=2.0, help="KGW bias on raw logits, before temperature")
     generate.add_argument("--watermark-key", default=PILOT_KEY, help="Default is a public pilot key, not a private deployment key")
     args = parser.parse_args()
     if args.command == "prepare":
         print("Prepared {} pilot inputs in {}".format(prepare(args.data_dir), args.data_dir))
+    elif args.command == "prepare-development":
+        from .development import prepare_development
+        print("Prepared {} development prompt-schema pairs in {}".format(prepare_development(args.data_dir), args.data_dir))
     elif args.command == "verify":
         from .receiver import verify_run, write_report
 

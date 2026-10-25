@@ -48,7 +48,7 @@ class Generator:
         elif self.device == "mps":
             self.torch.mps.synchronize()
 
-    def generate(self, messages, schema, seed, watermark=None):
+    def generate(self, messages, schema, seed, watermark=None, entropy_threshold=None):
         from transformers import GenerationConfig, LogitsProcessor, LogitsProcessorList, set_seed
         from .grammar import constrained_prefix
         from .sampling import sampling_step
@@ -65,7 +65,7 @@ class Generator:
             def __call__(self, input_ids, scores):
                 allowed = prefix_fn(0, input_ids[0])
                 masked, step = sampling_step(scores, allowed, temperature,
-                                             int(input_ids[0, -1].item()), watermark)
+                                             int(input_ids[0, -1].item()), watermark, entropy_threshold)
                 trace.append(step)
                 return masked
 
@@ -111,6 +111,7 @@ class Generator:
         if watermark is not None:
             result["watermark_diagnostic"] = watermark.token_diagnostic(text_tokens)
             result["watermark_summary"] = {
+                "gate_open_fraction": sum(t["watermark_gate_open"] for t in text_trace) / count if count else None,
                 "bias_applied_fraction": sum(t["watermark_bias_applied"] for t in text_trace) / count if count else None,
                 "effective_bias_fraction": sum(t["watermark_effective"] for t in text_trace) / count if count else None,
             }

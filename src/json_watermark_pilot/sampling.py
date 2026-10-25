@@ -1,9 +1,12 @@
 """Grammar masking, pre-watermark entropy and optional KGW raw-logit bias."""
 
 
-def sampling_step(scores, allowed, temperature, previous_token_id, watermark=None):
+def sampling_step(scores, allowed, temperature, previous_token_id, watermark=None, entropy_threshold=None):
+    import math
     import torch
 
+    if entropy_threshold is not None and (not math.isfinite(entropy_threshold) or entropy_threshold < 0):
+        raise ValueError("Entropy threshold must be finite and nonnegative")
     if scores.ndim != 2 or scores.shape[0] != 1:
         raise ValueError("Only single-sequence generation is supported")
     masked = torch.full_like(scores, float("-inf"))
@@ -21,10 +24,13 @@ def sampling_step(scores, allowed, temperature, previous_token_id, watermark=Non
         allowed_green = [token for token in allowed if token in green]
         green_count = int(finite[allowed_green].sum().item()) if allowed_green else 0
         green_mass = float(logp[allowed_green].exp().sum().item()) if allowed_green else 0.0
+        gate_open = entropy_threshold is None or entropy > entropy_threshold
         # -inf remains -inf: the watermark never restores a grammar-illegal token.
-        masked[0, allowed_green] += watermark.delta
+        if gate_open:
+            masked[0, allowed_green] += watermark.delta
         step.update(previous_token_id=previous_token_id, allowed_green_count=green_count,
                     green_probability_before_bias=green_mass,
-                    watermark_bias_applied=bool(green_count and watermark.delta > 0),
-                    watermark_effective=bool(0 < green_count < step["allowed_token_count"] and watermark.delta > 0))
+                    watermark_gate_open=gate_open,
+                    watermark_bias_applied=bool(gate_open and green_count and watermark.delta > 0),
+                    watermark_effective=bool(gate_open and 0 < green_count < step["allowed_token_count"] and watermark.delta > 0))
     return masked, step

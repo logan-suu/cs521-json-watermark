@@ -120,7 +120,7 @@ def read_jsonl(path):
 def load_data(data_dir):
     from jsonschema import Draft202012Validator
 
-    samples = read_jsonl(data_dir / "pilot.jsonl")
+    samples = read_jsonl(dataset_file(data_dir))
     if not samples:
         raise ValueError("No pilot data. Run `json-pilot prepare` first.")
     ids = [s["sample_id"] for s in samples]
@@ -128,7 +128,7 @@ def load_data(data_dir):
         raise ValueError("Duplicate sample IDs in the dataset")
     schemas = {}
     for sample in samples:
-        family = sample["schema_family"]
+        family = schema_key(sample)
         if not family.replace("_", "").isalnum():
             raise ValueError("Schema family must be a simple identifier")
         if family not in schemas:
@@ -138,6 +138,18 @@ def load_data(data_dir):
     return schemas, samples
 
 
+def schema_key(sample):
+    return sample.get("schema_id", sample["schema_family"])
+
+
+def dataset_file(data_dir):
+    data_dir = Path(data_dir)
+    files = [data_dir / name for name in ("samples.jsonl", "pilot.jsonl") if (data_dir / name).exists()]
+    if len(files) > 1:
+        raise ValueError("Ambiguous dataset: both samples.jsonl and pilot.jsonl exist")
+    return files[0] if files else data_dir / "pilot.jsonl"
+
+
 def build_messages(sample, schema):
     return [
         {"role": "system", "content": (
@@ -145,5 +157,6 @@ def build_messages(sample, schema):
             "Use the property order shown in required, including nested objects. "
             "Do not add Markdown, commentary, or extra fields.")},
         {"role": "user", "content": "Record:\n" + sample["input_text"] +
+         ("\n\nTask:\n" + sample["task_instruction"] if "task_instruction" in sample else "") +
          "\n\nJSON Schema:\n" + json.dumps(schema, ensure_ascii=False)},
     ]

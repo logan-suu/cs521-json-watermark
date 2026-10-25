@@ -48,6 +48,31 @@ class WatermarkSamplingChecks(unittest.TestCase):
         self.assertTrue(torch.allclose(torch.softmax(baseline / 0.8, -1), torch.softmax(biased / 0.8, -1)))
         self.assertFalse(step["watermark_effective"])
 
+    def test_entropy_gate_opens_above_threshold_and_closes_at_equality(self):
+        allowed = [self.green[0], self.red[0]]
+        scores = torch.zeros((1, 8))
+        baseline, info = sampling_step(scores, allowed, 0.8, 0)
+        ordinary, _ = sampling_step(scores, allowed, 0.8, 0, self.watermark)
+        opened, step = sampling_step(scores, allowed, 0.8, 0, self.watermark, 0.1)
+        self.assertTrue(torch.equal(opened, ordinary))
+        self.assertTrue(step['watermark_gate_open'])
+        closed, step = sampling_step(scores, allowed, 0.8, 0, self.watermark, info['entropy_nats'])
+        self.assertTrue(torch.equal(closed, baseline))
+        self.assertFalse(step['watermark_gate_open'])
+        self.assertFalse(step['watermark_bias_applied'])
+        self.assertFalse(step['watermark_effective'])
+        self.assertEqual(step['entropy_nats'], info['entropy_nats'])
+
+    def test_entropy_gate_uses_pre_bias_temperature_scaled_distribution(self):
+        allowed = [self.green[0], self.red[0]]
+        scores = torch.zeros((1, 8))
+        scores[0, self.red[0]] = 10
+        baseline, _ = sampling_step(scores, allowed, 0.8, 0)
+        gated, step = sampling_step(scores, allowed, 0.8, 0, self.watermark, 0.1)
+        self.assertTrue(torch.equal(gated, baseline))
+        self.assertLess(step['entropy_nats'], 0.1)
+        self.assertFalse(step['watermark_gate_open'])
+
 
 if __name__ == "__main__":
     unittest.main()

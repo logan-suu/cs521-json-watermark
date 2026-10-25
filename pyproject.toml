@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "json-watermark-pilot"
-version = "0.2.0"
+version = "0.3.0"
 description = "Auditable JSON constrained-generation and KGW watermark pilot for CS521"
 requires-python = ">=3.10"
 dependencies = [

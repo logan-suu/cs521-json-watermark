@@ -10,8 +10,8 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from .audit import strict_json
-from .data import digest, load_data
+from .audit import strict_json, semantic_match
+from .data import dataset_file, digest, load_data, schema_key
 from .watermark import KGW, PILOT_KEY
 
 
@@ -26,9 +26,12 @@ def verify_run(project_root, run_dir, require_all_correct=False, watermark_key=P
     summary = strict_json((run / "summary.json").read_text(encoding="utf-8"))
     rows = [strict_json(line) for line in (run / "results.jsonl").read_text(encoding="utf-8").splitlines()
             if line.strip()]
-    schemas, samples = load_data(root / "data")
-    sample_map = {s["sample_id"]: s for s in samples}
     config = manifest["config"]
+    data_dir = (root / config.get("data_directory", "data")).resolve()
+    if not data_dir.is_relative_to(root):
+        raise ValueError("Dataset directory escapes the project")
+    schemas, samples = load_data(data_dir)
+    sample_map = {s["sample_id"]: s for s in samples}
     expected_ids = config["sample_ids"]
     errors = []
 
@@ -37,7 +40,7 @@ def verify_run(project_root, run_dir, require_all_correct=False, watermark_key=P
             errors.append(message)
 
     watermark = None
-    if config["method"] == "kgw":
+    if config["method"] in ("kgw", "entropy_kgw"):
         watermark = KGW.from_descriptor(manifest["watermark"], watermark_key)
         for name in ("partition_version", "gamma", "delta", "key_id"):
             check(config["watermark"][name] == watermark.descriptor[name], "Watermark configuration mismatch: " + name)
@@ -56,8 +59,8 @@ def verify_run(project_root, run_dir, require_all_correct=False, watermark_key=P
     check(digest(schemas) == config["schemas_sha256"], "Schema fingerprint mismatch")
     hashes = handoff["sha256"]
     required = [run / n for n in ("manifest.json", "results.jsonl", "summary.json", "environment-freeze.txt")]
-    required += [root / "data/pilot.jsonl"]
-    required += [root / "data/schemas" / (name + ".json") for name in schemas]
+    required += [dataset_file(data_dir)]
+    required += [data_dir / "schemas" / (name + ".json") for name in schemas]
     for path in required:
         check(str(path.relative_to(root)) in hashes, "Missing checksum: " + str(path.relative_to(root)))
     for relative, expected_hash in hashes.items():
@@ -72,6 +75,8 @@ def verify_run(project_root, run_dir, require_all_correct=False, watermark_key=P
     check(len(ids) == len(set(ids)), "Duplicate result sample IDs")
     check(set(ids) == set(expected_ids) and len(ids) == len(expected_ids), "Result coverage differs from planned inputs")
     counts = {"json_valid_count": 0, "schema_valid_count": 0, "reference_exact_match_count": 0}
+    if config.get("scoring_contract") == "exact-or-enum-alias-v1":
+        counts["semantic_correct_count"] = 0
     for row in rows:
         sid = row["sample_id"]
         if sid not in sample_map:
@@ -79,6 +84,9 @@ def verify_run(project_root, run_dir, require_all_correct=False, watermark_key=P
         sample = sample_map[sid]
         for name in ("schema_family", "constraint_level", "split"):
             check(row.get(name) == sample[name], sid + ": dataset metadata mismatch: " + name)
+        for name in ("input_id", "schema_id"):
+            if name in sample:
+                check(row.get(name) == sample[name], sid + ": paired dataset metadata mismatch: " + name)
         for name in ("method", "seed", "key_id", "model_id"):
             check(row.get(name) == config[name], sid + ": config metadata mismatch: " + name)
         check(row.get("config_id") == manifest["config_id"], sid + ": wrong config_id")
@@ -90,13 +98,17 @@ def verify_run(project_root, run_dir, require_all_correct=False, watermark_key=P
         try:
             parsed = strict_json(row["output_text"])
             json_ok = True
-            schema_ok = Draft202012Validator(schemas[sample["schema_family"]]).is_valid(parsed)
+            schema_ok = Draft202012Validator(schemas[schema_key(sample)]).is_valid(parsed)
         except (ValueError, TypeError, KeyError):
             pass
         exact = schema_ok and parsed == sample["reference"]
         for field, actual in (("json_valid", json_ok), ("schema_valid", schema_ok), ("reference_exact_match", exact)):
             counts[field + "_count"] += int(actual)
             check(row.get(field) is actual, sid + ": recorded flag disagrees with raw-output check: " + field)
+        if "semantic_correct_count" in counts:
+            semantic = schema_ok and semantic_match(parsed, sample["reference"], sample.get("scoring"))
+            counts["semantic_correct_count"] += int(semantic)
+            check(row.get("semantic_correct") is semantic, sid + ": recorded semantic flag disagrees with raw-output check")
         expected_status = ("truncated" if row.get("finish_reason") == "length" else
                            "invalid_json" if not json_ok else "schema_invalid" if not schema_ok else "ok")
         check(row.get("finish_reason") in ("eos", "length"), sid + ": unknown stopping reason")
@@ -120,17 +132,30 @@ def verify_run(project_root, run_dir, require_all_correct=False, watermark_key=P
                 check(step["is_green"] is watermark.is_green(previous, step["token_id"]),
                       sid + ": watermark green-list mismatch")
                 support, green = step["allowed_token_count"], step["allowed_green_count"]
+                if config["method"] == "entropy_kgw":
+                    threshold = config["entropy_threshold"]
+                    if not isinstance(threshold, (int, float)) or not math.isfinite(threshold) or threshold < 0:
+                        raise ValueError("Invalid entropy threshold in configuration")
+                    gate_open = step["entropy_nats"] > threshold
+                    check(step.get("watermark_gate_open") is gate_open, sid + ": entropy gate mismatch")
+                else:
+                    gate_open = True
+                    check(step.get("watermark_gate_open", True) is True, sid + ": ordinary KGW gate must stay open")
                 check(0 <= green <= support and 0 <= step["green_probability_before_bias"] <= 1.000001,
                       sid + ": invalid watermark support/probability")
-                check(step["watermark_bias_applied"] is bool(green and watermark.delta > 0),
+                check(step["watermark_bias_applied"] is bool(gate_open and green and watermark.delta > 0),
                       sid + ": watermark bias flag mismatch")
-                check(step["watermark_effective"] is bool(0 < green < support and watermark.delta > 0),
+                check(step["watermark_effective"] is bool(gate_open and 0 < green < support and watermark.delta > 0),
                       sid + ": watermark effective flag mismatch")
             if text_trace:
                 for field, flag in (("bias_applied_fraction", "watermark_bias_applied"),
                                     ("effective_bias_fraction", "watermark_effective")):
                     check(math.isclose(row["watermark_summary"][field], sum(t[flag] for t in text_trace) / len(text_trace)),
                           sid + ": watermark summary mismatch")
+                if "gate_open_fraction" in row["watermark_summary"]:
+                    check(math.isclose(row["watermark_summary"]["gate_open_fraction"],
+                                       sum(t.get("watermark_gate_open", True) for t in text_trace) / len(text_trace)),
+                          sid + ": gate summary mismatch")
         if text_trace:
             mean = sum(step["entropy_nats"] for step in text_trace) / len(text_trace)
             check(math.isclose(row["entropy_summary"]["mean_nats"], mean, rel_tol=1e-6, abs_tol=1e-8),
@@ -143,7 +168,7 @@ def verify_run(project_root, run_dir, require_all_correct=False, watermark_key=P
                   "families": dict(Counter(r["schema_family"] for r in rows))}
     for key, value in recomputed.items():
         check(summary.get(key) == value, "Published summary disagrees with recomputed value: " + key)
-    performance_passed = counts["reference_exact_match_count"] == len(expected_ids) and all(r["status"] == "ok" for r in rows)
+    performance_passed = counts.get("semantic_correct_count", counts["reference_exact_match_count"]) == len(expected_ids) and all(r["status"] == "ok" for r in rows)
     try:
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, stderr=subprocess.DEVNULL, text=True).strip()
         modified = bool(subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=root, text=True).strip())
@@ -169,7 +194,9 @@ def write_report(report, output_dir):
              "数据一致性：{}；本次是否要求全部答对：{}；全部答对且正常结束：{}。".format(
                  report.get("integrity_passed", False), report.get("require_all_correct", False), report.get("all_correct", False)), "",
              "| 检查项 | 重新计算结果 |", "| --- | --- |"]
-    for key in ("planned", "recorded", "json_valid_count", "schema_valid_count", "reference_exact_match_count"):
+    for key in ("planned", "recorded", "json_valid_count", "schema_valid_count", "reference_exact_match_count", "semantic_correct_count"):
+        if key == "semantic_correct_count" and key not in metrics:
+            continue
         lines.append("| {} | {} |".format(key, metrics.get(key, "未完成")))
     lines += ["", "## 问题", ""] + (["- " + str(e).replace("\n", " ") for e in report["errors"]] or ["未发现交接数据一致性问题。"])
     lines += ["", "## 检查范围", "", "从原始文本、参考答案和 schema 重新评分，并核对文件指纹、样本覆盖、配置和 token 日志结构。",
