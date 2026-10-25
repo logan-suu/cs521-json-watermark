@@ -14,7 +14,7 @@
 | B（[Heyweol](https://github.com/Heyweol)） | 数据／schema／参考答案、检测器、阈值校准、统计／鲁棒性／图表；实验与分析部分写作 |
 | 共同 | 确定接口与实验规则，交叉复现，解释结果并完成报告和展示 |
 
-Git 协作：每个任务从 `main` 新建 `a/<任务>` 或 `b/<任务>` 分支，经 PR、CI 和相应审阅后合并；完整约定见 [CONTRIBUTING.md](CONTRIBUTING.md)（规范草案待双方确认）。
+Git 协作：每个任务从 `main` 新建 `a/<任务>` 或 `b/<任务>` 分支，经 PR、CI 和相应审阅后合并；完整约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 如何交接
 
