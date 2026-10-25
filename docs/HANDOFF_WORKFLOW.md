@@ -1,6 +1,6 @@
 # 交接操作指南
 
-[返回 README](../README.md) · [当前 pilot 交接单](handoffs/pilot-no-watermark-seed42.md)
+[返回 README](../README.md) · [首次交接示例](handoffs/pilot-no-watermark-seed42.md) · [最新 KGW 配对交接](handoffs/pilot-kgw-v02-seed42.md)
 
 **约定：一次完整交付开一个 Issue，所有通知、报告和接收结论都回复在这个 Issue 里。** Issue 是这次交接的讨论单；`run_id` 是一批实验的唯一编号；commit SHA 是 Git 提交的版本号；Actions 是 GitHub 自动运行检查的地方。
 

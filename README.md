@@ -27,7 +27,7 @@ B 向 A 交付数据或评测时交换角色，附数据版本或输入 `run_id`
 
 第一次操作按[完整交接指南](docs/HANDOFF_WORKFLOW.md)逐步完成，里面有克隆、固定版本、网页查看路径、回复模板和排错说明。
 
-## B 快速验收当前 pilot
+## B 快速验收首次 pilot
 
 在仓库根目录执行，需要 Python 3.10 或以上；无需 GPU 或模型权重。首次执行前按交接 Issue 对齐代码版本。
 
@@ -46,7 +46,7 @@ PYTHONPATH=src .venv-review/bin/python -m json_watermark_pilot verify --run runs
 | 想了解什么 | 入口 |
 | --- | --- |
 | 完整 Scope、规模与里程碑 | [Google Docs](https://docs.google.com/document/d/1e4QaFRrZUhxy1eXmLjob3UcY-0oss8w9QlDTrXnkP30) · [仓库快照](docs/PROJECT_SCOPE.md)（手动同步） |
-| 这次 A 交付了什么 | [当前 pilot 交接单](docs/handoffs/pilot-no-watermark-seed42.md) |
+| 最新交付与首次交接示例 | [KGW 配对交接](docs/handoffs/pilot-kgw-v02-seed42.md) · [首次无水印交接](docs/handoffs/pilot-no-watermark-seed42.md) |
 | 从头学习交接、通知和验收 | [交接操作指南](docs/HANDOFF_WORKFLOW.md) |
 | A 如何生成、日志字段与技术限制 | [Pilot 实现与运行说明](docs/PILOT.md) |
 | 普通 KGW 规则、配对结果与复现 | [KGW 实现](docs/KGW.md) · [配对交接单](docs/handoffs/pilot-kgw-v02-seed42.md) |
