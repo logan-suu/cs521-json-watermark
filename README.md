@@ -14,7 +14,21 @@
 | B（[Heyweol](https://github.com/Heyweol)） | 数据／schema／参考答案、检测器、阈值校准、统计／鲁棒性／图表；实验与分析部分写作 |
 | 共同 | 确定接口与实验规则，交叉复现，解释结果并完成报告和展示 |
 
-Git 协作：每个任务从 `main` 新建 `a/<任务>` 或 `b/<任务>` 分支，经 PR、CI 和相应审阅后合并；完整约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+## 分支与合并速查
+
+**每个任务一条分支，完成后删除。** 两人在同一仓库协作，分支名使用各自的前缀：
+
+| 分支 | 谁使用、做什么 |
+| --- | --- |
+| `main` | 双方共享版本；开发改动通过 PR 合并 |
+| `a/<任务名>` | A（`logan-suu`），例如 `a/generation-queue` |
+| `b/<任务名>` | B（`Heyweol`），例如 `b/text-detector`、`b/formal-data-v1` |
+
+**流程：** 更新本地 `main` → 新建任务分支 → 提交并推送 → 开 PR 到 `main` → 检查与审阅通过 → **Create a merge commit** → 删除任务分支。
+
+所有 PR 等待 **Handoff checks** 通过；代码、数据、评分、水印协议与正式参数需另一人 Approve，共同规则需双方确认，纯文档小改可自行合并。任务分支由负责人维护，改动对方分支前先沟通。
+
+B 开始任务可用 `git switch main` → `git pull --ff-only` → `git switch -c b/text-detector`（先提交或保存当前工作，分支名按任务调整）。详细提交、同步与冲突处理见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 如何交接
 
