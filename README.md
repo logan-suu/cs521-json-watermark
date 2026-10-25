@@ -46,7 +46,7 @@ PYTHONPATH=src .venv-review/bin/python -m json_watermark_pilot verify --run runs
 | 想了解什么 | 入口 |
 | --- | --- |
 | 完整 Scope、规模与里程碑 | [Google Docs](https://docs.google.com/document/d/1e4QaFRrZUhxy1eXmLjob3UcY-0oss8w9QlDTrXnkP30) · [仓库快照](docs/PROJECT_SCOPE.md)（手动同步） |
-| 最新交付与首次交接示例 | [开发实验交接](docs/handoffs/development-v1.md) · [首次无水印交接](docs/handoffs/pilot-no-watermark-seed42.md) |
+| 当前交接与验收 | [交接 Issue #1](https://github.com/logan-suu/cs521-json-watermark/issues/1) · [开发实验交接单](docs/handoffs/development-v1.md) |
 | 从头学习交接、通知和验收 | [交接操作指南](docs/HANDOFF_WORKFLOW.md) |
 | A 如何生成、日志字段与技术限制 | [Pilot 实现与运行说明](docs/PILOT.md) |
 | 普通 KGW 规则、配对结果与复现 | [KGW 实现](docs/KGW.md) · [配对交接单](docs/handoffs/pilot-kgw-v02-seed42.md) |

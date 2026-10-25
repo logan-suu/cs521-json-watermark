@@ -1,6 +1,6 @@
 # 开发交接：三档同义表达与三种生成方法
 
-方向：A（`logan-suu`）→ B（[Heyweol](https://github.com/Heyweol)）。状态：90 次生成和自动验收已完成，数据／评分规则待 B 审核，人工接收待确认；尚未代发交接通知。
+方向：A（`logan-suu`）→ B（[Heyweol](https://github.com/Heyweol)）。状态：90 次生成和自动验收已完成，[交接 Issue #1](https://github.com/logan-suu/cs521-json-watermark/issues/1) 已发布，仓库写入权限邀请已发送；待 B 接受邀请、审核数据／评分规则并回传接收结论。
 
 ## 交了什么
 

@@ -25,7 +25,7 @@ body:
     id: receiver
     attributes:
       label: 接收方 GitHub 用户名
-      description: A → B 填 Heyweol；B → A 填 logan-suu。发布后指定接收方为 assignee，并由双方订阅此 Issue。
+      description: A → B 填 Heyweol；B → A 填 logan-suu。接收方接受仓库邀请后指定为 assignee，并由双方订阅此 Issue。
     validations:
       required: true
   - type: textarea
