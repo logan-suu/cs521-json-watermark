@@ -1,6 +1,6 @@
 # 交接操作指南
 
-[返回 README](../README.md) · [首次交接示例](handoffs/pilot-no-watermark-seed42.md) · [最新 KGW 配对交接](handoffs/pilot-kgw-v02-seed42.md)
+[返回 README](../README.md) · [首次交接示例](handoffs/pilot-no-watermark-seed42.md) · [最新开发实验交接](handoffs/development-v1.md)
 
 **约定：一次完整交付开一个 Issue，所有通知、报告和接收结论都回复在这个 Issue 里。** Issue 是这次交接的讨论单；`run_id` 是一批实验的唯一编号；commit SHA 是 Git 提交的版本号；Actions 是 GitHub 自动运行检查的地方。
 
@@ -72,7 +72,7 @@
 
 可以先看[一次已通过的示例运行](https://github.com/logan-suu/cs521-json-watermark/actions/runs/40145753914)熟悉页面；它只证明对应历史提交的检查通过，不能替代新交付的检查。
 
-**当前 CI 验收原始无水印 pilot 和 v0.2 无水印／KGW 配对批次。** 新增运行目录后，A 必须提供该运行的本机验收报告，或在 workflow 中增加对应验收步骤；现有绿色勾不会自动覆盖新运行。CI 不下载模型、不重新生成文本，也不计算水印 TPR／FPR。KGW 新批次的命令和观察结果见[配对交接单](handoffs/pilot-kgw-v02-seed42.md)。
+**当前 CI 验收三批历史 pilot 及三批开发结果。** 新增运行目录后，A 必须提供该运行的本机验收报告，或在 workflow 中增加对应验收步骤；现有绿色勾不会自动覆盖新运行。CI 不下载模型、不重新生成文本，也不计算水印 TPR／FPR。最新三种方法的命令和观察结果见[开发交接单](handoffs/development-v1.md)。
 
 ## 第 4 步：B 在自己电脑独立验收
 

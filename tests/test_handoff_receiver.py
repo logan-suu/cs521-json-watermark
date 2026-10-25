@@ -126,6 +126,64 @@ class ReceiverChecks(unittest.TestCase):
         self.assertFalse(report['passed'])
         self.assertTrue(any('watermark context mismatch' in e for e in report['errors']))
 
+    def use_development_run(self, run_id='development-kgw-v03-seed42'):
+        self.run = self.root / 'runs' / run_id
+        shutil.copytree(PROJECT_ROOT / 'runs' / run_id, self.run)
+
+    def set_counterfactual_expression(self, alias, semantic):
+        # Exercise model-free scoring separately from tokenizer replay, which
+        # this receiver intentionally does not perform.
+        rows = self.rows()
+        value = json.loads(rows[1]['output_text'])  # first input, medium constraint
+        value['status_text'] = alias
+        rows[1].update(output_text=json.dumps(value), parsed_output=value,
+                       reference_exact_match=False, semantic_correct=semantic)
+        self.save_rows(rows)
+        summary = json.loads((self.run / 'summary.json').read_text())
+        summary.update(reference_exact_match_count=29, semantic_correct_count=30 if semantic else 29)
+        (self.run / 'summary.json').write_text(json.dumps(summary))
+        self.refresh_hashes()
+
+    def test_semantic_acceptance_does_not_require_canonical_wording(self):
+        self.use_development_run()
+        self.set_counterfactual_expression('unpaid', True)
+        report = verify_run(self.root, self.run, require_all_correct=True)
+        self.assertTrue(report['passed'], report['errors'])
+        self.assertEqual(report['metrics']['semantic_correct_count'], 30)
+        self.assertEqual(report['metrics']['reference_exact_match_count'], 29)
+
+    def test_schema_valid_expression_for_wrong_category_is_a_semantic_failure(self):
+        self.use_development_run()
+        self.set_counterfactual_expression('paid', False)
+        report = verify_run(self.root, self.run, require_all_correct=True)
+        self.assertTrue(report['integrity_passed'], report['errors'])
+        self.assertFalse(report['passed'])
+        self.assertEqual(report['metrics']['semantic_correct_count'], 29)
+        self.assertTrue(verify_run(self.root, self.run)['passed'])
+
+    def test_development_cached_semantic_claim_is_not_trusted(self):
+        self.use_development_run()
+        rows = self.rows()
+        rows[0]['semantic_correct'] = False
+        self.save_rows(rows)
+        self.refresh_hashes()
+        report = verify_run(self.root, self.run)
+        self.assertFalse(report['passed'])
+        self.assertEqual(report['metrics']['semantic_correct_count'], 30)
+        self.assertTrue(any('semantic flag disagrees' in e for e in report['errors']))
+
+    def test_entropy_gate_is_checked_from_recorded_pre_bias_entropy(self):
+        self.use_development_run('development-entropy-kgw-v03-tau010-seed42')
+        self.assertTrue(verify_run(self.root, self.run, require_all_correct=True)['passed'])
+        rows = self.rows()
+        step = rows[0]['token_trace'][0]
+        step['watermark_gate_open'] = not step['watermark_gate_open']
+        self.save_rows(rows)
+        self.refresh_hashes()
+        report = verify_run(self.root, self.run)
+        self.assertFalse(report['passed'])
+        self.assertTrue(any('entropy gate mismatch' in e for e in report['errors']))
+
 
 if __name__ == '__main__':
     unittest.main()

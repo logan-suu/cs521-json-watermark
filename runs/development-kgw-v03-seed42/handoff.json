@@ -1,0 +1,20 @@
+{
+  "run_id": "development-kgw-v03-seed42",
+  "status": "ready",
+  "config_id": "e68ebf3fd1ac5f49e28c3bf72d718c077ef4dcbfed00cadc280c8f4119271c05",
+  "sample_count": 30,
+  "purpose": "development experiment; not final evaluation",
+  "human_acceptance": "pending_receiver_confirmation",
+  "generator_code_commit": "fb62ee8e7a37fcda50e41ae6d35b0a351cd339b7",
+  "published_at": "2026-10-25T01:09:49.121366+00:00",
+  "sha256": {
+    "runs/development-kgw-v03-seed42/manifest.json": "affc360f79e686417bb9f35f3b3791e71b61b8b8bdc0157cdb11b4480e5f6be5",
+    "runs/development-kgw-v03-seed42/results.jsonl": "5ba622f8d4a62ad7e7bf37a1b0a80c0c64d132402e43304e778f9fa68bbd5a72",
+    "runs/development-kgw-v03-seed42/summary.json": "cf6f8598b7f15cba22e8ec8dc2b703c5f6f61e950c44fb085a46ca97de903988",
+    "runs/development-kgw-v03-seed42/environment-freeze.txt": "b92c70790ab73a613ef103127dd6e2af4f9c2e1c022af25301a9dfd66d80d183",
+    "data/development-v1/samples.jsonl": "282a2b9b3ca81b2596c83d5e5b3f9eeaccc35baeefd81ba11a1ef277c4f10048",
+    "data/development-v1/schemas/order_alias_strong.json": "a88488c23e5423d0e1c3d2162249f9b3072da859ed1bb5e5797f684d30c26647",
+    "data/development-v1/schemas/order_alias_medium.json": "240bd188ece856d24700517629066b2ec23dfdaaa728f197144a69a1874a59d5",
+    "data/development-v1/schemas/order_alias_weak.json": "9f7a9f81d1e6dfed1f5923d7853a187712e278354386d72f5c469ebe75efc27c"
+  }
+}

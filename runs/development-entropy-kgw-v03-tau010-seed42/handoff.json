@@ -1,0 +1,20 @@
+{
+  "run_id": "development-entropy-kgw-v03-tau010-seed42",
+  "status": "ready",
+  "config_id": "cb6add236fc40b553311d3d5978a15ae7b43530abec5c14c799a7fe183d8a6cd",
+  "sample_count": 30,
+  "purpose": "development experiment; not final evaluation",
+  "human_acceptance": "pending_receiver_confirmation",
+  "generator_code_commit": "fb62ee8e7a37fcda50e41ae6d35b0a351cd339b7",
+  "published_at": "2026-10-25T01:11:30.064927+00:00",
+  "sha256": {
+    "runs/development-entropy-kgw-v03-tau010-seed42/manifest.json": "31999ba3e955047ed9603fa43252fe561dd22a6b856abfa9d171381f38c28a31",
+    "runs/development-entropy-kgw-v03-tau010-seed42/results.jsonl": "3ab4221bc241ea0167f30fb3ff359daabab3d442ff9e741bf792698bcd1cc1a1",
+    "runs/development-entropy-kgw-v03-tau010-seed42/summary.json": "a388f54d62e5b456a6f468f5506e66d3ea75d60a77337f108b0c89e987cf1208",
+    "runs/development-entropy-kgw-v03-tau010-seed42/environment-freeze.txt": "b92c70790ab73a613ef103127dd6e2af4f9c2e1c022af25301a9dfd66d80d183",
+    "data/development-v1/samples.jsonl": "282a2b9b3ca81b2596c83d5e5b3f9eeaccc35baeefd81ba11a1ef277c4f10048",
+    "data/development-v1/schemas/order_alias_strong.json": "a88488c23e5423d0e1c3d2162249f9b3072da859ed1bb5e5797f684d30c26647",
+    "data/development-v1/schemas/order_alias_medium.json": "240bd188ece856d24700517629066b2ec23dfdaaa728f197144a69a1874a59d5",
+    "data/development-v1/schemas/order_alias_weak.json": "9f7a9f81d1e6dfed1f5923d7853a187712e278354386d72f5c469ebe75efc27c"
+  }
+}
