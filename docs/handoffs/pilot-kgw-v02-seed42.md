@@ -1,6 +1,6 @@
 # 配对交接：普通 KGW pilot
 
-方向：A → B。状态：生成与自动验收完成，待 B 人工接收；本页尚未作为通知发送。
+方向：A（`logan-suu`）→ B（[Heyweol](https://github.com/Heyweol)）。状态：生成与自动验收完成，待 B 人工接收；本页尚未作为通知发送。
 
 ## 交付内容
 

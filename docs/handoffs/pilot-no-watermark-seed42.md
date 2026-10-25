@@ -1,6 +1,6 @@
 # 当前交接单：pilot-no-watermark-seed42
 
-方向：成员 A（logan-suu）→ 成员 B。
+方向：成员 A（`logan-suu`）→ 成员 B（[Heyweol](https://github.com/Heyweol)）。
 
 状态：A 侧已准备好交付，自动验收通过；B 的人工接收待确认。此页不是已发送的通知，也不代表 B 已开始或完成验收。
 

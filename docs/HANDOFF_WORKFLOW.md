@@ -22,7 +22,7 @@
    标题：[交接] A → B：pilot-no-watermark-seed42
    交接方向：A → B：生成结果／方法
    运行编号、数据版本及提交 SHA：pilot-no-watermark-seed42；<完整提交 SHA>
-   接收方 GitHub 用户名：<B 的 GitHub 用户名>
+   接收方 GitHub 用户名：Heyweol
 
    本次交付与范围：
    - runs/pilot-no-watermark-seed42/：20 条原始输出、配置、摘要及校验值。
