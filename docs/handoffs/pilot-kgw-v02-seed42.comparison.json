@@ -1,0 +1,90 @@
+{
+  "baseline": "pilot-no-watermark-v02-seed42",
+  "kgw": "pilot-kgw-v02-seed42",
+  "watermark": {
+    "partition_version": "kgw-hmac-sha256-python-sample-v1",
+    "context_width": 1,
+    "vocab_size": 151936,
+    "gamma": 0.25,
+    "delta": 2.0,
+    "green_size": 37984,
+    "key_id": "c0dbbf9849284ca33d973454ad8d4a1a229f579faa96fd1dc5a0ce47aaad65a4",
+    "bias_order": "grammar mask -> raw-logit delta -> temperature -> sampling",
+    "diagnostic_policy": "output-only; exclude first token and EOS; unique bigrams"
+  },
+  "identical_output_text_count": 20,
+  "identical_generated_token_sequence_count": 19,
+  "results": {
+    "pilot-no-watermark-v02-seed42": {
+      "samples": 20,
+      "json_valid_count": 20,
+      "schema_valid_count": 20,
+      "reference_exact_match_count": 20,
+      "generation_seconds": 38.701,
+      "checked_grammar_steps": 435,
+      "token_text_decode_passed": true,
+      "reencoded_tokenization_changed_sample_ids": [
+        "pilot-order-01",
+        "pilot-order-02",
+        "pilot-order-03",
+        "pilot-order-04",
+        "pilot-order-05",
+        "pilot-order-06",
+        "pilot-order-07",
+        "pilot-order-08",
+        "pilot-order-09",
+        "pilot-order-10",
+        "pilot-ticket-01",
+        "pilot-ticket-02",
+        "pilot-ticket-03",
+        "pilot-ticket-04",
+        "pilot-ticket-05",
+        "pilot-ticket-06",
+        "pilot-ticket-07",
+        "pilot-ticket-08",
+        "pilot-ticket-09",
+        "pilot-ticket-10"
+      ],
+      "mean_raw_token_green_fraction": 0.2356585354827043,
+      "mean_reencoded_text_green_fraction": 0.19196189839572192
+    },
+    "pilot-kgw-v02-seed42": {
+      "samples": 20,
+      "json_valid_count": 20,
+      "schema_valid_count": 20,
+      "reference_exact_match_count": 20,
+      "generation_seconds": 40.101,
+      "checked_grammar_steps": 436,
+      "token_text_decode_passed": true,
+      "reencoded_tokenization_changed_sample_ids": [
+        "pilot-order-01",
+        "pilot-order-02",
+        "pilot-order-03",
+        "pilot-order-04",
+        "pilot-order-05",
+        "pilot-order-06",
+        "pilot-order-07",
+        "pilot-order-08",
+        "pilot-order-09",
+        "pilot-order-10",
+        "pilot-ticket-01",
+        "pilot-ticket-02",
+        "pilot-ticket-03",
+        "pilot-ticket-04",
+        "pilot-ticket-05",
+        "pilot-ticket-06",
+        "pilot-ticket-07",
+        "pilot-ticket-08",
+        "pilot-ticket-09",
+        "pilot-ticket-10"
+      ],
+      "mean_raw_token_green_fraction": 0.23910056446821154,
+      "mean_reencoded_text_green_fraction": 0.19196189839572192
+    }
+  },
+  "limitations": [
+    "Development pilot only; no calibrated detector, TPR or FPR.",
+    "Sequential single runs; latency is descriptive, not a controlled performance estimate.",
+    "Green fractions from generated token IDs can differ from scores on reencoded text."
+  ]
+}

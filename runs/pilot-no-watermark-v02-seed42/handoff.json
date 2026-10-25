@@ -1,0 +1,19 @@
+{
+  "run_id": "pilot-no-watermark-v02-seed42",
+  "status": "ready",
+  "config_id": "0ce25d48ae633deef7cf4c6aaf393b6c1f1e8f75ada3402fc560e6e56dda6725",
+  "sample_count": 20,
+  "purpose": "paired development control; not final evaluation",
+  "human_acceptance": "pending_receiver_confirmation",
+  "generator_code_commit": "f7d7497c455c3e91e620e003fe0a032aa478eaf3",
+  "checked_at": "2026-10-25T00:46:21.080062+00:00",
+  "sha256": {
+    "data/schemas/order_flat.json": "b2e0703324ee50e065b351c26ea3e1b251f498840677803e2194d59f2bc38c8b",
+    "data/schemas/ticket_nested.json": "8423a94af692afff4a5078e74527d6b43ba9c6c42ee0ecc1b8f403e624e90241",
+    "data/pilot.jsonl": "9d64a214917427b4ba2a48a59c8f4cde7ea90195685988577d24be2700ef1eeb",
+    "runs/pilot-no-watermark-v02-seed42/manifest.json": "f466563ced7adf33f1011df5cd592ab41403b4f2cdb82d36617c1777557ef745",
+    "runs/pilot-no-watermark-v02-seed42/results.jsonl": "af5b3831fa6591cdb0711f94080c6cb5e866a8fe7f4a122f6a87a1c6ff8dab24",
+    "runs/pilot-no-watermark-v02-seed42/summary.json": "f3a8e024e3c245171b77cdb83ecdf422b1308b0dce63cbccf9733a3e5d740c10",
+    "runs/pilot-no-watermark-v02-seed42/environment-freeze.txt": "61b7ac6e39334937a3b39a1a984d646edc6fd1ed3cae2a3cdc6bfb24998ae09e"
+  }
+}

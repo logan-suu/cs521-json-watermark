@@ -1,0 +1,19 @@
+{
+  "run_id": "pilot-kgw-v02-seed42",
+  "status": "ready",
+  "config_id": "54230e0bb6d1c85bf08351602ef4593971601667dff01ba27d4eab8da92a5e06",
+  "sample_count": 20,
+  "purpose": "development pilot; not final evaluation",
+  "human_acceptance": "pending_receiver_confirmation",
+  "generator_code_commit": "f7d7497c455c3e91e620e003fe0a032aa478eaf3",
+  "checked_at": "2026-10-25T00:45:45.316130+00:00",
+  "sha256": {
+    "data/schemas/order_flat.json": "b2e0703324ee50e065b351c26ea3e1b251f498840677803e2194d59f2bc38c8b",
+    "data/schemas/ticket_nested.json": "8423a94af692afff4a5078e74527d6b43ba9c6c42ee0ecc1b8f403e624e90241",
+    "data/pilot.jsonl": "9d64a214917427b4ba2a48a59c8f4cde7ea90195685988577d24be2700ef1eeb",
+    "runs/pilot-kgw-v02-seed42/manifest.json": "46ff3f2971c68bfd7cb852c22e17e2f219a982b790f3572585f38ac89011c117",
+    "runs/pilot-kgw-v02-seed42/results.jsonl": "c28a83f41e67cea679d047e124f5fb58f25114ab4295e46764c7411448cb7f86",
+    "runs/pilot-kgw-v02-seed42/summary.json": "379b1378a968459cf19cbbd78be8eb40a760033e01be84de1cd7889687e61745",
+    "runs/pilot-kgw-v02-seed42/environment-freeze.txt": "61b7ac6e39334937a3b39a1a984d646edc6fd1ed3cae2a3cdc6bfb24998ae09e"
+  }
+}

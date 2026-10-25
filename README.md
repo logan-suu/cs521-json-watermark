@@ -2,7 +2,7 @@
 
 研究语法约束如何影响统计水印的可检测性，以及熵感知 KGW 能否改善检测能力与任务正确性之间的折中。
 
-**当前进度：无水印 pilot 已完成，待成员 B 独立验收。** Qwen2.5-1.5B-Instruct 在两类 schema、20 个输入上的 JSON／schema／参考答案检查均为 20/20。KGW、熵感知 KGW、检测器及正式实验待实现；pilot 不进入正式测试集。
+**当前进度：无水印与普通 KGW 的配对 pilot 已完成，待成员 B 独立验收。** 两种方法各 20 条的 JSON／schema／参考答案检查均为 20/20；最终文本完全相同，尚未证明文本水印可检测。熵感知 KGW、正式检测器及正式实验待实现；pilot 不进入正式测试集。
 
 ## 项目范围与分工
 
@@ -39,7 +39,7 @@ PYTHONPATH=src .venv-review/bin/python -m json_watermark_pilot verify --run runs
 
 预期 **PASS**，20 条结果的 JSON／schema／参考答案检查均通过。报告位于 `reports/pilot-no-watermark-seed42/REPORT.md`；该目录不会自动上传，请把报告作为 ZIP 附件或文字回复到 Issue。
 
-当前 CI 固定检查这个 pilot；新运行需另附验收报告或增加对应 CI 步骤。正式实验的正确率单独报告，是否使用 `--require-all-correct` 按该批次标准约定。
+当前 CI 检查原始 pilot 及 v0.2 无水印／KGW 两批结果；新增运行需另附验收报告或增加对应 CI 步骤。正式实验的正确率单独报告，是否使用 `--require-all-correct` 按该批次标准约定。
 
 ## 文档与结果
 
@@ -49,5 +49,6 @@ PYTHONPATH=src .venv-review/bin/python -m json_watermark_pilot verify --run runs
 | 这次 A 交付了什么 | [当前 pilot 交接单](docs/handoffs/pilot-no-watermark-seed42.md) |
 | 从头学习交接、通知和验收 | [交接操作指南](docs/HANDOFF_WORKFLOW.md) |
 | A 如何生成、日志字段与技术限制 | [Pilot 实现与运行说明](docs/PILOT.md) |
+| 普通 KGW 规则、配对结果与复现 | [KGW 实现](docs/KGW.md) · [配对交接单](docs/handoffs/pilot-kgw-v02-seed42.md) |
 | 分支、共享接口与结果发布约定 | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | 原始输入与生成结果 | [数据](data/pilot.jsonl) · [schema](data/schemas/) · [运行记录](runs/README.md) |

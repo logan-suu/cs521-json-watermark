@@ -94,6 +94,38 @@ class ReceiverChecks(unittest.TestCase):
         self.assertFalse(report['passed'])
         self.assertTrue(any('escapes project' in e for e in report['errors']))
 
+    def use_kgw_run(self):
+        self.run = self.root / 'runs/pilot-kgw-v02-seed42'
+        shutil.copytree(PROJECT_ROOT / 'runs/pilot-kgw-v02-seed42', self.run)
+
+    def test_published_kgw_checks_green_flags_without_model_dependencies(self):
+        self.use_kgw_run()
+        report = verify_run(self.root, self.run, require_all_correct=True)
+        self.assertTrue(report['passed'], report['errors'])
+        self.assertEqual(report['metrics']['reference_exact_match_count'], 20)
+        with self.assertRaises(ValueError):
+            verify_run(self.root, self.run, watermark_key='wrong-key')
+
+    def test_changed_kgw_green_claim_is_recomputed_even_with_valid_file_hash(self):
+        self.use_kgw_run()
+        rows = self.rows()
+        rows[0]['token_trace'][1]['is_green'] = not rows[0]['token_trace'][1]['is_green']
+        self.save_rows(rows)
+        self.refresh_hashes()
+        report = verify_run(self.root, self.run)
+        self.assertFalse(report['passed'])
+        self.assertTrue(any('green-list mismatch' in e for e in report['errors']))
+
+    def test_kgw_context_chain_cannot_be_replaced_by_another_valid_context(self):
+        self.use_kgw_run()
+        rows = self.rows()
+        rows[0]['token_trace'][2]['previous_token_id'] = 0
+        self.save_rows(rows)
+        self.refresh_hashes()
+        report = verify_run(self.root, self.run)
+        self.assertFalse(report['passed'])
+        self.assertTrue(any('watermark context mismatch' in e for e in report['errors']))
+
 
 if __name__ == '__main__':
     unittest.main()

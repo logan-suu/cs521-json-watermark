@@ -1,0 +1,17 @@
+{
+  "planned": 20,
+  "recorded": 20,
+  "complete": true,
+  "status_counts": {
+    "ok": 20
+  },
+  "json_valid_count": 20,
+  "schema_valid_count": 20,
+  "reference_exact_match_count": 20,
+  "total_generated_tokens": 436,
+  "generation_seconds": 40.101,
+  "families": {
+    "order_flat": 10,
+    "ticket_nested": 10
+  }
+}
