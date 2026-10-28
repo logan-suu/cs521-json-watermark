@@ -34,6 +34,9 @@ jobs:
           for run in development-no-watermark-v03-seed42 development-kgw-v03-seed42 development-entropy-kgw-v03-tau010-seed42; do
             python -m json_watermark_pilot verify --run "runs/$run" --report-dir "reports/$run"
           done
+      - name: Audit development data, scorer and paired outputs
+        if: ${{ !cancelled() }}
+        run: python scripts/audit_development_data.py --report-dir reports/development-v1-data-audit
       - name: Show receiver report in workflow summary
         if: ${{ !cancelled() }}
         run: |
