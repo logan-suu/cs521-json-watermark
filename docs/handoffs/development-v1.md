@@ -1,36 +1,46 @@
-# 开发交接：三档同义表达与三种生成方法
+# Development handoff: three synonym constraints and three generation methods
 
-方向：A（`logan-suu`）→ B（[Heyweol](https://github.com/Heyweol)）。状态：90 次生成和自动验收已完成，[交接 Issue #1](https://github.com/logan-suu/cs521-json-watermark/issues/1) 已发布，仓库写入权限邀请已发送；待 B 接受邀请、审核数据／评分规则并回传接收结论。
+Original direction: A, Weipeng Su (`logan-suu`) → B, Haiyue Liu ([Heyweol](https://github.com/Heyweol)). **Status: accepted by B.** All 90 outputs were generated and automatically verified; B then independently verified and accepted all three batches in the [Issue #1 acceptance reply](https://github.com/logan-suu/cs521-json-watermark/issues/1#issuecomment-6480028789). The merged audit implementation is recorded at commit `c3ee66888e90c46787b4576cc83a369e7f521d6a`. The issue remaining open does not mean acceptance is pending.
 
-## 交了什么
+Current ownership: A maintains generation and runs the next ablation; B owns formal data and scoring; C, Vaibhav Mattoo, owns the planned text-based detector, calibration, detection statistics, and reserialization robustness tests. The formal detector and calibration remain unimplemented.
 
-- [开发数据](../../data/development-v1/README.md)：10 个独立输入、一个 schema 家族，按每种含义 1／4／8 个认可表达构造三档约束，共 30 个配对。`input_id` 关联同一任务的三档版本，全部标记为 development。
-- 三批各 30 条的原始运行记录：[无水印](../../runs/development-no-watermark-v03-seed42/)、[普通 KGW](../../runs/development-kgw-v03-seed42/)、[熵感知 KGW](../../runs/development-entropy-kgw-v03-tau010-seed42/)。旧 pilot 保持不变。
-- [实现和完整运行方法](../DEVELOPMENT.md)、[语义评分测试](../../tests/test_handoff_development.py)、[比较脚本](../../scripts/inspect_development.py)及[机器可读比较结果](development-v1.comparison.json)。
+## Delivered material
 
-共同设置：固定 Qwen2.5-1.5B-Instruct 提交 `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`，种子 42，温度 0.8；有水印方法共用 gamma=0.25、delta=2.0 及同一公开试验密钥。熵感知门控固定 tau=0.1 nats，只做开发试验，尚未校准。
+- [Development data](../../data/development-v1/README.md): 10 independent inputs, one schema family, and three constraint levels with 1/4/8 approved expressions per meaning, for 30 pairs. `input_id` joins the three versions of a task; all are marked development.
+- Three batches of 30 raw records: [unwatermarked](../../runs/development-no-watermark-v03-seed42/), [standard KGW](../../runs/development-kgw-v03-seed42/), and [entropy-aware KGW](../../runs/development-entropy-kgw-v03-tau010-seed42/). Earlier pilots remain unchanged.
+- [Implementation and complete run instructions](../DEVELOPMENT.md), [semantic-scoring tests](../../tests/test_handoff_development.py), [comparison script](../../scripts/inspect_development.py), and [machine-readable comparison](development-v1.comparison.json).
 
-## 结果与解释
+Shared settings: pinned Qwen2.5-1.5B-Instruct revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`, seed 42, and temperature 0.8. Watermarked methods share gamma=0.25, delta=2.0, and the same public experimental key. Entropy-aware gating fixes tau=0.1 nats for this development experiment; it has not been calibrated.
 
-各方法每档均为 10 条：JSON、schema、语义正确性、规范表达精确匹配均为 10/10；三批合计 90/90。已重放 2,106 个生成步骤的 grammar／支持集，并核对全部输出 token 解码与保存文本一致。
+## Results and interpretation
 
-| 约束 | 每种含义的候选数 | 偏置前平均熵，nats/token | 熵感知门控开启比例 |
+Every method has 10 outputs per constraint level. JSON validity, schema validity, semantic correctness, and canonical-expression exact matching were all 10/10 per condition, or 90/90 across the three batches. The comparison replayed grammar/support-set checks for 2,106 generation steps and verified that all output tokens decode to the saved text.
+
+| Constraint | Candidates per meaning | Mean pre-bias entropy, nats/token | Entropy-aware gate-open fraction |
 | --- | --- | --- | --- |
 | strong | 1 | 0.01152 | 0.45% |
 | medium | 4 | 0.01493 | 3.18% |
 | weak | 8 | 0.01797 | 7.69% |
 
-熵和门控比例均先对每条输出计算，再在同档 10 条上取平均，排除 EOS。门控条件为 H > tau；门控开启不保证一定有绿色候选，也不等于水印容量。原始分布与生成路径相同，因此本轮三种方法的偏置前熵也相同。
+Entropy and gate fractions are first computed per output, excluding EOS, then averaged over the 10 outputs in each condition. The gate condition is H > tau. An open gate does not guarantee that green candidates exist and is not a measure of watermark capacity. Pre-bias entropies are identical across the three methods in this experiment because the underlying distributions and generation paths coincide.
 
-**对于同一个输入和约束，三种方法的最终文本都相同。** 模型始终选择规范标签，没有选出其他合法同义表达。重新分词后的平均绿色 bigram 比例各方法／档均为 0.17405，没有观察到检测分数的差异。
+**For a given input and constraint, all three methods produced identical final text.** The model always chose the canonical label rather than another legal synonym. The mean retokenized green-bigram fraction was 0.17405 for every method/constraint, so no detection-score difference was observed.
 
-这说明候选数增加确实提高了本轮实测熵，但绝对值仍低；当前开发数据和固定参数尚未形成可见的文本水印差异。该结果不证明其他任务／参数无效，也不证明熵感知方法优于普通 KGW；不提供 TPR/FPR。增加候选数不能直接当作增加了可嵌入容量。
+More candidates increased measured entropy in this experiment, but its absolute value remained low. The current data and fixed parameters did not produce a visible text-watermark difference. This does not establish failure for other tasks or parameters, or superiority of entropy-aware KGW over standard KGW. It provides no TPR/FPR estimates. More candidates cannot be treated directly as greater embedding capacity.
 
-所有输出重新分词后都与生成时的 token 切分不同。B 的文本侧评测应使用统一的重新分词结果，不能将生成 token 日志直接视作接收文本的 token 序列。
+All outputs tokenize differently when retokenized than during generation. C's final-text evaluation must use a consistent retokenization procedure rather than treating the generation-token logs as the received text's token sequence.
 
-## B 如何验收
+## Independent acceptance and scorer audit
 
-准备[轻量环境](../HANDOFF_WORKFLOW.md)，在仓库根目录执行以下三条，不需要模型或 GPU：
+B independently verified all three 30-record batches and explicitly accepted them. B also contributed data-design checks, boundary cases, paired-output analysis, and an exhaustive scorer audit with **345,600 candidate-output evaluations on the development cases and no discrepancies**. This count is not the number of distinct outputs legal under every schema: it includes candidate combinations that fail the corresponding constraint level.
+
+The audit suggests that explicitly providing canonical labels in the inputs may encourage near-deterministic copying. This remains a hypothesis to test with an ablation, not an established cause. At the relevant expression-choice steps under the medium and weak constraints, the current entropy-aware gate opened only 4/24 times. The next stage should test label removal, revise the formal data as needed, inspect measured entropy, and recalibrate tau before freezing formal settings.
+
+Audit code: [data/scorer audit and paired-output analysis](../../scripts/audit_development_data.py). The acceptance reply links B's independent reports and explains the findings.
+
+## Reproduce receiver verification
+
+Prepare the [lightweight environment](../HANDOFF_WORKFLOW.md) and run all three commands from the repository root; no model or GPU is required:
 
 ```bash
 PYTHONPATH=src .venv-review/bin/python -m json_watermark_pilot verify --run runs/development-no-watermark-v03-seed42
@@ -38,21 +48,21 @@ PYTHONPATH=src .venv-review/bin/python -m json_watermark_pilot verify --run runs
 PYTHONPATH=src .venv-review/bin/python -m json_watermark_pilot verify --run runs/development-entropy-kgw-v03-tau010-seed42
 ```
 
-预期三批均为 PASS；各自的 `reports/<run_id>/REPORT.md` 中，语义正确数均为 30。验收会从原始 JSON 和同义表重算语义结果，并核对水印颜色、门控和汇总。
+All three should return PASS. Each `reports/<run_id>/REPORT.md` should show 30 semantically correct outputs. Verification recomputes semantic results from the raw JSON and synonym groups and checks watermark colors, gating, and summaries.
 
-使用生成环境的 tokenizer／LMFE 依赖复现比较，不加载模型权重：
+Reproduce the comparison with the generation environment's tokenizer/LMFE dependencies, without loading model weights:
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/inspect_development.py
 ```
 
-输出 `reports/development-v1-comparison.json` 应与随附 JSON 一致。实际生成使用 MPS BF16；计时不用于方法开销结论。
+The output `reports/development-v1-comparison.json` should match the attached JSON. Actual generation used MPS BF16; the timings do not support method-overhead claims.
 
-## 希望 B 回传什么
+## Next handoffs
 
-1. 实际代码提交、三份验收报告，以及接收／需要修改的结论。
-2. 审核同义表与语义评分：认可表达是否等价，字段错误和表达类别不符是否按约定计错。
-3. 审核正式数据设计：当前模型偏向复制规范状态标签；候选措辞、顺序和任务指令是否需要在开发阶段调整，以获得更充分的表达选择。
-4. 接入文本侧检测；共同确定正式数据、划分、统计规则与参数校准方式，然后再扩大生成规模。
+1. **A → B and C:** run the small label-removal ablation and provide raw outputs, configurations, entropy logs, and a paired comparison.
+2. **B → A and C:** review synonym equivalence and scoring, revise formal inputs/schemas, and deliver the agreed calibration/test split. Wrong business fields or an expression from the wrong category must remain incorrect.
+3. **A → C:** provide the shared watermark/tokenizer contract and development outputs. C implements and tests text-based detection and reports token-boundary diagnostics.
+4. **C → A and B:** return calibration results and proposed parameters using calibration data only. Freeze the formal data, split, statistical rules, and settings together before scaling generation.
 
-这 10 个输入只用于开发。正式阈值、数据划分和结论尚未冻结；当前结果不构成成员 B 已完成数据或评测模块的证明。
+These 10 inputs are development-only. B's completed acceptance and scorer audit do not imply that formal data, detection thresholds, or final evaluation are complete.

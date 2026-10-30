@@ -1,43 +1,43 @@
-# 普通 KGW：实现与复现
+# Standard KGW: implementation and reproduction
 
-[返回 README](../README.md) · [共享规则](../src/json_watermark_pilot/watermark.py) · [固定测试样例](../tests/test_handoff_watermark.py)
+[Back to README](../README.md) · [Shared rules](../src/json_watermark_pilot/watermark.py) · [Fixed test vectors](../tests/test_handoff_watermark.py)
 
-## 实现约定
+## Implementation contract
 
-采用 [KGW 论文](https://arxiv.org/abs/2301.10226)的随机 green list 加软偏置构造，并适配 JSON grammar mask。参考[作者实现](https://github.com/jwkirchenbauer/lm-watermarking/blob/main/watermark_processor.py)核对完整词表划分、logit 偏置及重复 bigram 处理。
+The implementation uses the random green-list and soft-bias construction from the [KGW paper](https://arxiv.org/abs/2301.10226), adapted to a JSON grammar mask. The [authors' implementation](https://github.com/jwkirchenbauer/lm-watermarking/blob/main/watermark_processor.py) informed the full-vocabulary partition, logit bias, and repeated-bigram handling.
 
-- 上下文为前一个 token；在模型完整 logit 词表上抽取 `floor(gamma × vocab_size)` 个绿色 token，再与语法允许集合相交。不会按每一步合法候选重新划分 green list。
-- 本项目分区版本为 `kgw-hmac-sha256-python-sample-v1`：对“版本号 + 前一个 token ID”计算 HMAC-SHA256，以结果初始化独立的 Python `Random`，用 `sample` 抽取固定大小的子集。它与作者 `torch.randperm/simple_1` 的逐 token 分区不同，属于本项目明确记录的 KGW 实例。
-- 分区函数不消耗模型采样的随机数；无 GPU、PyTorch 或模型依赖。固定测试向量用于核对不同 Python 环境的一致性。
-- 顺序：grammar mask → 给合法绿色 token 的原始 logits 加 `delta` → 温度 → 采样。非法 token 保持 `-inf`。当前温度 0.8，`delta=2` 对应温度缩放后的偏置 2.5。
-- `entropy_nats` 始终是 `softmax(grammar-masked logits / temperature)` 的熵，在水印偏置前计算；汇总排除 EOS。
-- 首个生成 token 用 prompt 的最后一个 token 作为上下文；日志记录该上下文。输出侧诊断只读 `token_ids`，跳过首 token，排除 EOS，同一 bigram 只计一次。正式检测规则仍待与 B 一起冻结。
+- The context is the previous token. A set of `floor(gamma × vocab_size)` green tokens is sampled from the model's full logit vocabulary, then intersected with the grammar-allowed set. The green list is not repartitioned over the legal candidates at each step.
+- This project's partition version is `kgw-hmac-sha256-python-sample-v1`: HMAC-SHA256 is computed over the version and previous-token ID; its result seeds an independent Python `Random`, whose `sample` selects a fixed-size subset. Token-level partitions differ from the authors' `torch.randperm/simple_1`; this is an explicitly documented KGW instance.
+- Partitioning does not consume the model sampling RNG and requires no GPU, PyTorch, or model. Fixed test vectors check consistency across Python environments.
+- Processing order: grammar mask → add `delta` to the raw logits of legal green tokens → temperature → sampling. Illegal tokens remain at `-inf`. At temperature 0.8, `delta=2` corresponds to a temperature-scaled bias of 2.5.
+- `entropy_nats` is always the entropy of `softmax(grammar-masked logits / temperature)`, measured before watermark bias; summaries exclude EOS.
+- The first generated token uses the prompt's last token as context, which is logged. Output-side diagnostics read only `token_ids`, skip the first token, exclude EOS, and count each distinct bigram once. Formal detection rules still need to be frozen with C (Vaibhav Mattoo), who now owns detection and calibration.
 
-开发试验固定 `gamma=0.25`、`delta=2.0`、采样种子 42；这些参数尚未经校准选择。公开试验密钥为 `cs521-public-pilot-key-v1`，供双方复现，**不作为私有部署密钥**。manifest 保存分区描述和密钥 SHA256 标识；自定义密钥通过 `--watermark-key` 提供，双方另行共享实际值。
+Development runs fix `gamma=0.25`, `delta=2.0`, and sampling seed 42. These parameters have not been selected through calibration. The public experimental key is `cs521-public-pilot-key-v1`, enabling team reproduction; **it is not a private deployment key**. The manifest stores the partition description and a SHA256 key identifier. Custom keys are supplied through `--watermark-key`; team members must share the actual value separately.
 
-## A 运行小批对照
+## A: run the paired pilot
 
-按 [Pilot 环境说明](PILOT.md)安装生成依赖。在仓库根目录依次执行；两批使用同一固定模型版本、输入、种子和基础采样设置：
+Install generation dependencies using the [pilot environment guide](PILOT.md). Run these commands in order from the repository root. Both batches use the same pinned model revision, inputs, seed, and base sampling settings:
 
 ```bash
 .venv/bin/python -m json_watermark_pilot run --method no_watermark --revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --seed 42 --output-dir outputs/pilot-no-watermark-v02-seed42
 .venv/bin/python -m json_watermark_pilot run --method kgw --revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --seed 42 --gamma 0.25 --delta 2.0 --output-dir outputs/pilot-kgw-v02-seed42
 ```
 
-流水线版本为 0.2.0，配置含源文件指纹。旧版本目录保留；配置或代码变化时使用新目录。同配置再次执行会跳过已有样本，完整批次不会重新加载模型。
+These historical runs use pipeline version 0.2.0, whose configuration includes source-file fingerprints. Retain older directories and use a new directory when the configuration or code changes. Rerunning the same configuration skips existing samples; a completed batch does not reload the model.
 
-## B 离线读取与验收
+## Receiver: inspect and verify offline
 
-按[交接指南](HANDOFF_WORKFLOW.md)准备 `.venv-review` 后：
+After preparing `.venv-review` according to the [handoff guide](HANDOFF_WORKFLOW.md):
 
 ```bash
 PYTHONPATH=src .venv-review/bin/python -m json_watermark_pilot verify --run runs/pilot-no-watermark-v02-seed42 --require-all-correct
 PYTHONPATH=src .venv-review/bin/python -m json_watermark_pilot verify --run runs/pilot-kgw-v02-seed42 --require-all-correct
 ```
 
-除原有文件校验、JSON 和正确性重算外，KGW 验收还从 token ID 和实际密钥重算绿色标记、上下文衔接及去重 bigram 计数。它核对日志的结构与一致性，不重新运行模型或独立证明记录的 logits／概率。
+Alongside file checks, JSON validation, and recomputed correctness, KGW verification recomputes green flags, context continuity, and deduplicated bigram counts from token IDs and the actual key. It checks log structure and consistency; it does not rerun the model or independently establish the logged logits or probabilities.
 
-B 的检测器可复用以下接口，无需拷贝生成端内部逻辑：
+C's detector can reuse this interface without copying generation internals:
 
 ```python
 import json
@@ -52,20 +52,20 @@ for line in (run / "results.jsonl").read_text().splitlines():
     print(row["sample_id"], watermark.token_diagnostic(row["token_ids"]))
 ```
 
-`watermark_diagnostic` 只有去重 bigram 总数、绿色数量和比例，不提供已校准的检测结论。文本检测或重新序列化测试还需用同一 tokenizer 对完整输出重新分词，核对 token 边界；不能用现成 token 日志替代转换后的检测。
+`watermark_diagnostic` contains only the number of distinct bigrams, green count, and green fraction; it does not give a calibrated detection decision. Text-based detection and reserialization tests must retokenize the complete output with the same tokenizer and check token boundaries. Existing generation-token logs cannot substitute for detecting the transformed text.
 
-## 新增日志字段
+## Additional log fields
 
-| 字段 | 含义 |
+| Field | Meaning |
 | --- | --- |
-| `manifest.watermark` | 完整词表大小、分区版本、gamma、delta、key_id 和处理顺序 |
-| `token_trace[].previous_token_id`／`is_green` | 当前采样的上下文及选中 token 的颜色；包含停止 EOS |
-| `allowed_green_count`／`green_probability_before_bias` | 语法约束后的绿色候选数及其偏置前概率质量 |
-| `watermark_bias_applied` | 本步至少一个有限绿色 logit 加了正偏置 |
-| `watermark_effective` | 绿色、红色有限候选同时存在，且偏置为正；这是可改变分布的位置 |
-| `watermark_summary` | 排除 EOS 后，以上两种位置的比例 |
-| `watermark_diagnostic` | 输出 token 的去重 bigram 绿色计数；不依赖熵日志 |
+| `manifest.watermark` | Full vocabulary size, partition version, gamma, delta, key_id, and processing order |
+| `token_trace[].previous_token_id` / `is_green` | Sampling context and selected token's color, including the stopping EOS |
+| `allowed_green_count` / `green_probability_before_bias` | Number of green candidates after grammar constraints and their pre-bias probability mass |
+| `watermark_bias_applied` | A positive bias was added to at least one finite green logit at this step |
+| `watermark_effective` | Finite green and red candidates both exist and the bias is positive; the bias can change the distribution at this position |
+| `watermark_summary` | Fractions of the preceding two types of positions, excluding EOS |
+| `watermark_diagnostic` | Deduplicated green-bigram counts for output tokens, independent of entropy logs |
 
-本轮仅验证实现和对接接口。20 条受控短输出不足以确定检测阈值或估计正式 TPR/FPR；延迟只记录本机顺序试跑结果，未经重复和运行顺序控制。
+This pilot validates implementation and integration interfaces only. Twenty controlled short outputs cannot establish detection thresholds or formal TPR/FPR estimates. Latency records come from sequential local runs without repetition or run-order control.
 
-本轮数值和重新分词发现见[配对交接单](handoffs/pilot-kgw-v02-seed42.md)。可运行 `PYTHONPATH=src .venv/bin/python scripts/inspect_kgw_pilot.py` 重做对照检查；该脚本只加载 tokenizer，不加载模型权重。
+See the [paired handoff](handoffs/pilot-kgw-v02-seed42.md) for the measurements and retokenization findings. Rerun the comparison using `PYTHONPATH=src .venv/bin/python scripts/inspect_kgw_pilot.py`; the script loads only the tokenizer, not model weights.

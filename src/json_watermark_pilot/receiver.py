@@ -188,18 +188,18 @@ def write_report(report, output_dir):
     output.mkdir(parents=True, exist_ok=True)
     (output / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     metrics = report.get("metrics", {})
-    lines = ["# 交接自动验收：" + report["run_id"], "",
-             "自动检查：**{}**；人工接收：**待接收方确认**。".format("PASS" if report["passed"] else "FAIL"), "",
-             "验收代码提交：`{}`；工作区有未提交修改：`{}`。".format(report.get("checked_commit"), report.get("working_tree_modified")), "",
-             "数据一致性：{}；本次是否要求全部答对：{}；全部答对且正常结束：{}。".format(
+    lines = ["# Automated handoff check: " + report["run_id"], "",
+             "Automated checks: **{}**; human acceptance: **pending receiver confirmation**.".format("PASS" if report["passed"] else "FAIL"), "",
+             "Verification commit: `{}`; working tree has uncommitted changes: `{}`.".format(report.get("checked_commit"), report.get("working_tree_modified")), "",
+             "Artifact integrity: {}; all-correct required: {}; all answers correct and generation ended normally: {}.".format(
                  report.get("integrity_passed", False), report.get("require_all_correct", False), report.get("all_correct", False)), "",
-             "| 检查项 | 重新计算结果 |", "| --- | --- |"]
+             "| Check | Recomputed result |", "| --- | --- |"]
     for key in ("planned", "recorded", "json_valid_count", "schema_valid_count", "reference_exact_match_count", "semantic_correct_count"):
         if key == "semantic_correct_count" and key not in metrics:
             continue
-        lines.append("| {} | {} |".format(key, metrics.get(key, "未完成")))
-    lines += ["", "## 问题", ""] + (["- " + str(e).replace("\n", " ") for e in report["errors"]] or ["未发现交接数据一致性问题。"])
-    lines += ["", "## 检查范围", "", "从原始文本、参考答案和 schema 重新评分，并核对文件指纹、样本覆盖、配置和 token 日志结构。",
-              "不加载模型或 tokenizer；不重算 token 解码与模型概率，不计算水印 TPR/FPR。", "",
-              "当前结果不代表成员 B 已接收；接收方应在交接 Issue 中回复报告位置、所用提交和接收／退回结论。", ""]
+        lines.append("| {} | {} |".format(key, metrics.get(key, "not available")))
+    lines += ["", "## Issues", ""] + (["- " + str(e).replace("\n", " ") for e in report["errors"]] or ["No handoff artifact integrity issues found."])
+    lines += ["", "## Scope", "", "Scores are recomputed from raw text, references and schemas. File checksums, sample coverage, configurations and token-log structure are also checked.",
+              "No model or tokenizer is loaded. Token decoding and model probabilities are not recomputed, and watermark TPR/FPR is not measured.", "",
+              "These checks do not establish human acceptance. The receiver should reply in the handoff issue with the report location, checked commit, and acceptance or return decision.", ""]
     (output / "REPORT.md").write_text("\n".join(lines), encoding="utf-8")

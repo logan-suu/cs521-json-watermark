@@ -1,132 +1,131 @@
-# 双人 Git 协作与运行记录交接
+# Contribution and handoff rules
 
-操作入口见 [交接通知与测试指南](docs/HANDOFF_WORKFLOW.md)。每次交付建立一条交接 Issue，接收方回复收到与验收结论；自动报告不替代人工接收。
+Use the [handoff guide](docs/HANDOFF_WORKFLOW.md) for delivery notices, receiver checks, and report templates. Human acceptance is recorded in a handoff Issue.
 
-## 责任划分
+## Ownership and contribution balance
 
-- 成员 A（`logan-suu`）：模型接入、约束解码、KGW／熵感知生成、运行日志及实验队列。
-- 成员 B（[Heyweol](https://github.com/Heyweol)）：任务与 schema、参考答案、检测器、阈值校准、统计分析及图表。
-- 两人共同确认：数据划分、结果格式、密钥派生与 green-list 逻辑、正式实验参数、报告结论。
+- **A — Weipeng Su (`logan-suu`):** model integration, constrained decoding, KGW/entropy-aware generation, configurations, logs, and execution.
+- **B — Haiyue Liu ([Heyweol](https://github.com/Heyweol)):** formal tasks/schemas/references, data splits, semantic scoring, and task-error analysis.
+- **C — Vaibhav Mattoo:** text detector, calibration analysis, detection statistics, confidence intervals, robustness tests, and figures.
+- **All three:** shared interfaces, frozen experimental rules, cross-reproduction, conclusions, report, and presentation. C's GitHub handle has not been recorded; use the actual account when assigning work.
 
-## Git 协作约定
+A's generation work and B's accepted development audit count toward cumulative contribution. C owns a larger share of the remaining core work. Agree effort weights and reviewers before tasks start; credit accepted outputs, substantial review, and integration. Review the balance weekly and rotate coordination/final editing. Each member writes and presents their module.
 
-使用 **一个共同的 main + 每个任务一条短分支**，以负责人前缀区分。两人在同一仓库中协作，每个实际任务开始时从最新 main 创建分支；可以同时有多个独立任务分支。
+## Working language
 
-| 分支示例 | 用途 |
+Maintain documentation, new Issues/PRs, code comments, and default human-readable reports in English. Translate existing documentation in place so links keep working. Optional translation resources and explicitly named translated reports may remain. Preserve original data, published runs, comparison JSON, commits, and authored historical comments for reproducibility.
+
+## Task branches
+
+Use shared `main` plus **one short-lived branch per task**. Start from current `main`; use `a/<task>`, `b/<task>`, or `c/<task>` to identify its owner.
+
+| Example | Purpose |
 | --- | --- |
-| `main` | 双方共享的可复现版本，通过现有自动检查；开发改动通过 PR 合并 |
-| `a/generation-queue` | A 开发一个生成端任务 |
-| `a/results-development-v2` | A 发布一批新实验结果 |
-| `b/text-detector` | B 开发文本侧检测器 |
-| `b/formal-data-v1` | B 提交一个正式数据版本 |
+| `main` | Shared reproducible version; development changes arrive through PRs |
+| `a/generation-queue` | Generation work |
+| `a/results-development-v2` | A new batch of published outputs |
+| `b/formal-data-v1` | Formal data and scoring |
+| `c/text-detector` | Text-side watermark detection |
 
-分支按任务命名，完成并合并后删除；负责人前缀用于识别作者。每条任务分支由负责人维护，改动其他人的分支前先沟通。共享接口、数据与参数的修改在 PR 中明确指出。
+Each branch is maintained by its task owner. Coordinate before editing someone else's branch and flag shared-interface/data/protocol changes in the PR.
 
-### 每次开发的最短流程
+### Minimal development workflow
 
-下面以 B 开发检测器为例，命令在仓库根目录执行，先提交或保存当前工作：
+Save or commit current work first. For example, C starts a detector task with:
 
 ```bash
 git switch main
 git pull --ff-only
-git switch -c b/text-detector
+git switch -c c/text-detector
 ```
 
-完成一小段可检查的改动，运行相关测试后提交并推送：
+After a reviewable change and the relevant tests:
 
 ```bash
 git status --short
 git add src/json_watermark_pilot tests
 git diff --cached
 git commit -m "feat: add text watermark detector"
-git push -u origin b/text-detector
+git push -u origin c/text-detector
 ```
 
-`git add` 的路径按本次实际改动调整；例如数据任务只暂存对应的数据与检查代码。提交说明写清改动内容，一次提交处理一个相关改动。
+Adjust staged paths to this task. Open **Pull requests → New pull request**, base `main`, compare your task branch. Fill the template, inspect the diff and Checks, and use a Draft PR for early feedback. A and B follow the same flow with their prefixes.
 
-随后在 GitHub 打开 **Pull requests → New pull request**，base 选 `main`，compare 选自己的任务分支。填写 PR 模板，检查 diff 和 Checks；需要提前反馈时使用 Draft PR。A 的流程相同，只将分支名换成 `a/<任务名>`。
+### Review and merge
 
-### 审阅和合并
-
-| 改动 | 合并条件 |
+| Change | Merge condition |
 | --- | --- |
-| 生成／检测代码、数据、评分、水印协议、正式参数 | CI 通过；另一位成员审阅并 Approve 后，由作者合并 |
-| Scope、协作规则或共享接口约定 | 双方确认后合并；这是共同规则的变更 |
-| 纯文档排版、错别字、补充已有说明的链接 | 检查内容与链接，CI 通过后可由作者合并 |
+| Generation/detection code, data, scoring, watermark protocol, formal parameters | CI passes; another member reviews and approves before the author merges |
+| Scope, collaboration rules, or shared experimental interfaces | All three members agree |
+| Documentation layout, typos, and links clarifying existing instructions | Author may merge after content/link checks and CI |
 
-所有 PR 等待现有 **Handoff checks** 通过。修改生成、grammar 或水印逻辑时，还需在生成环境运行完整测试：
+Wait for **Handoff checks** on every PR. Changes to generation, grammar, or watermark logic also need the full suite in the generation environment:
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-数据／接收端可在轻量环境运行下列检查；新增检测器也应补充其自身的相关测试：
+The lightweight review environment runs receiver/data checks without model dependencies:
 
 ```bash
 PYTHONPATH=src .venv-review/bin/python -m unittest discover -s tests -p 'test_handoff*.py' -v
 ```
 
-合并统一选择 **Create a merge commit**，让实验记录引用的原始代码提交继续保留在 main 历史中。合并后删除任务分支，下个任务重新从最新 main 开始。
+Add relevant tests for new detector logic. Merge using **Create a merge commit** so producer SHAs referenced by experiments stay in `main` history. Delete the completed task branch and start the next task from updated `main`.
 
-对方暂时没空时，可以继续在任务分支开发并提交 Draft PR；正式数据、接口和参数在双方确认后再用于正式实验。这份文档是团队约定；是否通过 GitHub 分支保护强制执行，另行决定。
+If a reviewer is unavailable, continue independent work on the task branch and open a Draft PR. Freeze formal data, interfaces, and parameters by team agreement before using them in formal testing. These are team conventions; server-side branch protection is a separate decision.
 
-### 同步 main 与处理冲突
+### Syncing and conflicts
 
-开发过程中需要同步队友已经合并的工作时，先提交或保存本机修改，再在自己的任务分支执行：
+Save local work, then run on your task branch:
 
 ```bash
 git fetch origin
 git merge origin/main
 ```
 
-有冲突时，由该任务分支负责人处理；共享字段、评分或水印规则先与另一人确认。解决后暂存文件、完成 merge commit、运行相关检查，再推送更新 PR。已经共享的提交保留原历史，便于定位实验版本。
+The branch owner resolves conflicts. Confirm shared fields, scoring, and watermark rules with the other affected owners; stage resolutions, complete the merge commit, rerun relevant checks, and push. Preserve shared commit history.
 
-## PR 和交接 Issue 各负责什么
+## PRs and handoff Issues
 
-- **PR：** 审查并合并一项代码、数据、文档或结果发布改动。
-- **交接 Issue：** 记录一次完整交付、通知接收方、收集独立验收报告和人工接收结论。
-- 相关 PR 写 `Related to #1` 或对应交接 Issue 链接。交接 Issue 由接收方确认后关闭，避免用 `Closes #1` 等自动关闭关键词关联它。
+A PR reviews and merges a change. A handoff Issue records a coherent delivery, receiver reports, and human acceptance. Link related PRs with `Related to #1` or the relevant Issue URL. Avoid automatic closing keywords such as `Closes #1`, `Fixes #1`, or `Resolves #1` for handoffs. One handoff can span several PRs; routine edits do not each require a new delivery Issue.
 
-一个交接 Issue 可以关联多个 PR；一般小改动不必各开一张交接单。**PR 合并后，交接仍需接收方验收。**
+## Three-member execution flow
 
-## 日常流程
+1. B supplies versioned inputs, schemas, references, scoring rules, and split IDs. A checks grammar feasibility; C checks evaluation metadata.
+2. A runs a small matched label-removal ablation. B checks correctness; C checks diversity, entropy, gate activation, and detection scores.
+3. A publishes calibration outputs. C proposes bias/entropy-threshold candidates and detection calibration; A executes required generation. B checks data separation, and all three freeze the formal configuration.
+4. A publishes the complete test outputs. B recomputes correctness; C combines those results with detection statistics, input-level intervals, robustness, and plots.
+5. C returns diagnostics to A and detection/error results to B directly. Each owner supplies reproducible commands; the team cross-reproduces results before writing conclusions.
 
-1. B 提交数据、schema 和划分版本；双方确认可执行性和语义正确性规则。
-2. A 以该版本生成结果，先用小批 pilot 与 B 联调，再扩大规模。
-3. A 将完整运行记录发布到 `runs/<run_id>/`，提交代码并告知 B 运行编号。
-4. B 读取记录，检查样本覆盖、失败状态及配置，再提交关联该运行编号的评测结果。
-5. 问题反馈包括运行编号、样本编号、方法、种子和具体现象；修复后的新结果使用新运行编号。
+Formal generation starts from agreed, merged code with fixed code SHA, data version, and configuration. Publish results in a separate task branch/PR and record the producer revision. Development runs remain separate from calibration/test data. Existing targets are formal data by November 4 and detector by November 11; confirm feasibility with the expanded team.
 
-正式生成从双方确认并已合并的代码提交启动，固定代码 SHA、数据版本和配置。结果发布另开任务分支与 PR，写明生成时的代码提交及运行编号。开发试跑单独标记，不并入正式测试。
+## Required run package
 
-## 一个运行记录应包含什么
+- `manifest.json`: model revision, tokenizer, generation settings, seeds, method, key identifier, and input/schema fingerprints.
+- `results.jsonl`: unmodified raw text, IDs, generated tokens, entropy, latency, stop reasons, and failures.
+- `summary.json`: planned/recorded/success/failure counts and basic checks.
+- `environment-freeze.txt`: actual environment snapshot.
+- `handoff.json`: run ID, file hashes, and automated readiness.
 
-- `manifest.json`：模型提交版本、tokenizer、生成参数、种子、方法、密钥标识、数据和 schema 指纹。
-- `results.jsonl`：原始逐条输出、唯一编号、token、熵、耗时、停止原因和失败状态。
-- `summary.json`：计划数、实际记录数、成功／失败数和基础检查。
-- `environment-freeze.txt`：实际运行环境快照。
-- `handoff.json`：运行编号、数据与结果文件校验值及交接状态。
+Keep referenced data/schemas at their original paths and contents. New versions use a new directory such as `data/formal-v1/`; new outputs use a new `runs/<run_id>/`. Data/method/parameter changes require a new run ID. Keep `outputs/`, caches, virtual environments, and temporary reports local under `.gitignore`.
 
-数据、参考答案和 schema 保留在仓库的 `data/`；运行记录通过配置中的指纹与相应版本关联。后续数据变化时，要保留或明确指出旧版本，不能让旧运行记录默默指向新数据。
+The original `pilot-no-watermark-seed42` contains 20 inputs, two schema families, no watermark, and seed 42; its three basic checks passed 20/20. These are pilot inputs, not formal test data. The later 90-output development delivery was independently accepted by B in [Issue #1](https://github.com/logan-suu/cs521-json-watermark/issues/1#issuecomment-6480028789).
 
-已被发布运行引用的数据和 schema 保留原路径与内容；新版本使用新的目录，例如 `data/formal-v1/`。运行结果写入新的 `runs/<run_id>/`，数据、方法或参数变化时使用新编号。`outputs/`、模型缓存和虚拟环境保留在本机，继续按 `.gitignore` 排除。
+## Before publishing
 
-当前 `pilot-no-watermark-seed42` 为 20 个输入、两类 schema、无水印、种子 42；三项基础核验均为 20/20。这些输入的 `split=pilot`，用于联调，不进入正式测试集。
+- Cover every planned sample exactly once; preserve explicit failures and truncations.
+- Keep raw text and token logs aligned, without post-hoc repair or formatting.
+- Match manifest settings to execution; distinguish JSON validity, schema validity, and semantic correctness.
+- Tune only on calibration data and freeze thresholds before testing; report actual test FPR.
+- Require automated readiness and the named receivers' acceptance conclusions; evaluate the same immutable raw records.
 
-## 发布前检查
+Small published runs may remain in Git. Larger results can use shared storage with run ID, location, configuration, and hashes retained here.
 
-- 计划样本均有记录，没有重复编号；失败和截断显式保留。
-- 原始文本与 token 日志对应，结果未被事后格式化或修复。
-- manifest 与实际参数一致；JSON／schema 检查和正确性检查分别报告。
-- 校准集和测试集按预先划分使用；阈值在正式测试前冻结。
-- 已验收记录设为 `ready` 后再交接；正式评测保持引用同一份原始记录。
+## Watermark and detector interface
 
-模型缓存、虚拟环境、临时输出和诊断运行保留在本机。当前小型运行记录可随 Git 共享；较大的正式结果以后可转移到共享存储，仓库保留运行编号、位置、配置与文件校验值。
+Generation and detection reuse the actual key, key derivation, green-list construction, context length, and tokenizer configuration. A `key_id` alone cannot reproduce detection. A and C first check fixed token vectors; B reviews evaluation rules. Consistently retokenize final output text for text-side detection; generated token boundaries can differ.
 
-## 加入水印时的接口
+The three generation methods and [development experiment](docs/DEVELOPMENT.md) are complete. C owns the next detector/calibration work through the [shared KGW interface](docs/KGW.md); B owns formal data and scoring. The accepted development audit does not establish formal detection performance.
 
-生成和检测复用同一份密钥派生、green-list、上下文长度及 tokenizer 配置。B 需要获得实际实验密钥及规则，仅有 `key_id` 不足以检测。两人先用固定 token 序列核对 green list，再校准检测阈值。
-
-三种生成方法已跑通，并完成[同义表达开发实验](docs/DEVELOPMENT.md)。[KGW 共享接口](docs/KGW.md)可供 B 接入检测器；开发数据与评分规则待 B 审核，正式检测、校准和统计评测继续按各自主责推进。
-
-流程参考：[GitHub flow 官方说明](https://docs.github.com/en/get-started/using-github/github-flow)。
+Reference: [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow).

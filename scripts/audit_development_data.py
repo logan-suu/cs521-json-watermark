@@ -1,8 +1,8 @@
 """Receiver-side audit of development-v1: data design, exhaustive scorer check and paired outputs.
 
 Needs only the review environment (jsonschema); no model, tokenizer or GPU.
-Hard checks must all pass; findings are design observations for the two members to discuss.
-Every report string is a {"zh", "en"} pair; the HTML report switches language in place.
+Hard checks must all pass; findings are design observations for the team to discuss.
+Reports default to English. Optional {"zh", "en"} translations support the HTML language switch.
 """
 
 import argparse
@@ -28,7 +28,7 @@ RUN_IDS = ["development-no-watermark-v03-seed42", "development-kgw-v03-seed42",
 LEVELS = ["strong", "medium", "weak"]
 EXPECTED_ALIASES = {"strong": 1, "medium": 4, "weak": 8}
 INPUT_PATTERN = re.compile(r"^Order (D\d{3}) has status ([a-z_]+); the quantity is (\d+)\.$")
-LANGS = ("zh", "en")
+LANGS = ("en", "zh")
 
 
 def T(zh, en):
@@ -39,7 +39,7 @@ def text(value, lang):
     return value[lang] if isinstance(value, dict) else str(value)
 
 
-# Reviewer suggestions only; the semantic decision belongs to the two members.
+# Reviewer suggestions only; the semantic decision belongs to the team.
 REVIEW_NOTES = {
     "sent": T("语义偏宽：也可指“发票/通知已发送”，不一定是货物发出。",
               "Broad: may also mean an invoice or notice was sent, not that goods shipped."),
@@ -286,12 +286,13 @@ def audit_scorer(audit, schemas, samples, enums):
                                       "scorer": got, "oracle": want})
     total, seconds = len(grid) * len(samples), time.time() - started
     n_bad = sum(abs(r["scorer_accepts"] - r["oracle_accepts"]) for r in rows.values())
-    audit.check("B", T("穷举全部候选输出，评分器与独立 oracle 零分歧",
-                       "Every schema-legal output enumerated; scorer and independent oracle never disagree"),
+    audit.check("B", T("对开发样本穷举候选组合，评分器与独立 oracle 零分歧",
+                       "Candidate-output evaluations on development cases: scorer and independent oracle agree"),
                 not disagreements and n_bad == 0,
-                T("{:,} 个候选（{} 个配对 × {:,} 种组合），用时 {:.1f}s，分歧 {}".format(
+                T("{:,} 次候选输出评分（{} 个开发样本 × {:,} 种组合，含不符合更严格档位的候选），用时 {:.1f}s，分歧 {}".format(
                     total, len(samples), len(grid), seconds, len(disagreements)),
-                  "{:,} candidates ({} pairs × {:,} combinations), {:.1f}s, {} disagreements".format(
+                  "{:,} candidate-output evaluations ({} development cases × {:,} combinations, including "
+                  "candidates outside stricter levels), {:.1f}s, {} disagreements".format(
                     total, len(samples), len(grid), seconds, len(disagreements))))
     audit.tables["scorer_grid"] = [dict(level=level, kind=kind, label=KIND_LABELS[kind], **rows[(level, kind)])
                                    for level in LEVELS for kind in KIND_ORDER if (level, kind) in rows]
@@ -365,8 +366,8 @@ def audit_aliases(audit, samples, enums):
                     "room for confusion.".format(listing)))
     flagged = [r["alias"] for r in rows if r["note"]]
     audit.finding("C", T("建议人工复核的表达", "Aliases suggested for human review"),
-                  T("{}。理由见同义表一节；是否保留由双方决定。".format("、".join(flagged)),
-                    "{}. Reasons are in the alias table; both members decide whether to keep them.".format(
+                  T("{}。理由见同义表一节；是否保留由团队决定。".format("、".join(flagged)),
+                    "{}. Reasons are in the alias table; the team decides whether to keep them.".format(
                         ", ".join(flagged))))
 
 
@@ -434,15 +435,16 @@ def audit_outputs(audit, schemas, samples, enums, runs_dir):
                                 "synonym": choice[(l, m)][False]} for l in LEVELS for m in methods]
     identical = sum(len({records[(m, sid)]["output_text"] for m in methods}) == 1 for sid in by_id)
     copied = sum(s["reference"]["status_text"] in s["input_text"].split("status ")[1] for s in samples)
-    audit.finding("D", T("模型从不使用同义表达", "The model never uses a synonym"),
+    audit.finding("D", T("本次开发输出未使用同义表达", "No synonyms were used in these development outputs"),
                   T("90 条输出全部选择规范表达；{}/30 个配对的三种方法输出逐字相同。".format(identical),
                     "All 90 outputs use the canonical wording; in {}/30 pairs the three methods produce "
                     "byte-identical text.".format(identical)))
     audit.finding("D", T("规范表达逐字出现在输入原文中", "The canonical wording appears verbatim in the input"),
                   T("{}/30 个配对的 input_text 直接写着规范状态词（如 “has status pending”），"
-                    "status 与 status_text 都可以照抄原文。这是最可能的原因。".format(copied),
+                    "status 与 status_text 都可以照抄原文。这是一个待消融实验验证的可能原因。".format(copied),
                     "In {}/30 pairs the input states the canonical label (e.g. “has status pending”), so both "
-                    "status and status_text can be copied. This is the most likely cause.".format(copied)))
+                    "status and status_text can be copied. Copying is a possible explanation that still needs "
+                    "an ablation experiment.".format(copied)))
 
     decision = defaultdict(list)
     for method in methods:
@@ -525,17 +527,19 @@ UI = {
     "reproduce": T("无需模型或 GPU，可用以下命令复现", "No model or GPU needed; reproduce with"),
     "summary": T("硬性检查 **{ok}/{n} 通过**，设计发现 {f} 条。", "**{ok}/{n} hard checks pass**; {f} design findings."),
     "card_checks": T("硬性检查通过", "hard checks pass"),
-    "card_grid": T("个候选输出被穷举评分", "candidate outputs scored exhaustively"),
+    "card_grid": T("次候选输出评分", "candidate-output evaluations"),
     "card_outputs": T("条真实输出独立复核", "real outputs re-scored independently"),
     "card_findings": T("条设计发现待讨论", "design findings to discuss"),
     "result": T("结果", "Result"), "check": T("检查", "Check"), "evidence": T("依据", "Evidence"),
     "level": T("档位", "Level"), "kind": T("候选类型", "Candidate type"), "candidates": T("候选数", "Candidates"),
     "scorer": T("评分器判对", "Scorer: correct"), "oracle": T("oracle 判对", "Oracle: correct"),
     "grid_intro": T("对每个配对，枚举 weak schema 中所有 order_id × status × quantity × status_text 组合，"
-                    "分别交给仓库评分器和本脚本独立编写的 oracle。两列必须逐行相等。",
+                    "分别交给仓库评分器和本脚本独立编写的 oracle。两列必须逐行相等。"
+                    "这是对开发样本重复评分的次数，组合中包括不符合更严格档位 schema 的候选。",
                     "For every pair, all order_id × status × quantity × status_text combinations from the weak "
                     "schema go to both the repository scorer and an independently written oracle. The two columns "
-                    "must match on every row."),
+                    "must match on every row. These are repeated evaluations across development cases, and "
+                    "the grid includes candidates outside the stricter levels' schemas."),
     "edge_title": T("格式边界用例", "Format edge cases"), "case": T("用例", "Case"),
     "output_text": T("输出文本", "Output text"), "json_valid": T("合法 JSON", "Valid JSON"),
     "schema_valid": T("符合 schema", "Schema-valid"), "semantic": T("判为正确", "Scored correct"),
@@ -568,7 +572,7 @@ def head_sha():
     return ref
 
 
-def render_markdown(audit, lang="zh"):
+def render_markdown(audit, lang="en"):
     u = {k: v[lang] for k, v in UI.items()}
     ok = sum(c["ok"] for c in audit.checks)
     lines = ["# " + u["title"], "", "{} `{}`. {}".format(u["commit"], head_sha()[:12], u["summary"].format(
@@ -642,7 +646,7 @@ def render_html(audit):
     ok = sum(c["ok"] for c in audit.checks)
     grid_total = sum(r["candidates"] for r in audit.tables["scorer_grid"])
     parts = ['<button id="lang-toggle" type="button" onclick="toggleLang()">'
-             '<span class="l-zh">English</span><span class="l-en">中文</span></button>',
+             '<span class="l-zh">Switch to English</span><span class="l-en">Switch to Chinese</span></button>',
              "<h1>{}</h1>".format(bi(UI["title"])),
              '<p class="meta">{} <code>{}</code> · {} <code>python scripts/audit_development_data.py</code></p>'.format(
                  bi(UI["commit"]), html.escape(head_sha()[:12]), bi(UI["reproduce"])),
@@ -720,12 +724,12 @@ function toggleLang() { setLang(document.documentElement.lang === "zh" ? "en" : 
 (function () {
   var query = new URLSearchParams(location.search).get("lang"), saved = null;
   try { saved = localStorage.getItem("auditLang"); } catch (e) {}
-  setLang(query === "en" || query === "zh" ? query : saved === "en" ? "en" : "zh");
+  setLang(query === "en" || query === "zh" ? query : saved === "zh" ? "zh" : "en");
 })();
 """ % json.dumps(UI["title"], ensure_ascii=False)
-    return ('<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>{}</title><style>{}</style></head>'
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{}</title><style>{}</style></head>'
             "<body>{}<script>{}</script></body></html>").format(
-        html.escape(UI["title"]["zh"]), style, "".join(parts), script)
+        html.escape(UI["title"]["en"]), style, "".join(parts), script)
 
 
 def main():
@@ -735,7 +739,7 @@ def main():
     audit = run_audit()
     out = Path(args.report_dir)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "REPORT.md").write_text(render_markdown(audit, "zh"), encoding="utf-8")
+    (out / "REPORT.md").write_text(render_markdown(audit), encoding="utf-8")
     (out / "REPORT.en.md").write_text(render_markdown(audit, "en"), encoding="utf-8")
     (out / "report.html").write_text(render_html(audit), encoding="utf-8")
     (out / "audit.json").write_text(json.dumps({"passed": audit.passed, "checks": audit.checks,
