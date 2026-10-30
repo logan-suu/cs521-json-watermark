@@ -1,174 +1,173 @@
-# JSON 约束生成中的统计水印
+# Statistical Watermarking in JSON-Constrained Generation
 
-来源：[Google Docs 在线 Scope](https://docs.google.com/document/d/1e4QaFRrZUhxy1eXmLjob3UcY-0oss8w9QlDTrXnkP30)。快照日期：2026-10-24。
+CS521 Trustworthy AI Systems — Course Project Scope
 
-此文件保存完整项目范围和双人分工，供仓库成员直接阅读。在线文档用于讨论；项目范围调整后，需同步更新此快照及 README。该快照不会自动同步。
+The [original scope document](https://docs.google.com/document/d/1e4QaFRrZUhxy1eXmLjob3UcY-0oss8w9QlDTrXnkP30) records the earlier two-person design. The [current English team guide](https://docs.google.com/document/d/1bdZ6UaIWbAEgOqs7ezmQIMLCP_1creqb6HwpGRzAb-Y) describes the three-person division of work. This file is the repository scope reference, updated on 2026-10-30; the Google Docs and repository do not synchronize automatically. Update the relevant documents together when the agreed scope changes.
 
+This is a controlled experimental project on the relationship between JSON generation constraints and statistical watermark detection, including a simple entropy-aware KGW variant. The core contribution is a reproducible evaluation and an explanation of failure conditions. Completion does not require model training, a complex theorem, or outperforming the baseline.
 
-CS521 Trustworthy AI Systems｜课程项目 Scope（建议稿）
+## 1. Goals and research questions
 
-项目定位：以受控实验为主，研究 JSON 生成约束与统计水印检测之间的关系，并实现一个简单的熵感知 KGW 变体。核心成果是可复现的评测和对失败条件的解释，不以训练模型、复杂定理或一定优于基线为完成前提。
+While preserving JSON schema compliance and correct task answers, measure how constraint strength affects watermark detection, and test whether deciding when to inject a watermark from the remaining token choices improves the tradeoff between detection and task correctness.
 
-## 1. 研究目标与问题
+- **RQ1:** Across weak, medium, and strong constraints on the same task, how do standard KGW detection, task correctness, and grammar-conditioned entropy change?
+- **RQ2:** Does entropy-aware injection reduce correctness loss relative to standard KGW? At comparable correctness, how does detection compare?
+- **RQ3:** How much watermark evidence survives a change in JSON representation that preserves its data?
 
-在保持 JSON schema 合法和任务答案正确的前提下，量化约束强度对水印检测的影响，判断按剩余选择空间决定是否注入水印，能否改善检测能力与任务正确性之间的折中。
+Detection is limited to the presence of a watermark associated with a known key. The results must not be interpreted as general human-versus-AI text classification.
 
-- RQ1：在同一任务的弱、中、强三种约束下，普通 KGW 的检测率、正确率及约束后的熵如何变化？
+## 2. Required scope
 
-- RQ2：相较普通 KGW，熵感知注入是否减少正确性损失？在相近正确率下，检测表现如何？
+Complete the core pipeline, scoring, and statistical checks before starting extensions.
 
-- RQ3：JSON 内容不变、表示方式改变后，水印证据会保留多少？
-
-检测对象限定为“是否嵌入已知密钥对应的水印”，不将实验结论解释为通用的人类／AI 文本识别能力。
-
-## 2. 最低交付范围
-
-下表为必做范围；扩展实验须在核心流程、评分和统计检查完成后启动。
-| 项目 | 必做范围 |
+| Component | Required scope |
 | --- | --- |
-| 模型 | 一个可访问 logits、支持约束解码的开源小模型；先在 1B–3B 级别试运行。 |
-| 任务与数据 | 5 类 schema 模板；约 200 个独立输入，均有可自动核验的参考答案。 |
-| 约束版本 | 同一输入构造弱、中、强三个版本，共约 600 个 prompt–schema 配对。 |
-| 方法 | 无水印、普通 KGW、熵感知 KGW；统一语法约束和基础解码设置。 |
-| 重复与密钥 | 主实验 3 个采样种子；固定主密钥；第二密钥在小子集复核。 |
-| 预算 | 主实验约 5,400 次生成；另预留少量调参和密钥复核；先测吞吐再扩量。 |
-| 评价重点 | 固定误报水平下的检出率、语义正确性、熵与长度分析、序列化鲁棒性。 |
+| Model | One open-weight model with access to logits and constrained decoding; begin in the 1B–3B range. The current development model is Qwen2.5-1.5B-Instruct. |
+| Tasks and data | Five schema families; approximately 200 independent inputs with automatically checkable reference answers. |
+| Constraint versions | Weak, medium, and strong versions of each input: approximately 600 prompt–schema pairs. |
+| Methods | No watermark, standard KGW, and entropy-aware KGW, with shared grammar constraints and base decoding settings. |
+| Repeats and keys | Three sampling seeds for the main experiment, one fixed primary key, and a small check with a second key. |
+| Generation budget | Approximately 5,400 main-experiment generations, plus limited calibration and second-key runs; measure throughput before scaling. |
+| Evaluation focus | Detection at a target false-positive rate, semantic correctness, entropy and length analysis, and reserialization robustness. |
 
+## 3. Tasks, schemas, and constraint design
 
+Use two controlled task types with programmatically generated inputs and checkable answers: field extraction from short records, and classification using explicit rules. The five schema families cover flat objects, nested objects, arrays of objects, mixed-type fields, and multiple enumeration fields. Generate approximately 40 independent inputs per family, for a total of 200.
 
-## 3. 任务、schema 与约束设计
+Provide three constraint versions of each input while preserving the business fields, correct answer, and semantic content as closely as possible. Primarily vary the number of approved expressions in explanation or expression fields. Weak constraints may allow 8–16 expressions per meaning, medium constraints approximately four, and strong constraints one. The current development dataset uses 8/4/1. Candidate expressions must cover every semantic class: the schema must not use the correct answer for an individual example to exclude incorrect classes.
 
-采用两类可程序生成并自动核验的受控任务：从短记录中抽取字段，以及依据明确规则进行分类。构造 5 类 schema 模板，覆盖浅层对象、嵌套对象、对象数组、混合类型字段和多枚举字段。每类生成约 40 个独立输入，共 200 个。
+The number of legal candidates and the measured entropy need not move together. Weak, medium, and strong are design labels; analyze the actual grammar-conditioned probability distribution. Keep key order and compact serialization fixed in the core experiment so whitespace and arbitrary key ordering do not become the primary watermark carriers.
 
-每个输入配套三种约束版本，尽量保留相同业务字段、正确答案和语义内容；主要改变说明／表达字段的候选表述数量。弱约束可为每种含义提供 8–16 种预先认可的表达，中约束提供约 4 种，强约束提供 1 种。候选表同时覆盖所有语义类别，不能利用单个测试样本的正确答案排除错误类别。
+This controlled design enables precise scoring and interpretation. Conclusions apply to the structured tasks tested. Free-string fields and real operational data are extensions, not required deliverables.
 
-合法候选数和实测熵不一定同步变化，弱、中、强是设计标签，实际分析以约束后的概率分布为依据。核心实验固定键顺序和紧凑序列化格式，避免把空白或任意键顺序作为主要水印载体。
+Include a small boundary check in which the input, correct content, and serialization are fixed and only one output string is permitted. Under those conditions, a watermark cannot be embedded by changing the string while preserving all conditions. Treat this as a boundary example, not a universal capacity theorem.
 
-这套受控设计便于准确评分和解释因果因素；结论限定在所测试的结构化任务。自由字符串字段和真实业务数据列为扩展，不纳入最低交付。
+## 4. Methods and implementation boundaries
 
-另设一个小型边界检查：固定输入、正确内容和序列化方式后，只允许唯一输出字符串。此时保持条件不变就无法通过改变字符串嵌入水印；该检查不作为普遍容量定理。
+**No watermark:** Use the same model, prompt, grammar decoder, and sampling settings, with watermark bias disabled. This supplies the task-correctness baseline and negative examples for detector calibration and evaluation.
 
-## 4. 三种方法与实现边界
+**Standard KGW:** Apply a key-driven green-list probability bias while keeping the grammar mask active. In the current implementation, the key partitions the full vocabulary and the bias can affect only grammar-legal candidates; it must never restore an illegal token. See [KGW implementation details](KGW.md) and reference [1].
 
-无水印：使用相同模型、prompt、grammar decoder 和采样设置，关闭水印偏置。它提供任务正确率基准，并作为检测器的负样本来源。
+**Entropy-aware KGW:** After grammar masking and before watermark bias, compute entropy H from the normalized token distribution under the fixed base decoding settings. Apply the same KGW bias δ only when H exceeds threshold τ. Keep key derivation, green-list fraction, and other settings shared with standard KGW.
 
-普通 KGW：在语法允许的候选 token 上执行密钥驱动的 green-list 概率偏置。语法掩码始终生效，不允许水印恢复非法 token。[1]
+Use a fixed KGW detector that does not require model probabilities, with the full output text and a consistent repeated-context policy. Entropy is used during generation and for analysis; an entropy-weighted detector is outside the core scope. Calibrate the detection thresholds for the two watermarked methods separately so their actual false-positive rates can be compared.
 
-熵感知 KGW：在语法掩码之后、水印偏置之前，根据固定解码设置下的归一化 token 分布计算熵 H；当 H 高于阈值 τ 时施加普通 KGW 偏置 δ，否则不注入。除这一门控规则外，保持密钥生成、green-list 比例及其余流程一致。
+Choose settings only on calibration data from a small, predefined set of δ values. For the entropy-aware method, also choose τ from two predefined entropy quantiles. Retain a direct comparison at the same δ, and report the detection–correctness tradeoff. Claim a detection advantage only when correctness is comparable. Freeze all selected settings before testing; do not repeatedly tune them against test outcomes.
 
-先固定一个不依赖模型概率的 KGW 检测器，使用完整输出和相同的重复上下文处理规则。熵只用于生成阶段；本项目核心范围不同时设计熵加权检测器。两种有水印方法分别校准检测阈值，使其实际误报水平可比。
+## 5. Experiment size and evaluation rules
 
-仅在校准集上从少量预先规定的 δ 候选中选择设置；熵感知方法再从两个预设熵分位点中选择 τ。保留相同 δ 的直接对照，并报告检测率与正确率的折中；只有在正确率接近时才比较检测优势。参数选定后冻结，测试结果不能用于反复调参。
+**Data split:** Allocate approximately 10 inputs per schema family to tuning and threshold calibration, and 30 to final testing: 50 calibration inputs and 150 held-out test inputs. All constraint versions and repetitions of an input must stay in the same split. Schema templates may be reused across splits; the core experiment does not claim generalization to unseen schema families.
 
-## 5. 实验规模与评测规则
+Use three predefined sampling seeds and one fixed watermark key with paired settings across methods. The main experiment is approximately:
 
-数据划分：每类模板约 10 个输入用于调参与阈值校准、30 个用于最终测试，总计 50 个校准输入和 150 个测试输入。同一输入的三种约束版本和所有重复必须属于同一划分。模板可复用；核心实验不声称对未见 schema 家族的泛化。
+**1 model × 200 inputs × 3 constraint levels × 3 methods × 3 seeds = 5,400 generations**, including 4,050 final-test generations. Keep additional tuning to approximately 1,000 generations or fewer.
 
-主实验使用 3 个预先固定的采样种子和一个固定水印密钥，各方法采用配对设置。核心规模约为 1 个模型 × 200 个输入 × 3 种约束 × 3 种方法 × 3 个种子 = 5,400 次生成，其中最终测试部分为 4,050 次。少量额外调参控制在约 1,000 次以内。
+Use a second key on approximately 30 predefined test inputs to check the main trends once. Reuse scorable no-watermark outputs and generate only the two watermarked methods, for approximately 180 additional generations. This checks obvious dependence on one key; it does not establish performance for all keys.
 
-另用第二个密钥，在预先固定的约 30 个测试输入上做一次关键趋势复核；复用可评分的无水印输出，只增加两种水印方法的生成，约 180 次。该复核检查明显的单密钥依赖，不据此声称对所有密钥成立。
+- **Primary: TPR at a target FPR of 5%.** Select thresholds on calibration data and report both actual TPR and actual FPR on test data. Calibrate separately for each model, constraint level, and detection scheme, and report confidence intervals. A 1% FPR target is an extension requiring enough independent negative examples.
+- **Primary: semantic correctness.** Parse and check business fields; report field accuracy and whole-record accuracy. Controlled explanation fields must also match the correct class, entities, and facts. Invalid or truncated outputs count as task failures and must not be removed from accuracy statistics.
+- **Explanatory: grammar-conditioned entropy.** Record average entropy after grammar constraints and before watermark bias, together with the fraction of low-entropy or forced positions. Use entropy as an explanatory variable, not as a direct measure of embeddable capacity.
+- **Supporting:** JSON parse rate, schema compliance, output token count, watermark activation fraction, and generation latency relative to no watermark. Measure latency on the same hardware and batch settings, excluding model loading and initial warm-up.
 
-- 主要指标——TPR@目标 FPR 5%：用校准集选阈值，在测试集同时报告实际 TPR 和 FPR。每个模型、约束强度和检测方案分别校准，并报告置信区间。1% FPR 仅在增加足量独立负样本后作为扩展指标。
+Fix temperature, sampling truncation, maximum length, and grammar implementation. Report the actual length distribution and recheck key trends within comparable length ranges. Analyze models separately; token counts from different tokenizers are not directly equivalent.
 
-- 主要指标——语义正确率：解析后核验业务字段，报告字段准确率和整条记录全对率；受控说明字段也须与正确类别、实体和事实一致。非法或被截断输出计为任务失败，不从准确率统计中删去。
+Use independent inputs as the resampling units for paired bootstrap confidence intervals, carrying all constraint levels, methods, and seeds for each sampled input together. Repeated generations do not create additional independent tasks. Report per-family results as well as overall averages so localized failures remain visible.
 
-- 解释指标——grammar-conditioned entropy：记录水印偏置前、语法约束后的平均熵，以及低熵／强制位置比例。熵作为解释变量，不直接称为可嵌入容量。
+## 6. Required robustness tests
 
-- 辅助指标——JSON 可解析率、schema 符合率、输出 token 数、水印激活位置比例，以及生成延迟相对无水印的开销。延迟在相同硬件和批量设置下测量，排除模型加载与首次预热。
+Apply each data-preserving transformation separately to successfully parsed JSON:
 
-固定温度、采样截断策略、最大长度和 grammar 实现，报告实际长度分布，并在相近长度区间复查关键趋势。不同模型分别分析，不将不同 tokenizer 的 token 数直接视为完全等价。
+- Remove optional whitespace and serialize as compact JSON.
+- Serialize with a consistent alternative indentation format.
+- Sort object keys where application semantics permit, preserving array order, values, and types.
 
-统计时以独立输入为重采样单位，对该输入的所有强度、方法和种子一同进行配对 bootstrap；重复生成不视为新增独立任务。补充各 schema 家族的结果，避免总体平均掩盖局部失败。
+Verify parsed-data equivalence before scoring. In the primary analysis, freeze the original detector and thresholds, transform both watermarked and no-watermark outputs identically, and report TPR/FPR again, along with the token-change fraction. Retain the parse-failure rate separately; robustness on successful parses does not describe all generated outputs. Recovery experiments with recalibration are optional and must be reported separately.
 
-## 6. 必做鲁棒性测试
+## 7. Deliverables and completion criteria
 
-只对成功解析的 JSON 做下列保持内容不变的转换，并分别报告结果，不将多种变化混成单一测试。
+- A reproducible pipeline for data and reference generation, all three methods, constrained decoding, detection, automatic scoring, serialization transformations, and result aggregation. Record model/tokenizer revisions, parameters, key configuration, and seeds.
+- A small task/schema benchmark that distinguishes templates, independent inputs, constraint versions, and repeated generations, retaining the calibration/test split.
+- Four main result groups: constraint strength versus detection; detection versus correctness; entropy/output length versus detection; and detection before and after reserialization. Include actual false-positive rates and uncertainty.
+- A course report and presentation explaining related work, experimental design, implementation assumptions, findings, failure cases, and limits.
 
-- 去掉可省略空白，重新序列化成紧凑 JSON。
+The project is complete when controlled comparisons can answer the three research questions and the results are reproducible. Failure of entropy-aware KGW to outperform the baseline is a valid outcome. Do not increase TPR by relaxing correctness requirements, concealing false positives, or reporting only favorable settings.
 
-- 采用统一的另一种缩进格式重新序列化。
+## 8. Current progress and remaining sequence
 
-- 在应用语义允许时对对象键排序；保留数组顺序、字段值和类型。
+### Verified development work
 
-先验证解析前后的数据等价性。主分析冻结原始检测器与阈值，对带水印和无水印样本执行相同转换，重新报告 TPR／FPR，并记录 token 变化比例。解析失败率另行保留，不能把只在成功样本上的鲁棒性结果当成全部输出的表现。需要重新校准的恢复实验单列为扩展。
+A has implemented the generation pipeline, all three methods, constrained decoding, and token/entropy logs. The current development experiment contains 10 independent inputs, one schema family, three constraint versions, three methods, and one seed: 90 outputs. All 90 passed JSON, schema, and semantic checks.
 
-## 7. 交付物与完成标准
+B independently accepted the development delivery in [Issue #1](https://github.com/logan-suu/cs521-json-watermark/issues/1#issuecomment-6480028789), and the audit code was merged at `c3ee66888e90c46787b4576cc83a369e7f521d6a`. The Issue remains open, but that administrative state does not negate the explicit acceptance. The audit found no scoring discrepancies across 345,600 candidate-output evaluations on the development cases; these are evaluations, not 345,600 distinct schema-legal outputs.
 
-- 一套可复现流程：数据和参考答案生成、三种方法、约束解码、检测、自动评分、序列化转换及结果汇总。记录模型／tokenizer 版本、参数、密钥配置和随机种子。
+For a given input and constraint level, all three methods produced the same text. The model always selected the canonical expression. No detection advantage or formal TPR/FPR result has been demonstrated. The audit suggests that copying canonical labels from the input may explain the low expression diversity, but a controlled ablation is still needed. The entropy threshold τ=0.1 nats is a development setting, not a calibrated formal setting.
 
-- 一份任务与 schema 小型基准：明确区分模板、独立输入、约束版本和重复生成，保留校准／测试划分。
+The five-family formal dataset, final detector, calibration settings, and formal evaluation remain to be completed. See the [development handoff](handoffs/development-v1.md) for raw run references and limitations.
 
-- 四组主要结果：约束强度与检测表现；检测率与正确率折中；熵／输出长度与检测的关系；重新序列化前后的检测表现。包含误报率和不确定性。
+### Remaining implementation stages
 
-- 课程报告与展示：说明相关工作、实验设计、实现假设、主要发现、失败案例及适用边界。
+1. **Ablation and data revision:** A tests whether removing explicit canonical labels increases expression diversity. B reviews class balance, synonyms, references, and scoring. C starts the detector against the existing 90 outputs and analyzes text-side tokenization and scores.
+2. **Freeze the design:** B completes the five families and approximately 200 inputs, with grouped splits. A checks constrained generation on a small batch. C defines detector and statistical rules; A and C select generation settings using calibration data only. All three freeze data, parameters, thresholds, and analysis rules before test generation.
+3. **Evaluate:** A runs the frozen main experiment and second-key subset. B checks task correctness, references, and error categories. C checks coverage, computes detection statistics and confidence intervals, and runs reserialization tests. Together, check length confounding, false positives, missing runs, and duplicates.
+4. **Explain and deliver:** Complete tradeoff plots, failure analysis, cross-reproduction, the report, and the presentation. Prioritize the required deliverables before extensions.
 
-完成标准：能够用受控对照回答三个研究问题，且结果可复现。熵感知方法未胜出仍可构成有效结论；不能为了取得更高 TPR 而放松正确性要求、增加未说明的误报，或只报告有利设置。
+If initial throughput shows that resources are insufficient, agree to reduce the benchmark to 100 independent inputs and lock the revised split before inspecting formal test outcomes. Report the resulting wider uncertainty honestly.
 
-## 8. 实施顺序与范围控制
+Optional extensions, in order: reproduce main findings on a second small model; test real free-string tasks; add enough negative examples to study 1% FPR; only then consider larger models or additional watermark algorithms. A 7B model, 300–500 independent schemas, training/fine-tuning, a universal grammar-capacity theorem, and comprehensive attack evaluation are not required.
 
-阶段一——跑通：先用一个模型、两类 schema 和约 20 个输入验证三种方法、评分与日志；测量吞吐和内存，确认语法合法性及熵记录正确。
+## 9. Three-person ownership and collaboration
 
-阶段二——冻结：补齐 5 类模板和参考答案，确定约束版本与划分；仅用校准集选择少量参数，并冻结统计和检测规则。
+Each module has one accountable owner, with implementation, verification, and writing responsibilities. The experiment size is unchanged by the addition of a third member.
 
-阶段三——评测：运行主实验、第二密钥子集和序列化测试，检查长度混淆、误报及置信区间。
-
-阶段四——解释与交付：整理折中曲线、失败案例和复现材料，完成报告。若试运行表明资源不足，可在查看正式测试结果之前，把独立输入降为 100 个并锁定新划分，如实报告更宽的置信区间。
-
-可选扩展按顺序进行：第二个小模型复现主要结论；真实自由字符串任务；增加负样本研究 1% FPR；最后才考虑更大模型或额外水印算法。7B 模型、300–500 个独立 schema、训练／微调、通用 grammar 容量定理和全面攻击评测均不属于最低交付。
-
-## 9. 双人团队分工与协作
-
-推荐按“生成与水印”和“数据与评测”两个模块分工。成员 A 主责生成系统，成员 B 主责评测系统；每人都承担实现、实验和写作，并交叉验收对方的核心结果。A／B 是角色占位，可按个人经验互换。实验规模沿用前文，不因分工增加模型、方法或测试条件。
-
-### 9.1 职责与交付物
-
-每项工作指定一名主责人，另一人负责接口配合和审阅。分工如下：
-| 工作模块 | 成员 A：生成与水印 | 成员 B：数据与评测 |
+| Member | Primary responsibility | Required outputs |
 | --- | --- | --- |
-| 数据与 schema | 审核三档约束能否实际解码，检查任务语义保持。 | 主责模板、任务实例、参考答案、自动评分规则和数据划分。 |
-| 生成与水印 | 主责模型接入、约束解码、三种方法、熵与 token 日志。 | 用固定样本核验格式、输出完整性及评分接口。 |
-| 检测与统计 | 提供共享密钥／green-list 函数，核对生成端一致性。 | 主责检测器、阈值校准、TPR／FPR、置信区间和结果汇总。 |
-| 正式实验 | 主责配置清单、批量运行、失败恢复、资源与延迟记录。 | 审核配对条件、漏跑／重复、失败处理及原始结果可追溯性。 |
-| 鲁棒性与图表 | 协助重分词、检测一致性及异常生成问题排查。 | 主责重新序列化、数据等价性检查、鲁棒性分析和主图。 |
-| 写作与复现 | 主笔方法／实现；交叉复现评测与绘图。 | 主笔实验／分析；交叉复现小规模生成。 |
+| **A — Weipeng Su (`logan-suu`)** | Generation and watermark implementation; label-removal ablation; formal generation and run provenance | Reproducible generation commands, immutable outputs and manifests, token/entropy logs, latency records, and methods/implementation writing |
+| **B — Haiyue Liu (`Heyweol`)** | Formal inputs, schemas, references, split design, scoring rules, and task-correctness analysis | Five-family benchmark, calibration/test split, scoring tests, correctness/error analysis, and data/experimental-design writing |
+| **C — Vaibhav Mattoo (GitHub handle to be confirmed)** | Text-based detector, calibration analysis, detection statistics, reserialization robustness, and main plots | Detector and tests, frozen calibration results, actual TPR/FPR and confidence intervals, robustness checks, reproducible figures, and detection/results writing |
 
+### 9.1 Shared interfaces
 
+- **Data interface:** B provides stable input/sample identifiers, family, input, schema, references, approved expressions, and split. A checks grammar executability; C checks grouping and split metadata. Every constraint version and seed of an input stays together.
+- **Generation interface:** A publishes raw output text and enough provenance for offline scoring: sample/input IDs, family, constraint level, method, seed, key identifier, model/tokenizer revision, raw output, generated token sequence, entropy summaries, latency, status, and configuration/run IDs. Preserve failures.
+- **Detection interface:** A and C share key derivation, green-list generation, and tokenizer settings, verified on fixed examples. C consistently retokenizes the final received text for text-side detection. Generated token traces are diagnostic evidence, not a replacement for received-text tokenization. The detector does not silently use entropy logs or references unavailable under the agreed detection scheme.
+- **Evaluation interface:** B supplies per-record correctness and error categories. C joins them to detection scores by stable IDs, documents denominators and exclusions, and publishes reproducible tables and figures. A checks that runs match the frozen generation plan.
 
-### 9.2 开始前共同确定的接口
+C can begin with the existing 90 development outputs and fixed token examples; there is no need to wait for formal data or new GPU runs. B can develop data/scoring checks using hand-constructed valid and invalid outputs. Where generation hardware is shared, A manages the generation queue; machine waiting time is not personal contribution.
 
-- 任务接口：共同确认研究问题、三档约束、语义正确性规则和校准／测试划分。B 提供样本编号、输入、schema、参考答案和划分；A 用同一批样本核验 grammar 能否实际执行。
+### 9.2 Handoff directions
 
-- 结果接口：A 输出可离线评分的记录，至少包含样本编号、schema 家族、约束强度、方法、采样种子、密钥标识、模型／tokenizer 版本、原始输出、token 序列、熵汇总、延迟、运行状态和配置编号。两人先用约 20 条记录联调。
+The main delivery chain is **B → A → C**, with direct B–C coordination and feedback in all directions.
 
-- 检测接口：生成和检测复用同一份密钥派生、green-list 及 tokenizer 配置；A 提供共享函数，B 用固定例子核对结果。B 的检测分数只使用核心方案允许的信息，熵日志用于分析，不暗中加入检测器。
+| Direction | Delivery |
+| --- | --- |
+| B → A | Versioned inputs, schemas, references, scoring rules, and grouped splits |
+| A → B | Ablation/generated outputs, failures, completeness records, and grammar feasibility feedback |
+| A → C | Raw text, manifests, tokenizer/key protocol, traces, calibration runs, and formal outputs |
+| C → A | Calibrated settings, detector diagnostics, and a specific list of required reruns |
+| B → C | Input groups, split labels, scoring program, per-record correctness, and error categories |
+| C → B | Detection scores, false positives/negatives, robustness results, and analysis for joint interpretation |
 
-B 可先用手工构造的合法／非法输出和固定 token 样例开发评分、检测及序列化脚本，无需等待全部生成代码完成。有共享 GPU 时，由 A 统一管理生成队列，B 主要做离线评测；计算等待时间不等同于个人工作量。
+Use [the handoff workflow](HANDOFF_WORKFLOW.md) for a delivery's version, files, commands, expected outcomes, and explicit receiver decision. Each task starts on a short-lived `a/<task>`, `b/<task>`, or `c/<task>` branch. Pull requests merge code or documents; handoff Issues track the receiver's acceptance and must not be closed automatically by a PR.
 
-### 9.3 四个里程碑与验收
+### 9.3 Milestones and acceptance
 
-- 里程碑一——接口跑通：A 完成模型接入、无水印约束生成和基础日志；B 完成两类 schema、参考答案及评分程序。共同验收约 20 个输入，确认输出可解析、失败可追踪、双方结果格式兼容。
+1. **C onboarding and interface agreement:** C independently verifies the existing three development runs and delivers a detector prototype with tests. A answers generation/protocol questions; B explains accepted data/scoring findings. Initial scores are development diagnostics, not formal TPR/FPR claims.
+2. **Formal data and calibration freeze:** B delivers the benchmark and split; A completes the small-batch check and calibration generation; C completes detector validation and calibration analysis. All three record the frozen settings before formal test generation.
+3. **Experiment and analysis:** A publishes complete formal records; B returns task-correctness results; C returns detection, uncertainty, robustness, and plots. Independently check pairing, coverage, and failure handling.
+4. **Cross-reproduction and submission:** B reproduces a small generation batch, A reproduces an evaluation or main figure, and C reproduces the relevant data/scoring checks. Each member writes and presents their module, reviews the whole report, and can explain the main findings.
 
-- 里程碑二——方法与规则冻结：A 完成普通 KGW、熵感知 KGW 和熵记录；B 补齐约 200 个输入、三档约束、划分及检测流程。仅用校准集选择参数和阈值，共同冻结配置、任务清单及正式分析规则。
+Hold a short joint acceptance at each milestone and synchronize progress/blockers every 2–3 days. Any resource-driven reduction follows Section 8. Changes motivated by test outcomes require a clearly redefined experiment; no member may selectively rerun favorable conditions.
 
-- 里程碑三——实验与分析完成：A 主责按冻结清单运行主实验和第二密钥子集、保存完整记录；B 主责覆盖检查、准确率／TPR／FPR、置信区间和序列化测试。共同检查长度混淆、失败样本及是否存在漏跑／重复计数。
+### 9.4 Contribution balance
 
-- 里程碑四——交叉复现与交付：B 独立运行 A 的小规模生成流程；A 独立运行 B 的评分与绘图流程，复现至少一张主图。两人完成报告、复现说明和展示彩排；此时优先补齐核心交付，资源允许再启动扩展。
+Balance the full project's cumulative accepted work, including A's completed generation work and B's completed independent audit. C therefore takes a larger share of the remaining core work. Estimate effort and complexity together, review actual deliveries weekly, and redistribute if a module proves substantially harder than expected. Do not equate assigned tasks, commit counts, machine runtime, or unverified claims with completed contribution.
 
-每完成一个里程碑做一次简短联合验收，平时每 2–3 天同步进度和阻塞。若资源不足，按第 8 节的缩量规则共同调整；涉及测试结果的参数修改须说明并重新界定实验，不能由个人只重跑有利条件。
+A leads methods, implementation, run cost, and generation reproducibility writing; B leads data, design, scoring, and correctness; C leads detection, calibration, statistics, robustness, and result figures. Motivation, related work, discussion, limitations, and conclusions are shared. Maintain brief records of owners, deliverables, status, acceptance, and dependencies for coordination and the course contribution statement.
 
-### 9.4 报告、展示与工作量平衡
+## 10. Related work and contribution positioning
 
-A 主笔方法、生成实现、运行成本和复现部分；B 主笔数据、实验设计、指标与结果分析。研究动机、相关工作、讨论、局限和结论共同完成，并交叉审阅全文。展示时 A 讲方法与系统，B 讲实验与发现，两人都应能解释三种方法及主要结论。
+Position the project as reproduction, systematic evaluation, and a lightweight method adaptation for controlled JSON outputs. Low-entropy detection and grammar-aware watermark injection have prior work; adding an entropy threshold alone must not be described as the first introduction of that idea. [2][3]
 
-工作量按完成的模块和验收结果平衡。若一人明显提前完成，优先帮助另一人排查接口、核验评分或复现结果；核心实验未完成前不单独扩展新模型。保留简短的任务记录，写清负责人、产出、当前状态和依赖，便于协作及课程贡献说明。
-
-## 10. 相关工作与贡献定位
-
-项目定位为“面向受控 JSON 输出的复现、系统评测与轻量方法适配”。低熵文本检测及语法感知注入已有研究，因此单纯加入熵阈值不应被表述为首次提出该思想。[2][3]
-
-[[1] Kirchenbauer et al. — A Watermark for Large Language Models（KGW；ICML 2023）](https://arxiv.org/abs/2301.10226)
-
-[[2] Huang et al. — Low-Entropy Watermark Detection via Bayes’ Rule Derived Detector（ACL Findings 2025）](https://aclanthology.org/2025.findings-acl.739/)
-
-[[3] Jin et al. — Grammar-Guided Code Watermarking with Green Temperature（2026 年预印本）](https://arxiv.org/abs/2610.05323)
-
+- [[1] Kirchenbauer et al. — A Watermark for Large Language Models (KGW; ICML 2023)](https://arxiv.org/abs/2301.10226)
+- [[2] Huang et al. — Low-Entropy Watermark Detection via Bayes’ Rule Derived Detector (ACL Findings 2025)](https://aclanthology.org/2025.findings-acl.739/)
+- [[3] Jin et al. — Grammar-Guided Code Watermarking with Green Temperature (2026 preprint)](https://arxiv.org/abs/2610.05323)

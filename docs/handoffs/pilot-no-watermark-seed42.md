@@ -1,36 +1,36 @@
-# 当前交接单：pilot-no-watermark-seed42
+# Historical handoff: pilot-no-watermark-seed42
 
-方向：成员 A（`logan-suu`）→ 成员 B（[Heyweol](https://github.com/Heyweol)）。
+Original direction: A (`logan-suu`) → B ([Heyweol](https://github.com/Heyweol)).
 
-状态：A 侧已准备好交付，自动验收通过；B 的人工接收待确认。此页不是已发送的通知，也不代表 B 已开始或完成验收。
+At publication, the producer had prepared the delivery and automated verification passed; B's manual acceptance was not yet confirmed. This page was not a sent notification and did not establish that B had begun or completed verification. It remains a historical pilot record. See the [development handoff](development-v1.md) for the later, independently accepted 90-output delivery.
 
-## 交付了什么
+## Delivered material
 
-| 内容 | 位置 |
+| Material | Location |
 | --- | --- |
-| 当前生成实现及基础检查 | [src/json_watermark_pilot/](../../src/json_watermark_pilot/) |
-| 20 个 pilot 输入与参考答案 | [data/pilot.jsonl](../../data/pilot.jsonl) |
-| 两类共享 schema | [data/schemas/](../../data/schemas/) |
-| 20 条原始输出及 token／熵日志 | [results.jsonl](../../runs/pilot-no-watermark-seed42/results.jsonl) |
-| 模型、采样参数与数据指纹 | [manifest.json](../../runs/pilot-no-watermark-seed42/manifest.json) |
-| A 侧摘要与交接文件校验值 | [summary.json](../../runs/pilot-no-watermark-seed42/summary.json)、[handoff.json](../../runs/pilot-no-watermark-seed42/handoff.json) |
+| Generation implementation and basic checks | [src/json_watermark_pilot/](../../src/json_watermark_pilot/) |
+| 20 pilot inputs and reference answers | [data/pilot.jsonl](../../data/pilot.jsonl) |
+| Two shared schema families | [data/schemas/](../../data/schemas/) |
+| 20 raw outputs with token / entropy logs | [results.jsonl](../../runs/pilot-no-watermark-seed42/results.jsonl) |
+| Model, sampling parameters, and data fingerprints | [manifest.json](../../runs/pilot-no-watermark-seed42/manifest.json) |
+| Producer summary and handoff file checksums | [summary.json](../../runs/pilot-no-watermark-seed42/summary.json), [handoff.json](../../runs/pilot-no-watermark-seed42/handoff.json) |
 
-这是无水印、种子 42、两个 schema 家族各 10 条的接口试验。数据均标记为 pilot，不属于正式测试集。原始生成代码的首次仓库提交为 `7409269bffc2ec1d827ae7e1bd68ae2449f88124`；配置标识以 manifest／handoff 中的完整 config_id 为准。
+This is an unwatermarked integration pilot with seed 42 and 10 examples from each of two schema families. All data are marked pilot and excluded from the formal test set. The original generation code's first repository commit was `7409269bffc2ec1d827ae7e1bd68ae2449f88124`; the full config_id in the manifest/handoff is the authoritative configuration identifier.
 
-## B 如何验收
+## Receiver verification
 
-按 [轻量环境说明](../HANDOFF_WORKFLOW.md) 准备后，在仓库根目录运行：
+Prepare the [lightweight environment](../HANDOFF_WORKFLOW.md), then run from the repository root:
 
 ```bash
 PYTHONPATH=src .venv-review/bin/python -m json_watermark_pilot verify --run runs/pilot-no-watermark-seed42 --require-all-correct
 ```
 
-预期：20 个唯一结果，JSON 合法、符合 schema、参考字段精确匹配均为 20/20，文件指纹与日志结构一致；命令返回 PASS。查看 `reports/pilot-no-watermark-seed42/REPORT.md`，其中记录验收代码提交及工作区状态。
+Expected: 20 unique records; JSON validity, schema validity, and exact reference-field matches all at 20/20; consistent file fingerprints and log structure; and a PASS result. Inspect `reports/pilot-no-watermark-seed42/REPORT.md`, which records the verification-code commit and workspace status.
 
-网页检查位置：仓库 Actions → Handoff checks → 对应提交。Summary 可看文字报告，Jobs 看日志，Artifacts 下载完整报告。机器验收不重新运行模型、解码 tokenizer 或计算水印检测率。
+For web-based checks, open the repository's Actions → Handoff checks → relevant commit. Summary shows the text report, Jobs shows logs, and Artifacts provides complete reports. Automated verification does not rerun the model, decode with the tokenizer, or calculate watermark detection rates.
 
-## B 需要回传什么
+## Receiver response
 
-在发起方建立的交接 Issue 中回复：已收到；使用的代码提交；测试报告链接或附件；接收／需要修改；若有问题则列出 sample_id、方法、种子和现象。验收通过后由 B 关闭 Issue。
+In the sender's handoff issue, acknowledge receipt and provide the code commit used, report links or attachments, and an accepted/changes-needed decision. For problems, list the sample_id, method, seed, and observed behavior. The receiver closes the issue after acceptance.
 
-当前仓库只有模板和本页交接说明，尚未代发起方创建交接 Issue，也未向 B 发送通知。B 加入仓库后，由发起方使用“双人项目交接”表单发布，按实际账号指定接收方。
+When this page was originally written, the repository contained only the templates and this handoff description: no handoff issue had been created and no notification had been sent to B. That historical statement does not describe the later development delivery. For new deliveries, use the current [handoff workflow](../HANDOFF_WORKFLOW.md), assign the actual receiver, and record explicit acceptance separately from automated PASS.

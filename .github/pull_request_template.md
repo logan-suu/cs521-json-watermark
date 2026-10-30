@@ -1,31 +1,32 @@
-## 本次变更
+## Change
 
-说明本次任务、修改后的行为和需要对方重点检查的部分。
+Describe the problem, resulting behavior, and what reviewers should inspect.
 
-- 负责人／任务分支：
-- 是否修改共享接口、数据划分、评分规则、水印协议或正式参数：
+- Owner / task branch:
+- Changes to shared interfaces, splits, scoring, watermark protocol, or formal parameters:
 
-## 交接关联
+## Handoff
 
-- 交接 Issue：填写链接或 Related to #编号；无交接则写“不适用”。
-- 运行编号／数据版本：
-- 原始结果与配置：
-- 生成代码提交 SHA（涉及新运行记录时）：
-- 需要另一位成员检查的内容：
+- Delivery Issue: link or `Related to #<number>`; write `Not applicable` if there is no delivery.
+- Run IDs / data or evaluation version:
+- Raw results and configuration:
+- Producer code SHA (for new run packages):
+- Required reviewer / receiver checks:
 
-## 验证
+## Validation
 
-- 本地检查命令与结果：
-- GitHub Actions：提交后查看下方 Checks。
-- 验收报告：Actions Summary／Artifacts，或交接 Issue 中的链接。
+- Local commands and results:
+- GitHub Actions: inspect Checks below.
+- Acceptance report: Actions Summary / Artifacts, or a link in the delivery Issue.
 
-自动检查通过后，由接收方在交接 Issue 中回复人工接收结论。
+After automated checks, named receivers record their human acceptance conclusion in the handoff Issue.
 
-## 合并前
+## Before merging
 
-- [ ] PR 只包含本次任务相关的文件；新数据／结果使用新版本，保留已发布记录。
-- [ ] 相关本地检查与 GitHub Actions 通过。
-- [ ] 按 CONTRIBUTING.md 完成所需的同伴审阅；纯文档小改注明不适用。
-- [ ] 使用 Create a merge commit 保留原始提交；合并后删除任务分支。
+- [ ] Only task-related files are included; new data/results use new versions and preserve published records.
+- [ ] Relevant local checks and GitHub Actions pass.
+- [ ] Required peer review from CONTRIBUTING.md is complete; explain when a documentation-only change does not need it.
+- [ ] Shared experiment-rule changes are agreed by all three members.
+- [ ] Use Create a merge commit to preserve original SHAs; delete the completed task branch.
 
-交接 Issue 由接收方人工确认后关闭；关联它时使用 Related to，避免 Closes／Fixes／Resolves 等自动关闭关键词。
+Receivers close handoff Issues after acceptance. Use `Related to` rather than `Closes` / `Fixes` / `Resolves` to associate them.

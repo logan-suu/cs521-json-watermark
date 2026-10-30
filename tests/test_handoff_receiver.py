@@ -39,7 +39,11 @@ class ReceiverChecks(unittest.TestCase):
         self.assertEqual(report['human_acceptance'], 'pending_receiver_confirmation')
         write_report(report, self.root / 'reports/receiver')
         self.assertEqual((self.run / 'results.jsonl').read_bytes(), before)
-        self.assertTrue((self.root / 'reports/receiver/REPORT.md').is_file())
+        markdown = (self.root / 'reports/receiver/REPORT.md').read_text()
+        self.assertTrue(markdown.startswith('# Automated handoff check: '))
+        self.assertIn('pending receiver confirmation', markdown)
+        self.assertNotRegex(markdown, r'[\u4e00-\u9fff]')
+        self.assertEqual(json.loads((self.root / 'reports/receiver/report.json').read_text()), report)
 
     def test_file_tampering_is_detected(self):
         path = self.run / 'environment-freeze.txt'

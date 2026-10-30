@@ -1,25 +1,25 @@
-# 无水印 pilot：生成、日志与验收
+# Unwatermarked pilot: generation, logging, and verification
 
-[返回 README](../README.md) · [接收方操作指南](HANDOFF_WORKFLOW.md)
+[Back to README](../README.md) · [Receiver guide](HANDOFF_WORKFLOW.md)
 
-## 已实现内容
+## Implemented scope
 
-- 两类固定 schema：订单平面对象、工单嵌套对象，各 10 个带参考答案的输入。
-- Schema 通过 LM Format Enforcer 在逐 token 解码时执行，不靠事后修复 JSON。
-- 固定字段顺序、不允许结构空白；所有样本共享各自家族的 schema，合法类别和 ID 不按答案收窄。
-- 单模型、单采样种子；温度 0.8，关闭 top-k/top-p 截断，输出上限 128 token。
-- 逐条保存原始输出、token、受约束分布的熵、耗时、停止原因及基本合法性检查。
-- 保存模型实际提交版本、依赖版本和数据指纹；同目录可续跑，配置不一致时拒绝混写。
+- Two fixed schema families: flat order objects and nested support-ticket objects, with 10 inputs and reference answers per family.
+- LM Format Enforcer applies schemas during token-by-token decoding; JSON is not repaired after generation.
+- Field order is fixed and structural whitespace is disabled. Samples within each family share a schema; allowed categories and IDs are not narrowed to the correct answer.
+- One model and one sampling seed; temperature 0.8, no top-k/top-p truncation, and a maximum of 128 output tokens.
+- Each record preserves the raw output, tokens, entropy of the constrained distribution, timing, stop reason, and basic validity checks.
+- The model's resolved revision, dependency versions, and data fingerprints are recorded. Runs can resume in the same directory, but incompatible configurations cannot be mixed.
 
-这 20 条记录均为 `split=pilot`、`constraint_level=pilot`，**不要并入最终测试集**。本次没有弱／中／强三档，也没有水印或检测率评估。参考答案用于校验，不发送给模型。
+All 20 records have `split=pilot` and `constraint_level=pilot`. **Do not include them in the final test set.** This pilot has no weak/medium/strong conditions, watermark, or detection-rate evaluation. Reference answers are used for checking and are not sent to the model.
 
-## 本次验收结果（2026-10-24）
+## Historical verification results (2026-10-24)
 
-已用真实模型完成 `outputs/pilot-seed42/` 的 20 条记录：两类各 10 条，JSON 可解析、符合 schema、参考字段精确匹配均为 20/20。另已核对紧凑格式、字段顺序、token 与文本及 EOS 的一致性、熵日志有限性，并验证再次执行不重复写入。加入接收端检查后，完整本机测试共 12 项通过，其中轻量接收环境／CI 运行 10 项。这是简单受控输入上的流程验收，不是模型泛化能力或水印效果结论。
+The real model generated all 20 records in `outputs/pilot-seed42/`: 10 per family, with JSON parsing, schema validity, and exact reference-field matching all at 20/20. Additional checks covered compact formatting, field order, consistency between tokens, text, and EOS, finite entropy logs, and idempotent reruns. After receiver-side verification was added, all 12 local tests passed; the lightweight receiver environment and CI ran 10 of those tests. These are pipeline checks on simple controlled inputs, not evidence of model generalization or watermark performance.
 
-## 运行
+## Run the pilot
 
-以下命令均在仓库根目录（包含 README.md 的目录）执行。需要 Python 3.10 或以上；macOS 自带的 Python 3.9 不适用。首次下载模型约 3.1 GB，权重保存在本项目 `.cache/huggingface`，不会覆盖其他模型。
+Run all commands from the repository root, which contains README.md. Python 3.10 or newer is required; the macOS system Python 3.9 is unsuitable. The initial model download is about 3.1 GB. Weights are cached in this project's `.cache/huggingface` without replacing other models.
 
 ```bash
 uv --cache-dir .cache/uv venv --python 3.11 .venv
@@ -29,41 +29,41 @@ uv --cache-dir .cache/uv pip install --python .venv/bin/python -e .
 .venv/bin/python -m json_watermark_pilot run --device auto
 ```
 
-安装使用项目独立环境和固定版本，不修改系统环境。macOS 优先使用 MPS，支持 CUDA 的机器优先使用 CUDA，其余情况使用 CPU。首次加载和一次预热不计入逐条生成耗时；不同 schema 的首次使用仍可能有解析缓存开销，因此 pilot 耗时不用于严格性能结论。
+Installation uses an isolated project environment with pinned versions and does not modify the system environment. On macOS, automatic device selection prefers MPS; CUDA-capable machines prefer CUDA; otherwise it uses CPU. Model loading and one warm-up are excluded from per-record generation times. A schema's first use can still incur parser-cache overhead, so these pilot timings do not support strict performance claims.
 
-本机试运行使用 Python 3.13.5 和 MPS BF16。已确认该模型在本机 MPS 的 FP16 前向计算会产生非有限 logits，而 BF16 正常；因此生成器显式使用 BF16。CPU 使用 FP32；CUDA 优先使用硬件支持的 BF16。
+The local pilot used Python 3.13.5 and MPS BF16. On this machine, FP16 forward passes produced nonfinite logits, whereas BF16 worked; the generator therefore selects BF16 explicitly for MPS. CPU uses FP32; CUDA prefers BF16 when supported by the hardware.
 
-LM Format Enforcer 0.11.3 构建 token enforcer 时会覆盖传入的 parser 配置；本项目在构建后应用字段顺序与空白策略，并用无需下载模型的回归检查验证多字符空白 token 和乱序字段被排除。
+LM Format Enforcer 0.11.3 overwrites the supplied parser configuration when constructing a token enforcer. This project reapplies the field-order and whitespace policies after construction. Regression checks that require no model download verify that multi-character whitespace tokens and out-of-order fields are excluded.
 
-当前 schema 的字符串均是不含空白的枚举。后续增加自然语言／自由字符串字段时，需重新验证字符串内部空白的处理，不能直接把本版零空白策略视为通用文本规则。
+All strings in the current schemas are whitespace-free enumerations. Before adding natural-language or free-string fields, recheck whitespace handling inside strings; the current zero-whitespace policy is not a general rule for text fields.
 
-同一命令再次执行会跳过已记录输入，不重复追加；中断前完整保存的行会保留。失败行也保留，不会悄悄重试后抹掉失败。检查后可用新的输出目录重跑。中断造成的损坏末行会明确报错，不自动删除。
+Rerunning the same command skips recorded inputs without appending duplicates. Fully saved lines survive interruption. Failed records are also retained rather than silently retried and replaced. After inspection, use a new output directory for a rerun. A damaged final line caused by interruption triggers an explicit error and is not deleted automatically.
 
 ```bash
 .venv/bin/python -m json_watermark_pilot run --seed 43 --output-dir outputs/pilot-seed43
 ```
 
-## 给成员 B 的交接
+## Handoff files
 
-共享仓库中直接读取 `data/` 与 `runs/pilot-no-watermark-seed42/`。本机生成目录为 `outputs/pilot-seed42/`，仓库内的 `runs/` 是经过验收的同一批结果快照。模型缓存和虚拟环境无需交接。
+Read `data/` and `runs/pilot-no-watermark-seed42/` directly from the shared repository. The original local generation directory is `outputs/pilot-seed42/`; `runs/` contains a verified snapshot of the same results. Model caches and virtual environments are not handed over.
 
-- `data/pilot.jsonl`：输入、参考答案、schema 家族和唯一编号。
-- `data/schemas/*.json`：两种原始 schema。
-- `manifest.json`：配置、指纹、模型实际版本、设备和依赖版本。
-- `results.jsonl`：每行一条真实生成记录；按 `sample_id` 与输入关联。
-- `summary.json`：数量、完成状态、格式检查、参考答案精确匹配等接线检查。
+- `data/pilot.jsonl`: inputs, reference answers, schema families, and unique IDs.
+- `data/schemas/*.json`: the two original schemas.
+- `manifest.json`: configuration, fingerprints, resolved model revision, device, and dependency versions.
+- `results.jsonl`: one real generation record per line, joined to the input by `sample_id`.
+- `summary.json`: counts, completion status, formatting checks, exact reference matching, and other integration checks.
 
-`output_text` 是模型直接输出，未解析后重写，也未修复。`token_ids` 与原始文本对应，不含停止 EOS；`generated_token_ids` 另外保留 EOS。`token_trace` 包含每次采样（包括 EOS）的 token ID、熵（自然对数）和有正概率的合法候选数量；`entropy_summary` 排除 EOS。熵在 grammar mask 和温度之后计算，本版没有后续 top-k/top-p 截断，也没有水印偏置。
+`output_text` is the model's direct output; it has not been parsed and rewritten or repaired. `token_ids` correspond to that raw text and exclude the stopping EOS; `generated_token_ids` additionally retain EOS. `token_trace` includes every sampling step, including EOS, with its token ID, entropy in natural-log units, and number of legal candidates with positive probability. `entropy_summary` excludes EOS. Entropy is measured after the grammar mask and temperature; this version has neither subsequent top-k/top-p truncation nor watermark bias.
 
-`json_valid`、`schema_valid` 与 `reference_exact_match` 是不同检查。格式正确的答案仍可能抽错字段；精确匹配只适用于这批受控任务，不替代成员 B 的最终语义评测。`status=truncated` 表示达到上限未生成 EOS，即使可解析也不计为正常完成。
+`json_valid`, `schema_valid`, and `reference_exact_match` are separate checks. A well-formed answer can still extract the wrong fields. Exact matching is appropriate for these controlled tasks but does not replace the final semantic evaluation led by B (Haiyue Liu). `status=truncated` means the length limit was reached without EOS; even parseable output is not counted as normally completed.
 
-采样种子和配置有记录，但不同设备／依赖／执行版本不保证逐 token 相同。续跑会校验运行版本；严格复现请使用相同环境。
+The sampling seed and configuration are recorded, but different devices, dependencies, or execution versions are not guaranteed to produce identical tokens. Resuming a run checks the execution version; strict reproduction requires the same environment.
 
-## 第一阶段验收
+## First-stage acceptance criteria
 
-1. 20 个唯一输入均有对应生成记录，两类各 10 条。
-2. 每条结果均可读取，生成失败或截断有明确状态。
-3. 生成文本通过 JSON 与 schema 检查；内容正确性单独报告。
-4. 再次执行同命令不重复生成；成员 B 能独立读取交接文件。
+1. All 20 unique inputs have generation records, with 10 from each family.
+2. Every record is readable, and generation failures or truncation have explicit statuses.
+3. Generated text passes JSON and schema checks; content correctness is reported separately.
+4. Repeating the command does not regenerate records, and the receiver can independently read the handoff files.
 
-参考实现依据：[Qwen 模型说明](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)、[LM Format Enforcer](https://github.com/noamgat/lm-format-enforcer)。
+Implementation references: [Qwen model documentation](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), [LM Format Enforcer](https://github.com/noamgat/lm-format-enforcer).

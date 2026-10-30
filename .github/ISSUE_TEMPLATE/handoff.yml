@@ -1,58 +1,64 @@
-name: 双人项目交接
-description: 说明交付内容、版本、验收入口，供接收方回报结果。
-title: "[交接] <运行编号或数据版本>"
+name: Project handoff
+description: Deliver versioned data, outputs, or evaluation results for receiver acceptance.
+title: "[Handoff] <run ID or data version>"
 body:
   - type: markdown
     attributes:
-      value: "发起方填写交付信息；接收方在本 Issue 回复收到、测试报告和接收／退回结论。自动检查通过不等于人工接收。"
+      value: "The sender supplies the package; each named receiver acknowledges it, runs checks, and posts Accepted or Changes needed. Automated PASS does not replace human acceptance."
   - type: dropdown
     id: direction
     attributes:
-      label: 交接方向
+      label: Handoff direction
       options:
-        - A → B：生成结果／方法
-        - B → A：数据／评测结果
+        - "B → A: data, schemas, references, and splits"
+        - "B → C: scoring rules and evaluation metadata"
+        - "A → B: raw outputs for correctness checks"
+        - "A → C: raw outputs, configuration, and logs"
+        - "A → B + C: one output package, separate correctness and detection acceptance"
+        - "C → A: calibration recommendations and diagnostics"
+        - "C → B / team: detection results, robustness, and figures"
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: 运行编号、数据版本及提交 SHA
-      placeholder: pilot-no-watermark-seed42，commit SHA
+      label: Run IDs, data/evaluation versions, and commit SHA
+      placeholder: development-no-watermark-v03-seed42, full commit SHA
     validations:
       required: true
   - type: input
     id: receiver
     attributes:
-      label: 接收方 GitHub 用户名
-      description: A → B 填 Heyweol；B → A 填 logan-suu。接收方接受仓库邀请后指定为 assignee，并由双方订阅此 Issue。
+      label: Receiver names and GitHub accounts
+      description: "A: Weipeng Su / logan-suu; B: Haiyue Liu / Heyweol; C: Vaibhav Mattoo (add his actual account). Assign accessible accounts as appropriate and subscribe to this Issue."
     validations:
       required: true
   - type: textarea
     id: contents
     attributes:
-      label: 本次交付与范围
-      description: 列出文件链接、变更、数量、配置及已知限制。
+      label: Delivery contents and scope
+      description: List artifact links, changes, counts, configurations, and known limitations.
     validations:
       required: true
   - type: textarea
     id: verification
     attributes:
-      label: 如何验收
-      description: 写出验收命令、Actions 链接、报告位置与预期结果。
+      label: How to verify
+      description: Supply commands, environment, Actions link, report locations, and expected results.
       value: |
-        命令：python -m json_watermark_pilot verify --run runs/<run_id>
-        Actions：
-        报告：reports/<run_id>/REPORT.md
-        预期／接收标准：
+        Command: PYTHONPATH=src python -m json_watermark_pilot verify --run runs/<run_id>
+        Environment:
+        Actions:
+        Report: reports/<run_id>/REPORT.md
+        Expected result / acceptance criteria:
     validations:
       required: true
   - type: textarea
     id: progress
     attributes:
-      label: 交接状态（由对应负责人更新）
+      label: Handoff status (updated by the responsible members)
       value: |
-        - [ ] 发起方：已交付并附版本／链接
-        - [ ] 接收方：已收到，开始验收
-        - [ ] 接收方：已回复测试报告及接收／退回结论
-        人工接收通过后关闭 Issue；需要修改时保持打开并记录新版本。
+        - [ ] Sender: package, versions, and links supplied
+        - [ ] Each named receiver: acknowledged and started verification
+        - [ ] Each named receiver: report and Accepted / Changes needed conclusion supplied
+        Close after the required human acceptance. Keep open if changes are needed and record the new version.
