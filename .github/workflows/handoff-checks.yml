@@ -34,6 +34,16 @@ jobs:
           for run in development-no-watermark-v03-seed42 development-kgw-v03-seed42 development-entropy-kgw-v03-tau010-seed42; do
             python -m json_watermark_pilot verify --run "runs/$run" --report-dir "reports/$run"
           done
+          for run in label-removal-v1-explicit-no-watermark-v03-seed42 label-removal-v1-label-removed-no-watermark-v03-seed42; do
+            python -m json_watermark_pilot verify --run "runs/$run" --report-dir "reports/$run"
+          done
+      - name: Compare paired input-label ablation
+        if: ${{ !cancelled() }}
+        run: >-
+          python scripts/inspect_label_ablation.py
+          --explicit-run runs/label-removal-v1-explicit-no-watermark-v03-seed42
+          --label-removed-run runs/label-removal-v1-label-removed-no-watermark-v03-seed42
+          --report-dir reports/label-removal-v1
       - name: Audit development data, scorer and paired outputs
         if: ${{ !cancelled() }}
         run: python scripts/audit_development_data.py --report-dir reports/development-v1-data-audit

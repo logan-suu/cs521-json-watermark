@@ -1,0 +1,20 @@
+{
+  "run_id": "label-removal-v1-explicit-no-watermark-v03-seed42",
+  "status": "ready",
+  "config_id": "f7638162c80b07a76f72833f365b98211d2a68e881b3a2b1b28e90d3d2800dac",
+  "sample_count": 30,
+  "purpose": "development experiment; not final evaluation",
+  "human_acceptance": "pending_receiver_confirmation",
+  "generator_code_commit": "39832267ff3928fcaa132842b093b30a19b89fb1",
+  "published_at": "2026-11-10T17:21:48.446783+00:00",
+  "sha256": {
+    "runs/label-removal-v1-explicit-no-watermark-v03-seed42/manifest.json": "ca3bd0f72a1acb1616022aed075be938d22708ef164ff9d5356b57d0334fa277",
+    "runs/label-removal-v1-explicit-no-watermark-v03-seed42/results.jsonl": "ff390aa348ebde4066f1185c75d3101d06757f353836c1e3a6130f79f79a72eb",
+    "runs/label-removal-v1-explicit-no-watermark-v03-seed42/summary.json": "1c0ff7d827820d9ceadbdc9e6704c81474b1a6f51a7dd30f873e2557a2253035",
+    "runs/label-removal-v1-explicit-no-watermark-v03-seed42/environment-freeze.txt": "b92c70790ab73a613ef103127dd6e2af4f9c2e1c022af25301a9dfd66d80d183",
+    "data/label-removal-v1/explicit/samples.jsonl": "e80d14c232b7c2594edec4c31421664971ec17d5345ed1391a1e91f02ffcaed5",
+    "data/label-removal-v1/explicit/schemas/order_alias_strong.json": "a88488c23e5423d0e1c3d2162249f9b3072da859ed1bb5e5797f684d30c26647",
+    "data/label-removal-v1/explicit/schemas/order_alias_medium.json": "240bd188ece856d24700517629066b2ec23dfdaaa728f197144a69a1874a59d5",
+    "data/label-removal-v1/explicit/schemas/order_alias_weak.json": "9f7a9f81d1e6dfed1f5923d7853a187712e278354386d72f5c469ebe75efc27c"
+  }
+}

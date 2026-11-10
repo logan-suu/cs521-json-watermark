@@ -1,6 +1,7 @@
 """Compare fresh label-removal ablation arms without an LLM; optionally replay a cached tokenizer."""
 
 import argparse
+import os
 from pathlib import Path
 import json
 
@@ -22,6 +23,10 @@ def main():
     try:
         tokenizer = None
         if args.with_tokenizer:
+            # Some tokenizer initialization paths query Hub metadata despite
+            # local_files_only; set offline mode before importing Transformers.
+            os.environ["HF_HUB_OFFLINE"] = "1"
+            os.environ["TRANSFORMERS_OFFLINE"] = "1"
             from transformers import AutoTokenizer
 
             manifest = json.loads((args.explicit_run / "manifest.json").read_text(encoding="utf-8"))

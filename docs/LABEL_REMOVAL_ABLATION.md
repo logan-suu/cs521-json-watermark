@@ -2,6 +2,8 @@
 
 This is A's next development experiment after B accepted the original 90-output delivery. It tests whether an explicit canonical label in the input affects expression selection and grammar-conditioned entropy. It does not calibrate a watermark or estimate TPR/FPR.
 
+**Completed development run:** both arms now have 30 published outputs. Explicit inputs are correct in 30/30 cases; label-removed inputs in 20/30, including four correct alternative expressions. [Results, error cases, and B/C handoff](handoffs/label-removal-v1.md). Human semantic/evaluation acceptance remains pending.
+
 ## Design fixed before generation
 
 - Ten independent development inputs, one schema family, original 3/3/2/2 class distribution.
@@ -45,7 +47,7 @@ PYTHONPATH=src .venv-review/bin/python scripts/inspect_label_ablation.py \
   --report-dir reports/label-removal-v1
 ```
 
-For optional token-position diagnostics, use the generation environment and add `--with-tokenizer`. This loads the pinned tokenizer from the local cache, without model weights. The lightweight report explicitly marks these diagnostics unavailable when no tokenizer is provided.
+For optional token-position diagnostics, use the generation environment and add `--with-tokenizer`. The script enables offline mode before importing Transformers and loads the pinned tokenizer from the local cache, without model weights. The lightweight report explicitly marks these diagnostics unavailable when no tokenizer is provided.
 
 Publish complete local runs with new IDs, preserving their original producer commit:
 

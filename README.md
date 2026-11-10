@@ -4,6 +4,8 @@ We study how JSON grammar constraints affect watermark detection, and whether en
 
 **Status:** all three generation methods work; B independently accepted the 90-output development handoff. Every output passed validity and semantic checks, but paired texts were identical across methods, so no detection advantage has been established. Formal data, detection, and calibration are next.
 
+**New development result:** the [60-output input-label ablation](docs/handoffs/label-removal-v1.md) is complete. Removing the label clause produced four correct alternative expressions and higher mean entropy, while semantic correctness fell from 30/30 to 20/30. B's semantic review and C's detection analysis remain pending.
+
 ## Scope and team
 
 Core plan: one small model, five schema families, 200 independent inputs (50 calibration / 150 test), three constraint levels, three methods, and three seeds: about 5,400 generations. Report TPR at a target 5% FPR, actual FPR, accuracy, entropy, length, latency, and reserialization robustness. No training is required.
