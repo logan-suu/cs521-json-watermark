@@ -56,6 +56,7 @@ C can use these existing texts to implement and test the detector now. Equal pai
 | Experimental scope and milestones | [Project scope](docs/PROJECT_SCOPE.md) |
 | Three-member responsibilities and contribution balance | [English team guide](https://docs.google.com/document/d/1bdZ6UaIWbAEgOqs7ezmQIMLCP_1creqb6HwpGRzAb-Y) · [Contribution rules](CONTRIBUTING.md) |
 | Current development results and acceptance | [Development handoff](docs/handoffs/development-v1.md) · [Development design](docs/DEVELOPMENT.md) |
+| Next development experiment | [Input-label removal ablation](docs/LABEL_REMOVAL_ABLATION.md) |
 | Generation setup and log format | [Pilot implementation](docs/PILOT.md) |
 | Watermark/tokenizer protocol | [KGW implementation](docs/KGW.md) |
 | Data, schemas, and published outputs | [Development data](data/development-v1/README.md) · [Run index](runs/README.md) |
