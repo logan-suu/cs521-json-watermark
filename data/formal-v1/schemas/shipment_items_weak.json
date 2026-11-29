@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "shipment_id": {
+      "type": "string",
+      "enum": [
+        "SHP-3000",
+        "SHP-3001",
+        "SHP-3002",
+        "SHP-3003",
+        "SHP-3004",
+        "SHP-3005",
+        "SHP-3006",
+        "SHP-3007",
+        "SHP-3008",
+        "SHP-3009",
+        "SHP-3010",
+        "SHP-3011",
+        "SHP-3012",
+        "SHP-3013",
+        "SHP-3014",
+        "SHP-3015",
+        "SHP-3016",
+        "SHP-3017",
+        "SHP-3018",
+        "SHP-3019",
+        "SHP-3020",
+        "SHP-3021",
+        "SHP-3022",
+        "SHP-3023",
+        "SHP-3024",
+        "SHP-3025",
+        "SHP-3026",
+        "SHP-3027",
+        "SHP-3028",
+        "SHP-3029",
+        "SHP-3030",
+        "SHP-3031",
+        "SHP-3032",
+        "SHP-3033",
+        "SHP-3034",
+        "SHP-3035",
+        "SHP-3036",
+        "SHP-3037",
+        "SHP-3038",
+        "SHP-3039"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "enum": [
+              "SKU-A12",
+              "SKU-B07",
+              "SKU-C33",
+              "SKU-D41",
+              "SKU-E58",
+              "SKU-F64"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "intact",
+              "damaged",
+              "missing"
+            ]
+          },
+          "condition_text": {
+            "type": "string",
+            "enum": [
+              "intact",
+              "undamaged",
+              "good_condition",
+              "unharmed",
+              "sound",
+              "unbroken",
+              "pristine",
+              "fine",
+              "damaged",
+              "broken",
+              "defective",
+              "harmed",
+              "impaired",
+              "faulty",
+              "dented",
+              "compromised",
+              "missing",
+              "absent",
+              "lost",
+              "undelivered",
+              "unaccounted",
+              "not_received",
+              "not_found",
+              "gone"
+            ]
+          }
+        },
+        "required": [
+          "sku",
+          "count",
+          "condition",
+          "condition_text"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 4
+    }
+  },
+  "required": [
+    "shipment_id",
+    "items"
+  ],
+  "additionalProperties": false
+}

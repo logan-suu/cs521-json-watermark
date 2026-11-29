@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "enum": [
+        "ORD-2000",
+        "ORD-2001",
+        "ORD-2002",
+        "ORD-2003",
+        "ORD-2004",
+        "ORD-2005",
+        "ORD-2006",
+        "ORD-2007",
+        "ORD-2008",
+        "ORD-2009",
+        "ORD-2010",
+        "ORD-2011",
+        "ORD-2012",
+        "ORD-2013",
+        "ORD-2014",
+        "ORD-2015",
+        "ORD-2016",
+        "ORD-2017",
+        "ORD-2018",
+        "ORD-2019",
+        "ORD-2020",
+        "ORD-2021",
+        "ORD-2022",
+        "ORD-2023",
+        "ORD-2024",
+        "ORD-2025",
+        "ORD-2026",
+        "ORD-2027",
+        "ORD-2028",
+        "ORD-2029",
+        "ORD-2030",
+        "ORD-2031",
+        "ORD-2032",
+        "ORD-2033",
+        "ORD-2034",
+        "ORD-2035",
+        "ORD-2036",
+        "ORD-2037",
+        "ORD-2038",
+        "ORD-2039"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid",
+        "shipped",
+        "cancelled"
+      ]
+    },
+    "quantity": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "status_text": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid",
+        "shipped",
+        "cancelled"
+      ]
+    }
+  },
+  "required": [
+    "order_id",
+    "status",
+    "quantity",
+    "status_text"
+  ],
+  "additionalProperties": false
+}

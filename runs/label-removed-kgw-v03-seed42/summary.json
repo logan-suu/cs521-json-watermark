@@ -1,0 +1,17 @@
+{
+  "planned": 30,
+  "recorded": 30,
+  "complete": true,
+  "status_counts": {
+    "ok": 30
+  },
+  "json_valid_count": 30,
+  "schema_valid_count": 30,
+  "reference_exact_match_count": 24,
+  "total_generated_tokens": 698,
+  "generation_seconds": 63.276,
+  "families": {
+    "order_alias": 30
+  },
+  "semantic_correct_count": 26
+}

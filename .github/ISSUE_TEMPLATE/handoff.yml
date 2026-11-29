@@ -30,7 +30,7 @@ body:
     id: receiver
     attributes:
       label: Receiver names and GitHub accounts
-      description: "A: Weipeng Su / logan-suu; B: Haiyue Liu / Heyweol; C: Vaibhav Mattoo (add his actual account). Assign accessible accounts as appropriate and subscribe to this Issue."
+      description: "A: Weipeng Su / logan-suu; B: Haiyue Liu / Heyweol; C: Vaibhav Mattoo / vaibhav-mattoo. Assign accessible accounts as appropriate and subscribe to this Issue."
     validations:
       required: true
   - type: textarea

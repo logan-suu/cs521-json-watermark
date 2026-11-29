@@ -1,0 +1,18 @@
+{
+  "run_id": "boundary-v1-kgw-seed42",
+  "status": "ready",
+  "config_id": "5ff86cf56bc2add169c71a757fd21e84d9a1253eb731e5832e93e1a6053ede17",
+  "sample_count": 1,
+  "purpose": "development experiment; not final evaluation",
+  "human_acceptance": "pending_receiver_confirmation",
+  "generator_code_commit": "f0392f09d56d810bcae3343c24531e9498171ac8",
+  "published_at": "2026-11-29T03:59:53.848780+00:00",
+  "sha256": {
+    "runs/boundary-v1-kgw-seed42/manifest.json": "cc2ac1cf82afdbedcefac84b3303d039e259d1083d5e905f9c1aa49ca79fc694",
+    "runs/boundary-v1-kgw-seed42/results.jsonl": "235dd6789309a908a2bd1ef3679c157e74ba1b36c259615c9867eb4e7230947a",
+    "runs/boundary-v1-kgw-seed42/summary.json": "71330d3999e57d4d0492f23e9be59ddccf0d3a888e3987b2c65c4e4a7a3bc10c",
+    "runs/boundary-v1-kgw-seed42/environment-freeze.txt": "b92c70790ab73a613ef103127dd6e2af4f9c2e1c022af25301a9dfd66d80d183",
+    "data/boundary-v1/samples.jsonl": "29ff58afc224e290152a384f719c993b8dd1374987cd204b7ca2c573b51f9fc5",
+    "data/boundary-v1/schemas/fixed_flag.json": "ab32c5d7f04a2859cb5ef7c5f4912d5069748c37dcd104dbf42b5f2b885fd704"
+  }
+}

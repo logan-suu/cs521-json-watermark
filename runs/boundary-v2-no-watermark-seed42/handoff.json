@@ -1,0 +1,18 @@
+{
+  "run_id": "boundary-v2-no-watermark-seed42",
+  "status": "ready",
+  "config_id": "7e3a663c8923390d5fd16419c16ebcff7c50e027e4364356a721818de837478e",
+  "sample_count": 1,
+  "purpose": "development experiment; not final evaluation",
+  "human_acceptance": "pending_receiver_confirmation",
+  "generator_code_commit": "8ddc1ed234b2b8c4e38028e07d8ace446712d0c0",
+  "published_at": "2026-11-29T03:59:54.427576+00:00",
+  "sha256": {
+    "runs/boundary-v2-no-watermark-seed42/manifest.json": "3b2206b2805d272c8b11b3bad7c950bdfd27b3bee916d856c12c6091fe409945",
+    "runs/boundary-v2-no-watermark-seed42/results.jsonl": "6ffc0f897c32e3eff4279483eb2549d37cf0a21278f1f37a3f6f1c3415d81211",
+    "runs/boundary-v2-no-watermark-seed42/summary.json": "df9d17b4cca2ed14210440ce9893645bd22f007f05264a0fce9fe99eef1fbe13",
+    "runs/boundary-v2-no-watermark-seed42/environment-freeze.txt": "b92c70790ab73a613ef103127dd6e2af4f9c2e1c022af25301a9dfd66d80d183",
+    "data/boundary-v2/samples.jsonl": "6e2d2d85f6945bbf4e734628b92a58990aa0a8fd2e132a945d402bf6f00e1ec2",
+    "data/boundary-v2/schemas/fixed_outcome.json": "a83349e237bb57ba5f7f3e1c675afa81d4238f8ee053b6220420f3d65a8bc284"
+  }
+}
