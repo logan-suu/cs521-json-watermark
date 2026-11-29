@@ -10,6 +10,10 @@
 | [development-entropy-kgw-v03-tau010-seed42](development-entropy-kgw-v03-tau010-seed42/) | v0.3 entropy-aware KGW, tau=0.1 | The same 30 pairs | 42 | Independently verified and accepted by B |
 | [label-removal-v1-explicit-no-watermark-v03-seed42](label-removal-v1-explicit-no-watermark-v03-seed42/) | Fresh unwatermarked event-description control with explicit label | 10 development inputs × three constraints | 42 | Complete; integrity checks pass; human review pending |
 | [label-removal-v1-label-removed-no-watermark-v03-seed42](label-removal-v1-label-removed-no-watermark-v03-seed42/) | Matched unwatermarked event-description arm without explicit label | Same 30 pairs, label clause removed | 42 | Complete; integrity checks pass; 20/30 semantically correct; human review pending |
+| [label-removed-kgw-v03-seed42](label-removed-kgw-v03-seed42/) | Standard KGW on label-removed inputs | Same 30 conditions | 42 | 26/30 correct, integrity verified |
+| [label-removed-entropy-kgw-v03-seed42](label-removed-entropy-kgw-v03-seed42/) | Entropy-aware KGW, tau=0.1 | Same 30 conditions | 42 | 26/30 correct, integrity verified |
+
+[Three-method paired results and receiver instructions](../docs/handoffs/label-removed-watermarks.md)
 
 Each run directory preserves raw results, configuration, summaries, and handoff checksums. Keep published directories immutable; create a new directory when parameters or data change.
 
