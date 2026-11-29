@@ -20,9 +20,10 @@ Values marked *proposed* are suggestions meant to start the discussion. Values m
 | Item | Value |
 | --- | --- |
 | Model / revision | Qwen2.5-1.5B-Instruct `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` *existing* |
+| Model check (calibration only) | The formal-v2 smoke run was 3/15 correct with 1.5B (rule-classification errors, not format errors). Before any watermarked run, generate the seed-101 no-watermark baseline on all 150 calibration samples with both Qwen2.5-1.5B-Instruct and Qwen2.5-3B-Instruct (scope allows 1B–3B). **Rule, fixed before seeing the outputs:** use 3B only if its whole-record calibration accuracy is at least 5 percentage points higher; otherwise keep 1.5B. Record both accuracies here. Test inputs are never used. *proposed* |
 | Decoding | temperature 0.8, top_k 0, top_p 1.0, max_new_tokens 128, forced field order, no whitespace, batch size 1 *existing* (worst-case formal output is 83 tokens) |
 | Producer code | A clean `main` checkout that includes formal-v2. Record `source_commit` per run. *existing* |
-| Device | One device for every calibration and test run, recorded in each manifest. Device-level numerical differences are not mixed within the experiment. *proposed* |
+| Device | One NVIDIA A40 (NCSA Delta, bf16) for every calibration and test run, recorded in each manifest. Device-level numerical differences are not mixed within the experiment. *proposed* |
 | Seeds | 101, 202, 303 *proposed*; any three agreed integers, fixed before calibration |
 | Primary key | A new private key, not the public development key. Shared out of band between A and C. Commit only its SHA-256 `key_id`; the planner checks it before every watermarked batch. *proposed* |
 | Second key | Another private key for the second-key subset (§5). *proposed* |
