@@ -1,0 +1,12 @@
+{
+  "data_dir": "data/formal-v1",
+  "tokenizer_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "samples": 600,
+  "counts": {
+    "in_level_alias_ok": 2800,
+    "out_of_level_alias_rejected_ok": 560,
+    "reference_ok": 600
+  },
+  "failures": [],
+  "passed": true
+}
