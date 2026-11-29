@@ -94,8 +94,9 @@ def validate_output(text, schema, reference, scoring=None):
         return {"json_valid": False, "schema_valid": False, "reference_exact_match": False, "semantic_correct": False,
                 "parsed_output": None, "validation_errors": [str(exc)]}
     errors = sorted(Draft202012Validator(schema).iter_errors(parsed), key=lambda e: str(list(e.path)))
+    exact = strict_equal(parsed, reference) if scoring and scoring.get("type") == "alias_paths_v1" else parsed == reference
     return {"json_valid": True, "schema_valid": not errors,
-            "reference_exact_match": not errors and parsed == reference,
+            "reference_exact_match": not errors and exact,
             "semantic_correct": not errors and semantic_match(parsed, reference, scoring),
             "parsed_output": parsed,
             "validation_errors": ["{}: {}".format(list(e.path), e.message) for e in errors]}

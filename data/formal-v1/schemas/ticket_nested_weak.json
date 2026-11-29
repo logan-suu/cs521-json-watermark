@@ -79,12 +79,12 @@
             "tech_issue",
             "account",
             "account_access",
-            "login",
+            "account_issue",
             "user_profile",
-            "access",
+            "account_settings",
             "identity",
-            "sign_in",
-            "credentials"
+            "user_account",
+            "account_management"
           ]
         }
       },

@@ -78,7 +78,7 @@
         "sev3",
         "cosmetic",
         "trivial",
-        "low_impact",
+        "low_severity",
         "p3",
         "negligible",
         "small"
@@ -118,7 +118,7 @@
         "global",
         "everyone",
         "all_staff",
-        "companywide"
+        "entire_firm"
       ]
     },
     "channel": {

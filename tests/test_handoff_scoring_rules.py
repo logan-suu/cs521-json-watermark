@@ -66,6 +66,10 @@ class AliasPathScoring(unittest.TestCase):
         self.assertTrue(result["semantic_correct"])
         self.assertFalse(result["reference_exact_match"])
         self.assertEqual(json.dumps(REFERENCE), before)
+        float_text = json.dumps(variant(**{"items.0.count": 2.0}), separators=(",", ":"))
+        float_result = validate_output(float_text, schema, REFERENCE, SCORING)
+        self.assertFalse(float_result["semantic_correct"])
+        self.assertFalse(float_result["reference_exact_match"])
 
     def test_enum_alias_v1_behaviour_is_unchanged(self):
         scoring = {"type": "enum_alias_v1", "alias_field": "t", "category_field": "s",

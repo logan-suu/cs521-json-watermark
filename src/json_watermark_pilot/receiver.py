@@ -10,7 +10,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from .audit import strict_json, semantic_match
+from .audit import strict_equal, strict_json, semantic_match
 
 # Contracts whose runs carry recomputable per-sample semantic verdicts.
 SEMANTIC_CONTRACTS = ("exact-or-enum-alias-v1", "exact-or-alias-rules-v2")
@@ -104,7 +104,9 @@ def verify_run(project_root, run_dir, require_all_correct=False, watermark_key=P
             schema_ok = Draft202012Validator(schemas[schema_key(sample)]).is_valid(parsed)
         except (ValueError, TypeError, KeyError):
             pass
-        exact = schema_ok and parsed == sample["reference"]
+        strict_types = (config.get("scoring_contract") == "exact-or-alias-rules-v2"
+                        or (sample.get("scoring") or {}).get("type") == "alias_paths_v1")
+        exact = schema_ok and (strict_equal(parsed, sample["reference"]) if strict_types else parsed == sample["reference"])
         for field, actual in (("json_valid", json_ok), ("schema_valid", schema_ok), ("reference_exact_match", exact)):
             counts[field + "_count"] += int(actual)
             check(row.get(field) is actual, sid + ": recorded flag disagrees with raw-output check: " + field)

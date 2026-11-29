@@ -1,6 +1,6 @@
 # Formal benchmark v1 (draft)
 
-**Status: draft for B's review and agreement by all three members. Not frozen.** Data is B's area (Haiyue Liu, `Heyweol`). C proposed this draft so that A's smoke run and C's calibration plumbing can start. Do not generate calibration or test outputs from it until it is frozen.
+**Status: revised by B (`Heyweol`) from C's draft; awaiting final review and team freeze (#18). Not frozen.** Data is B's area (Haiyue Liu, `Heyweol`). Do not generate calibration or test outputs from it until it is frozen.
 
 Generated deterministically by `PYTHONPATH=src .venv-review/bin/python -m json_watermark_pilot prepare-formal` from [`formal.py`](../../src/json_watermark_pilot/formal.py). Conflicting existing files are never overwritten; any change needs a new data version.
 
@@ -14,7 +14,7 @@ Generated deterministically by `PYTHONPATH=src .venv-review/bin/python -m json_w
 | `ticket_nested` | nested objects | two rule classifications | `triage.category_text` (3), `handling.priority_text` (3) | 38 |
 | `shipment_items` | array of 2–3 objects | extraction + per-item condition | `items[*].condition_text` (3) | 83 |
 | `account_mixed` | string, integer, boolean | extraction + numeric risk rule | `risk_text` (3) | 46 |
-| `incident_multi` | three enumeration fields | two rule classifications + channel | `severity_text` (3), `impact_text` (3) | 38 |
+| `incident_multi` | three enumeration fields | two rule classifications + channel | `severity_text` (3), `impact_text` (3) | 39 |
 
 \*Pinned Qwen tokenizer, compact JSON, with the longest allowed alias in every alias field. All are below the 128-token generation default.
 
@@ -33,9 +33,8 @@ Strong / medium / weak schemas allow **1 / 4 / 8** expressions per class. They d
 
 The scoring metadata is not shown to the model. Its prompt contains the input, the task instruction (rules plus a neutral synonym note) and the schema.
 
-## Known limitations for B to review
+## Known limitations
 
-- The fact phrasings are C's drafts. B should review them for ambiguity, especially ticket priority (cues such as "work is slowed" vs "cannot work at all") and incident impact.
 - `account_mixed` risk follows directly from `overdue_days`, so it tests rule application, not language understanding.
 - Inputs are synthetic and template-based. Conclusions apply to these controlled tasks only.
 - Candidate counts are design labels. Actual grammar-conditioned entropy must be measured from generation.

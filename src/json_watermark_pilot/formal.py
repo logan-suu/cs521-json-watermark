@@ -42,7 +42,8 @@ TICKET_CATEGORY = {
                 "invoice_query"],
     "technical": ["technical", "tech_support", "engineering", "software_fault", "bug", "defect", "product_issue",
                   "tech_issue"],
-    "account": ["account", "account_access", "login", "user_profile", "access", "identity", "sign_in", "credentials"],
+    "account": ["account", "account_access", "account_issue", "user_profile", "account_settings", "identity",
+                "user_account", "account_management"],
 }
 TICKET_PRIORITY = {
     "low": ["low", "minor", "trivial", "routine", "when_possible", "low_priority", "can_wait", "deferred"],
@@ -62,13 +63,13 @@ ACCOUNT_RISK = {
 INCIDENT_SEVERITY = {
     "critical": ["critical", "sev1", "outage", "emergency", "blocker", "p1", "catastrophic", "service_down"],
     "major": ["major", "sev2", "degraded", "significant", "serious", "p2", "substantial", "impaired"],
-    "minor": ["minor", "sev3", "cosmetic", "trivial", "low_impact", "p3", "negligible", "small"],
+    "minor": ["minor", "sev3", "cosmetic", "trivial", "low_severity", "p3", "negligible", "small"],
 }
 INCIDENT_IMPACT = {
     "individual": ["individual", "single_user", "one_person", "personal", "user_level", "isolated", "solo", "single"],
     "team": ["team", "department", "group", "team_level", "unit", "division", "squad", "team_wide"],
     "organization": ["organization", "company_wide", "org_wide", "enterprise", "global", "everyone", "all_staff",
-                     "companywide"],
+                     "entire_firm"],
 }
 
 
@@ -145,12 +146,13 @@ TICKET_FACTS = {
                 "is locked out after too many sign-on attempts"],
 }
 TICKET_URGENCY = {
-    "low": ["The customer says there is no rush.", "It is a question rather than a blocker.",
+    "low": ["The customer says there is no rush.", "There is no deadline; it can be handled during the next weekly check.",
             "Everything else works and nothing is time-sensitive."],
-    "medium": ["A workaround exists but is inconvenient.", "Work is slowed but not stopped.",
-               "Part of the workflow is impaired; the rest works."],
-    "high": ["The customer cannot work at all until this is fixed.", "Hundreds of users are blocked right now.",
-             "The customer's whole operation has stopped."],
+    "medium": ["A workaround exists but is inconvenient.", "Daily tasks are slowed down but not stopped.",
+               "Part of the customer's process is slowed while the rest still works."],
+    "high": ["The customer cannot continue work at all until this is resolved.",
+             "All of the customer's active operations are halted right now.",
+             "The customer's entire workflow is completely halted until this is fixed."],
 }
 TICKET_TEMPLATES = ["Ticket {id}: the customer {issue}. {urgency}",
                     "{urgency} Ticket {id} came in because the customer {issue}.",
@@ -168,8 +170,8 @@ def ticket_family():
         for level, n in LEVELS.items()}
     instruction = ("Category rules: billing = charges, invoices, fees or refunds; technical = software errors, crashes "
                    "or broken features; account = passwords, sign-on, profile or email changes. Priority rules: high = "
-                   "the customer or many users cannot work at all; medium = work is slowed or partly impaired; low = no "
-                   "rush, a question, or the customer can wait. " + SYNONYM_NOTE)
+                   "the customer's work or operations are completely stopped until resolved; medium = work is slowed or "
+                   "only a workaround is available; low = no rush, no deadline, or not time-sensitive. " + SYNONYM_NOTE)
     rules = [_rule(["triage"], "category_text", "category", TICKET_CATEGORY),
              _rule(["handling"], "priority_text", "priority", TICKET_PRIORITY)]
     rows = []
@@ -190,7 +192,7 @@ SKUS = ["SKU-A12", "SKU-B07", "SKU-C33", "SKU-D41", "SKU-E58", "SKU-F64"]
 CONDITION_FACTS = {
     "intact": ["arrived in excellent shape", "passed inspection with no marks", "came through without a scratch"],
     "damaged": ["came with crushed boxes", "showed cracked casings", "had torn packaging and bent parts"],
-    "missing": ["were on the packing list but not on the truck", "never showed up in the delivery",
+    "missing": ["appeared on the packing list but not on the truck", "never showed up in the delivery",
                 "could not be located on arrival"],
 }
 
@@ -239,9 +241,9 @@ def account_family():
                             "risk": {"type": "string", "enum": list(ACCOUNT_RISK)},
                             "risk_text": {"type": "string", "enum": _alias_enum(ACCOUNT_RISK, n)}})
                for level, n in LEVELS.items()}
-    instruction = ("Report the balance in cents as an integer and overdue_days as an integer. Risk rules: low = 0 "
-                   "overdue days; elevated = 1 to 60 overdue days; high = more than 60 overdue days. "
-                   + SYNONYM_NOTE)
+    instruction = ("Report balance_cents as an integer, overdue_days as an integer, and open as true if the customer "
+                   "relationship is open or false if it is closed. Risk rules: low = 0 overdue days; elevated = 1 to "
+                   "60 overdue days; high = more than 60 overdue days. " + SYNONYM_NOTE)
     rules = [_rule([], "risk_text", "risk", ACCOUNT_RISK)]
     overdue_by_risk = {"low": [0], "elevated": [5, 14, 30, 45, 60], "high": [61, 75, 90, 120, 200]}
     templates = ["Customer file {id}: balance {bal} cents; {state}; {late}.",
@@ -251,7 +253,7 @@ def account_family():
     for i, aid in enumerate(ids):
         risk = _pick(list(ACCOUNT_RISK), i)
         overdue = _pick(overdue_by_risk[risk], i // 3)
-        is_open = i % 4 != 3
+        is_open = i % 2 == 0
         balance = (i * 104729) % 250000 + 100
         state = "the customer relationship is open" if is_open else "the customer closed the relationship"
         late = ("no invoice is past due" if overdue == 0 else
@@ -265,9 +267,11 @@ def account_family():
 
 # ---- family 5: multiple enumeration fields ----------------------------------------------------------
 SEVERITY_FACTS = {
-    "critical": ["the production service is completely down", "no customer can reach the checkout page at all"],
-    "major": ["the service works but responses take over ten seconds", "about a third of requests fail"],
-    "minor": ["a label on the settings page is misaligned", "a tooltip shows an outdated wording"],
+    "critical": ["the workspace application will not open at all",
+                 "the internal portal returns an error page and cannot be used at all"],
+    "major": ["the workspace application still loads but responses take over ten seconds",
+              "the internal portal stays up but about a third of actions fail"],
+    "minor": ["a label on the settings page is misaligned", "a tooltip shows an outdated phrase"],
 }
 IMPACT_FACTS = {
     "individual": ["only the reporter is affected", "it affects just one employee"],
@@ -286,8 +290,8 @@ def incident_family():
                             "impact_text": {"type": "string", "enum": _alias_enum(INCIDENT_IMPACT, n)},
                             "channel": {"type": "string", "enum": CHANNELS}})
                for level, n in LEVELS.items()}
-    instruction = ("Severity rules: critical = a service is completely unavailable; major = a service works but is "
-                   "slow or partly failing; minor = cosmetic problem with no effect on service. Impact rules: "
+    instruction = ("Severity rules: critical = the application or portal is completely unavailable; major = it works "
+                   "but is slow or partly failing; minor = cosmetic issue with no effect on use. Impact rules: "
                    "individual = one person; team = one group or office; organization = the whole company. channel is "
                    "how the incident was reported. " + SYNONYM_NOTE)
     rules = [_rule([], "severity_text", "severity", INCIDENT_SEVERITY),
