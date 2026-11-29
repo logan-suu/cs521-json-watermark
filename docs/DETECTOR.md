@@ -52,6 +52,24 @@ Both watermarked methods share their level's threshold because one detector scor
 
 `--allow-development` runs both stages on the development snapshot to check the plumbing only. It shows the point about reserialization directly: with frozen thresholds, `indent2` flags **every** unwatermarked development output (FPR 1.0). New whitespace pairs score as green by chance, so the robustness table must always be read together with the transformed negatives.
 
+## Result groups and figures
+
+[`scripts/analyze_results.py`](../scripts/analyze_results.py) ([`analysis.py`](../src/json_watermark_pilot/analysis.py), [`figures.py`](../src/json_watermark_pilot/figures.py)) turns test scores, frozen thresholds and B's correctness table into the four result groups required by the scope (§7), with SVG figures and a Markdown report:
+
+1. constraint strength vs detection: TPR and FPR per method and level, with input-clustered intervals;
+2. detection vs correctness: TPR against whole-record accuracy, baseline accuracy, and the paired method-minus-baseline accuracy difference on matching sample and seed;
+3. entropy and length vs detection: TPR/FPR within output-length tertiles; mean pre-bias entropy, forced-step, gate-open and effective-bias fractions per level; entropy-z rank correlation;
+4. reserialization: TPR/FPR for each variant with thresholds frozen, token-change fraction and parse failures.
+
+It also writes per-family rates and supporting metrics (parse and schema rates, truncation, generated tokens, latency ratio against no watermark on matching samples). Score rows carry the needed generator diagnostics in a separate `generation` block that the detector never reads.
+
+```bash
+PYTHONPATH=src .venv-review/bin/python scripts/analyze_results.py --scores reports/test-scores.json \
+  --thresholds reports/thresholds.json --correctness reports/correctness/records.jsonl --report-dir reports/results
+```
+
+For a private key, score with `--watermark-key-env WATERMARK_KEY` so the key never appears on the command line.
+
 ## Development results (diagnostic only)
 
 **Accepted development runs (90 outputs).** Paired texts are identical across all three methods, and also across constraint levels. Every record therefore scores the same in every run: mean z −0.792, max z 0.000, mean green fraction 0.174, 0/30 records with p < 0.05 in each run. All 90 retokenize differently from their generation traces. `compact` changes nothing. `sort_keys` changes 18% of tokens and leaves z unchanged. `indent2` changes 36% of tokens and moves mean z to 1.739 for every method, watermarked or not. This happens because the new whitespace tokens create new pairs, not because of watermark evidence. It is one reason robustness must be judged against negatives transformed the same way.
@@ -75,5 +93,5 @@ All 30 KGW / entropy-aware pairs are identical texts with identical scores, as I
 
 ## Not yet done
 
-- Running calibration and evaluation on real data (the pipeline above is ready; it needs B's frozen split and A's calibration/test outputs), the second-key check, and figures.
+- Running calibration, evaluation and the result groups on real data (the pipeline above is ready; it needs the frozen data and the calibration/test outputs), and the second-key check.
 - Agreement from all three members on the rule above before formal use.

@@ -11,6 +11,7 @@ threshold and are not TPR/FPR estimates.
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from statistics import mean
@@ -27,6 +28,21 @@ SCORE_FIELDS = ("num_tokens", "scored_pairs", "green_pairs", "green_fraction", "
 
 def pick(score):
     return {k: score[k] for k in SCORE_FIELDS}
+
+
+def generation_diagnostics(record):
+    """Generator-side explanatory values copied for analysis (entropy, length, latency, activation).
+    The detector never uses them."""
+    entropy = record.get("entropy_summary") or {}
+    marks = record.get("watermark_summary") or {}
+    return {"num_generated_tokens": record.get("num_generated_tokens"),
+            "finish_reason": record.get("finish_reason"),
+            "json_valid": record.get("json_valid"), "schema_valid": record.get("schema_valid"),
+            "generation_seconds": record.get("generation_seconds"),
+            "entropy_mean_nats": entropy.get("mean_nats"),
+            "singleton_support_fraction": entropy.get("singleton_support_fraction"),
+            "gate_open_fraction": marks.get("gate_open_fraction"),
+            "effective_bias_fraction": marks.get("effective_bias_fraction")}
 
 
 def score_runs(run_dirs, key, gamma, cache_dir):
@@ -53,6 +69,7 @@ def score_runs(run_dirs, key, gamma, cache_dir):
                    "method": record["method"], "watermarked": bool(manifest.get("watermark")),
                    "status": record["status"], "semantic_correct": record.get("semantic_correct"),
                    "text_sha256": text_sha256(text)}
+            row["generation"] = generation_diagnostics(record)
             scored = detector.score_text(text)
             row["text_token_ids"] = scored["token_ids"]
             row["text"] = pick(scored)
@@ -153,19 +170,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--run", action="append", type=Path,
                         help="Run directory (repeatable); defaults to the three development runs")
-    parser.add_argument("--watermark-key", default=PILOT_KEY)
+    parser.add_argument("--watermark-key", default=PILOT_KEY, help="Public development key by default")
+    parser.add_argument("--watermark-key-env", metavar="VAR",
+                        help="Read a private key from this environment variable instead (keeps it out of shell history)")
     parser.add_argument("--gamma", type=float, default=0.25)
     parser.add_argument("--cache-dir", type=Path, default=PROJECT_ROOT / ".cache/huggingface")
     parser.add_argument("--output", type=Path, help="Snapshot JSON (e.g. docs/handoffs/detector-development-v1.json)")
     parser.add_argument("--report-dir", type=Path, default=PROJECT_ROOT / "reports/detector-development-v1")
     args = parser.parse_args()
     run_dirs = [p.resolve() for p in (args.run or [PROJECT_ROOT / "runs" / r for r in DEFAULT_RUNS])]
-    detector, model_id, revision, rows = score_runs(run_dirs, args.watermark_key, args.gamma, args.cache_dir)
+    key = os.environ[args.watermark_key_env] if args.watermark_key_env else args.watermark_key
+    detector, model_id, revision, rows = score_runs(run_dirs, key, args.gamma, args.cache_dir)
     snapshot = {"detector": detector.descriptor, "tokenizer": {"model_id": model_id, "revision": revision},
                 "runs": [d.name for d in run_dirs], "summary": summarize(rows), "records": rows,
-                "limitations": ["Development diagnostics; no calibrated threshold, TPR or FPR.",
-                                "One schema family, one seed, short outputs (~20 scored pairs each).",
-                                "Rule kgw-text-zscore-v1 is a proposal until frozen by all three members."]}
+                "limitations": (["Development diagnostics; no calibrated threshold, TPR or FPR.",
+                                 "One schema family, one seed, short outputs (~20 scored pairs each).",
+                                 "Rule kgw-text-zscore-v1 is a proposal until frozen by all three members."]
+                                if {r["split"] for r in rows} == {"development"} else
+                                ["Raw scores only. Thresholds, TPR and FPR come from scripts/evaluate_detection.py.",
+                                 "p < 0.05 counts in the summary are uncalibrated."])}
     args.report_dir.mkdir(parents=True, exist_ok=True)
     (args.report_dir / "scores.json").write_text(dump(snapshot))
     report = markdown(snapshot)
