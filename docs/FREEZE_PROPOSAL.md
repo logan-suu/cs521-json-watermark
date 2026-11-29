@@ -40,6 +40,8 @@ Values marked *proposed* are suggestions meant to start the discussion. Values m
 5. Also keep KGW and entropy-aware KGW at the **same δ** as a direct comparison (scope §4), whichever δ is selected.
 6. Freeze the selected configurations, thresholds file, seeds and key IDs in this document before any test generation.
 
+**Measured τ (3B seed-101 baseline, 5,984 multi-choice steps, `scripts/entropy_quantiles.py`).** q50 = 1.97e-8 nats and q75 = 5.67e-6 nats. At these values the gate opens on almost every step where a bias can change the token, so entropy-aware KGW would be nearly identical to KGW. Following the contingency noted in #18 before any data existed, and still before any watermarked output was scored, the candidate set is **extended** with q90 = 2.35e-3 and q95 = 8.58e-2 nats. Only 4.9% of multi-choice steps exceed 0.1 nats. The selection rule in step 4 applies to all four τ values, and the q50/q75 results are reported as pre-registered. That adds 600 calibration outputs, 1,950 in total.
+
 ## 4. Detection and statistics (owner C)
 
 | Item | Proposal |
