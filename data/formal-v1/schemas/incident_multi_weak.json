@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "incident_id": {
+      "type": "string",
+      "enum": [
+        "INC-6300",
+        "INC-6301",
+        "INC-6302",
+        "INC-6303",
+        "INC-6304",
+        "INC-6305",
+        "INC-6306",
+        "INC-6307",
+        "INC-6308",
+        "INC-6309",
+        "INC-6310",
+        "INC-6311",
+        "INC-6312",
+        "INC-6313",
+        "INC-6314",
+        "INC-6315",
+        "INC-6316",
+        "INC-6317",
+        "INC-6318",
+        "INC-6319",
+        "INC-6320",
+        "INC-6321",
+        "INC-6322",
+        "INC-6323",
+        "INC-6324",
+        "INC-6325",
+        "INC-6326",
+        "INC-6327",
+        "INC-6328",
+        "INC-6329",
+        "INC-6330",
+        "INC-6331",
+        "INC-6332",
+        "INC-6333",
+        "INC-6334",
+        "INC-6335",
+        "INC-6336",
+        "INC-6337",
+        "INC-6338",
+        "INC-6339"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "major",
+        "minor"
+      ]
+    },
+    "severity_text": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "sev1",
+        "outage",
+        "emergency",
+        "blocker",
+        "p1",
+        "catastrophic",
+        "service_down",
+        "major",
+        "sev2",
+        "degraded",
+        "significant",
+        "serious",
+        "p2",
+        "substantial",
+        "impaired",
+        "minor",
+        "sev3",
+        "cosmetic",
+        "trivial",
+        "low_severity",
+        "p3",
+        "negligible",
+        "small"
+      ]
+    },
+    "impact": {
+      "type": "string",
+      "enum": [
+        "individual",
+        "team",
+        "organization"
+      ]
+    },
+    "impact_text": {
+      "type": "string",
+      "enum": [
+        "individual",
+        "single_user",
+        "one_person",
+        "personal",
+        "user_level",
+        "isolated",
+        "solo",
+        "single",
+        "team",
+        "department",
+        "group",
+        "team_level",
+        "unit",
+        "division",
+        "squad",
+        "team_wide",
+        "organization",
+        "company_wide",
+        "org_wide",
+        "enterprise",
+        "global",
+        "everyone",
+        "all_staff",
+        "entire_firm"
+      ]
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "email",
+        "phone",
+        "chat"
+      ]
+    }
+  },
+  "required": [
+    "incident_id",
+    "severity",
+    "severity_text",
+    "impact",
+    "impact_text",
+    "channel"
+  ],
+  "additionalProperties": false
+}

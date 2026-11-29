@@ -4,18 +4,8 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from .audit import strict_json
+from .audit import score_parsed, strict_equal, strict_json, uses_strict_types
 from .data import PROJECT_ROOT, load_data, read_jsonl, schema_key
-
-
-def strict_equal(left, right):
-    if type(left) is not type(right):
-        return False
-    if isinstance(left, dict):
-        return left.keys() == right.keys() and all(strict_equal(left[k], right[k]) for k in left)
-    if isinstance(left, list):
-        return len(left) == len(right) and all(strict_equal(a, b) for a, b in zip(left, right))
-    return left == right
 
 
 def normalize_rules(scoring):
@@ -81,6 +71,11 @@ def find_alias_rule(rules, path, key):
     return None
 
 
+def _leaf_equal(got, ref, state):
+    """Strict JSON types under v2 contracts / alias_paths_v1; historical Python equality otherwise."""
+    return strict_equal(got, ref) if state["strict"] else got == ref
+
+
 def compare_node(got, ref, rules, path, state):
     if isinstance(ref, dict):
         if not isinstance(got, dict):
@@ -108,7 +103,7 @@ def compare_node(got, ref, rules, path, state):
                     else:
                         state["alias_errors"] += 1
                 cat_key = rule["category_field"]
-                cat_ok = cat_key in got and strict_equal(got[cat_key], ref[cat_key])
+                cat_ok = cat_key in got and _leaf_equal(got[cat_key], ref[cat_key], state)
                 if not cat_ok and ok:
                     state["category_alias_inconsistent"] = True
             elif isinstance(ref_val, (dict, list)):
@@ -117,7 +112,7 @@ def compare_node(got, ref, rules, path, state):
                 field_name = format_field_name(path, key)
                 has_key = key in got
                 got_val = got.get(key)
-                ok = has_key and strict_equal(got_val, ref_val)
+                ok = has_key and _leaf_equal(got_val, ref_val, state)
                 state["fields"].append((field_name, ok, False))
                 if not ok:
                     if has_key and got_val == ref_val and type(got_val) is not type(ref_val):
@@ -145,7 +140,7 @@ def compare_node(got, ref, rules, path, state):
         return
 
     field_name = format_field_name(path, None)
-    ok = strict_equal(got, ref)
+    ok = _leaf_equal(got, ref, state)
     state["fields"].append((field_name, ok, False))
     if not ok:
         if got == ref and type(got) is not type(ref):
@@ -182,7 +177,11 @@ def classify_error(status, finish_reason, json_valid, schema_valid, state):
     return "business_field_error"
 
 
-def evaluate_record(record, sample, schema, run_id, seed=None):
+def evaluate_record(record, sample, schema, run_id, seed=None, contract=None):
+    """Score one record. ``contract`` is the run's ``scoring_contract``; the official exact and semantic flags
+    come from ``audit.score_parsed`` so they match the generator and receiver for every contract. The field-level
+    analysis follows the same type rule. ``strict_semantic_correct`` is a separate retrospective metric that always
+    uses strict JSON types."""
     reference = sample["reference"]
     rules = normalize_rules(sample.get("scoring"))
     ref_fields = collect_reference_fields(reference)
@@ -210,6 +209,7 @@ def evaluate_record(record, sample, schema, run_id, seed=None):
         "category_alias_inconsistent": False,
         "alias_total": 0,
         "noncanonical_aliases": 0,
+        "strict": uses_strict_types(contract, sample.get("scoring")),
     }
 
     truncated = status == "truncated" or finish_reason == "length"
@@ -217,18 +217,18 @@ def evaluate_record(record, sample, schema, run_id, seed=None):
         field_results = [(name, False) for name in ref_fields]
         exact_match = False
         semantic_correct = False
+        strict_semantic = False
     else:
         compare_node(parsed, reference, rules, (), state)
         field_results = [(name, ok) for name, ok, _ in state["fields"]]
-        exact_match = strict_equal(parsed, reference)
-        semantic_correct = (
-            state["business_errors"] == 0
-            and state["alias_errors"] == 0
-            and state["type_errors"] == 0
-            and not state["structure_mismatch"]
-        )
+        exact_match, semantic_correct = score_parsed(parsed, reference, sample.get("scoring"), contract)
+        strict_semantic = score_parsed(parsed, reference, sample.get("scoring"), "exact-or-alias-rules-v2")[1]
 
     error_category = classify_error(status, finish_reason, json_valid, schema_valid, state)
+    if semantic_correct:
+        error_category = "correct"
+    elif error_category == "correct":
+        error_category = "unclassified_mismatch"
     field_correct = sum(1 for _, ok in field_results if ok)
     field_total = len(field_results)
 
@@ -248,6 +248,8 @@ def evaluate_record(record, sample, schema, run_id, seed=None):
         "schema_valid": schema_valid,
         "reference_exact_match": exact_match,
         "semantic_correct": semantic_correct,
+        "strict_semantic_correct": strict_semantic,
+        "scoring_contract": contract,
         "error_category": error_category,
         "field_correct": field_correct,
         "field_total": field_total,
@@ -258,13 +260,27 @@ def evaluate_record(record, sample, schema, run_id, seed=None):
 
 
 def evaluate_run(run_dir, project_root=PROJECT_ROOT, allowed_splits=None):
+    """Score one run package. The population is the manifest's planned ``sample_ids`` (then the split filter);
+    every planned ID needs exactly one result and results outside the plan are rejected."""
     root = Path(project_root).resolve()
     run = Path(run_dir).resolve()
     manifest = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
     config = manifest["config"]
     data_dir = (root / config["data_directory"]).resolve()
+    if not data_dir.is_relative_to(root):
+        raise ValueError("Dataset directory escapes the project: " + run.name)
     schemas, samples = load_data(data_dir)
     sample_map = {s["sample_id"]: s for s in samples}
+    planned = config.get("sample_ids")
+    if not planned:
+        raise ValueError("Manifest has no planned sample_ids: " + run.name)
+    if len(planned) != len(set(planned)):
+        raise ValueError("Duplicate planned sample_ids in " + run.name)
+    unknown = sorted(set(planned) - set(sample_map))
+    if unknown:
+        raise ValueError("Planned sample_ids missing from dataset in " + run.name + ": " + ", ".join(unknown[:5]))
+    planned = set(planned)
+    contract = config.get("scoring_contract")
     rows = read_jsonl(run / "results.jsonl")
 
     seen = set()
@@ -273,19 +289,27 @@ def evaluate_run(run_dir, project_root=PROJECT_ROOT, allowed_splits=None):
         sid = row["sample_id"]
         if sid in seen:
             raise ValueError("Duplicate sample_id in " + run.name + ": " + sid)
-        if sid not in sample_map:
-            raise ValueError("Unknown sample_id in " + run.name + ": " + sid)
+        if sid not in planned:
+            raise ValueError("Result outside the run manifest in " + run.name + ": " + sid)
         seen.add(sid)
         sample = sample_map[sid]
         if allowed_splits and sample["split"] not in allowed_splits:
             continue
-        evaluated.append(evaluate_record(row, sample, schemas[schema_key(sample)], run.name, config.get("seed")))
+        evaluated.append(evaluate_record(row, sample, schemas[schema_key(sample)], run.name, config.get("seed"),
+                                         contract))
 
-    expected_ids = {s["sample_id"] for s in samples if not allowed_splits or s["split"] in allowed_splits}
+    expected_ids = {sid for sid in planned if not allowed_splits or sample_map[sid]["split"] in allowed_splits}
     missing = sorted(expected_ids - {r["sample_id"] for r in evaluated})
     if missing:
         raise ValueError("Missing sample_ids in " + run.name + ": " + ", ".join(missing[:5]))
     return evaluated
+
+
+def check_unique_keys(rows):
+    keys = [(r["run_id"], r["sample_id"]) for r in rows]
+    if len(keys) != len(set(keys)):
+        dupes = sorted({k for k in keys if keys.count(k) > 1})
+        raise ValueError("Duplicate (run_id, sample_id) keys across inputs: " + str(dupes[:3]))
 
 
 def aggregate_group(rows):
@@ -298,6 +322,7 @@ def aggregate_group(rows):
             per_field[item["field"]][0] += int(item["correct"])
             per_field[item["field"]][1] += 1
     correct_rows = [r for r in rows if r["semantic_correct"]]
+    strict_correct = sum(r.get("strict_semantic_correct", r["semantic_correct"]) is True for r in rows)
     noncanonical_records = sum(1 for r in correct_rows if r["noncanonical_alias_count"] > 0)
     return {
         "records": n,
@@ -306,6 +331,7 @@ def aggregate_group(rows):
         "reference_exact_match": sum(r["reference_exact_match"] for r in rows),
         "semantic_correct": len(correct_rows),
         "whole_record_accuracy": len(correct_rows) / n if n else 0.0,
+        "strict_semantic_correct": strict_correct,
         "field_correct": correct_fields,
         "field_total": total_fields,
         "field_accuracy": correct_fields / total_fields if total_fields else 0.0,

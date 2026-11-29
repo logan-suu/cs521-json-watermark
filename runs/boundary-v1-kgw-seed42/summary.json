@@ -1,0 +1,17 @@
+{
+  "planned": 1,
+  "recorded": 1,
+  "complete": true,
+  "status_counts": {
+    "invalid_json": 1
+  },
+  "json_valid_count": 0,
+  "schema_valid_count": 0,
+  "reference_exact_match_count": 0,
+  "total_generated_tokens": 6,
+  "generation_seconds": 0.439,
+  "families": {
+    "fixed_flag": 1
+  },
+  "semantic_correct_count": 0
+}

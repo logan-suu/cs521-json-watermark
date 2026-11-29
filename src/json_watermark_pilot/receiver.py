@@ -10,7 +10,10 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from .audit import strict_json, semantic_match
+from .audit import score_parsed, strict_json
+
+# Contracts whose runs carry recomputable per-sample semantic verdicts.
+SEMANTIC_CONTRACTS = ("exact-or-enum-alias-v1", "exact-or-alias-rules-v2")
 from .data import dataset_file, digest, load_data, schema_key
 from .watermark import KGW, PILOT_KEY
 
@@ -75,7 +78,7 @@ def verify_run(project_root, run_dir, require_all_correct=False, watermark_key=P
     check(len(ids) == len(set(ids)), "Duplicate result sample IDs")
     check(set(ids) == set(expected_ids) and len(ids) == len(expected_ids), "Result coverage differs from planned inputs")
     counts = {"json_valid_count": 0, "schema_valid_count": 0, "reference_exact_match_count": 0}
-    if config.get("scoring_contract") == "exact-or-enum-alias-v1":
+    if config.get("scoring_contract") in SEMANTIC_CONTRACTS:
         counts["semantic_correct_count"] = 0
     for row in rows:
         sid = row["sample_id"]
@@ -101,12 +104,13 @@ def verify_run(project_root, run_dir, require_all_correct=False, watermark_key=P
             schema_ok = Draft202012Validator(schemas[schema_key(sample)]).is_valid(parsed)
         except (ValueError, TypeError, KeyError):
             pass
-        exact = schema_ok and parsed == sample["reference"]
+        exact = semantic = False
+        if schema_ok:
+            exact, semantic = score_parsed(parsed, sample["reference"], sample.get("scoring"), config.get("scoring_contract"))
         for field, actual in (("json_valid", json_ok), ("schema_valid", schema_ok), ("reference_exact_match", exact)):
             counts[field + "_count"] += int(actual)
             check(row.get(field) is actual, sid + ": recorded flag disagrees with raw-output check: " + field)
         if "semantic_correct_count" in counts:
-            semantic = schema_ok and semantic_match(parsed, sample["reference"], sample.get("scoring"))
             counts["semantic_correct_count"] += int(semantic)
             check(row.get("semantic_correct") is semantic, sid + ": recorded semantic flag disagrees with raw-output check")
         expected_status = ("truncated" if row.get("finish_reason") == "length" else

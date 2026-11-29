@@ -6,8 +6,8 @@ Use the [handoff guide](docs/HANDOFF_WORKFLOW.md) for delivery notices, receiver
 
 - **A — Weipeng Su (`logan-suu`):** model integration, constrained decoding, KGW/entropy-aware generation, configurations, logs, and execution.
 - **B — Haiyue Liu ([Heyweol](https://github.com/Heyweol)):** formal tasks/schemas/references, data splits, semantic scoring, and task-error analysis.
-- **C — Vaibhav Mattoo:** text detector, calibration analysis, detection statistics, confidence intervals, robustness tests, and figures.
-- **All three:** shared interfaces, frozen experimental rules, cross-reproduction, conclusions, report, and presentation. C's GitHub handle has not been recorded; use the actual account when assigning work.
+- **C — Vaibhav Mattoo (`vaibhav-mattoo`):** text detector, calibration analysis, detection statistics, confidence intervals, robustness tests, and figures.
+- **All three:** shared interfaces, frozen experimental rules, cross-reproduction, conclusions, report, and presentation. C's GitHub account is `vaibhav-mattoo`.
 
 A's generation work and B's accepted development audit count toward cumulative contribution. C owns a larger share of the remaining core work. Agree effort weights and reviewers before tasks start; credit accepted outputs, substantial review, and integration. Review the balance weekly and rotate coordination/final editing. Each member writes and presents their module.
 
