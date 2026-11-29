@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ticket_id": {
+      "type": "string",
+      "pattern": "^TCK-[0-9]{4}$"
+    },
+    "triage": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "billing",
+            "technical",
+            "account"
+          ]
+        },
+        "category_text": {
+          "type": "string",
+          "enum": [
+            "billing",
+            "payments",
+            "invoicing",
+            "charges",
+            "finance",
+            "billing_issue",
+            "payment_issue",
+            "invoice_query",
+            "technical",
+            "tech_support",
+            "engineering",
+            "software_fault",
+            "bug",
+            "defect",
+            "product_issue",
+            "tech_issue",
+            "account",
+            "account_access",
+            "account_issue",
+            "user_profile",
+            "account_settings",
+            "identity",
+            "user_account",
+            "account_management"
+          ]
+        }
+      },
+      "required": [
+        "category",
+        "category_text"
+      ],
+      "additionalProperties": false
+    },
+    "handling": {
+      "type": "object",
+      "properties": {
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "priority_text": {
+          "type": "string",
+          "enum": [
+            "low",
+            "minor",
+            "trivial",
+            "routine",
+            "when_possible",
+            "low_priority",
+            "can_wait",
+            "deferred",
+            "medium",
+            "moderate",
+            "normal",
+            "standard",
+            "mid",
+            "mid_priority",
+            "average",
+            "regular",
+            "high",
+            "urgent",
+            "critical",
+            "severe",
+            "top_priority",
+            "immediate",
+            "pressing",
+            "blocking"
+          ]
+        }
+      },
+      "required": [
+        "priority",
+        "priority_text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "ticket_id",
+    "triage",
+    "handling"
+  ],
+  "additionalProperties": false
+}

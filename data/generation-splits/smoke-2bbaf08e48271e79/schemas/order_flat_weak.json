@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "pattern": "^ORD-[0-9]{4}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid",
+        "shipped",
+        "cancelled"
+      ]
+    },
+    "quantity": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "status_text": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "unpaid",
+        "awaiting_payment",
+        "payment_due",
+        "payment_outstanding",
+        "awaiting_funds",
+        "open_invoice",
+        "balance_due",
+        "paid",
+        "settled",
+        "payment_received",
+        "fully_paid",
+        "funds_received",
+        "payment_cleared",
+        "payment_confirmed",
+        "invoice_cleared",
+        "shipped",
+        "dispatched",
+        "in_transit",
+        "with_carrier",
+        "handed_to_carrier",
+        "on_the_way",
+        "en_route",
+        "carrier_collected",
+        "cancelled",
+        "canceled",
+        "voided",
+        "withdrawn",
+        "order_withdrawn",
+        "called_off",
+        "annulled",
+        "rescinded"
+      ]
+    }
+  },
+  "required": [
+    "order_id",
+    "status",
+    "quantity",
+    "status_text"
+  ],
+  "additionalProperties": false
+}
