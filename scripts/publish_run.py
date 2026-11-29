@@ -13,7 +13,16 @@ from json_watermark_pilot.receiver import verify_run
 from json_watermark_pilot.watermark import PILOT_KEY
 
 
-def publish(source, run_id, watermark_key=PILOT_KEY):
+PURPOSES = {
+    "development": "development experiment; not final evaluation",
+    "calibration": "formal calibration",
+    "test": "held-out test evaluation",
+}
+
+
+def publish(source, run_id, watermark_key=PILOT_KEY, purpose="development"):
+    if purpose not in PURPOSES:
+        raise ValueError("Unknown run purpose")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", run_id):
         raise ValueError("run_id must contain lowercase letters, digits and hyphens")
     source = source.resolve()
@@ -23,10 +32,15 @@ def publish(source, run_id, watermark_key=PILOT_KEY):
     data = (PROJECT_ROOT / manifest["config"]["data_directory"]).resolve()
     if not data.is_relative_to(PROJECT_ROOT):
         raise ValueError("Data directory escapes project")
-    schemas, _ = load_data(data)
+    schemas, samples = load_data(data)
     rows = read_jsonl(source / "results.jsonl")
     if len(rows) != len(manifest["config"]["sample_ids"]):
         raise ValueError("Run is incomplete")
+    if purpose != "development":
+        if any(row["split"] != purpose for row in samples + rows):
+            raise ValueError("The requested purpose differs from the dataset or output split")
+        if data.name.startswith("smoke-") or source.name.startswith("smoke-"):
+            raise ValueError("Publish smoke runs with the development purpose")
     names = ("manifest.json", "results.jsonl", "summary.json", "environment-freeze.txt")
     for name in names:
         if not (source / name).is_file():
@@ -38,7 +52,7 @@ def publish(source, run_id, watermark_key=PILOT_KEY):
     files = [target / name for name in names] + [dataset_file(data)]
     files += [data / "schemas" / (name + ".json") for name in schemas]
     handoff = {"run_id": run_id, "status": "ready", "config_id": manifest["config_id"],
-               "sample_count": len(rows), "purpose": "development experiment; not final evaluation",
+               "sample_count": len(rows), "purpose": PURPOSES[purpose],
                "human_acceptance": "pending_receiver_confirmation", "generator_code_commit": manifest["source_commit"],
                "published_at": datetime.now(timezone.utc).isoformat(),
                "sha256": {str(file.relative_to(PROJECT_ROOT)): hashlib.sha256(file.read_bytes()).hexdigest() for file in files}}
@@ -54,5 +68,6 @@ if __name__ == "__main__":
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--watermark-key", default=PILOT_KEY)
+    parser.add_argument("--purpose", choices=PURPOSES, default="development")
     args = parser.parse_args()
-    publish(args.source, args.run_id, args.watermark_key)
+    publish(args.source, args.run_id, args.watermark_key, args.purpose)

@@ -39,6 +39,8 @@ Expect three **PASS** results, 30 semantically correct records per run, and a pa
 
 C can use these existing texts to implement and test the detector now. Equal paired texts should receive equal scores under identical detector settings. See [KGW shared rules](docs/KGW.md); consistently retokenize the final text for detection.
 
+A can prepare the next batches using the [generation queue and compute budget](docs/GENERATION_READINESS.md). The [methods draft and boundary results](docs/GENERATION_METHODS.md) include the raw experiment packages.
+
 ## Handoffs
 
 **B supplies data → A generates → B checks correctness and C evaluates detection.** C returns calibration recommendations to A and detection/error results to B. Each delivery uses one [handoff Issue](https://github.com/logan-suu/cs521-json-watermark/issues/new?template=handoff.yml).
