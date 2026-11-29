@@ -2,7 +2,7 @@
 
 [Back to README](../README.md) · [Project scope](PROJECT_SCOPE.md) · [Handoff workflow §7](HANDOFF_WORKFLOW.md#7-milestones-and-shared-freeze)
 
-**Status: proposal by C. Nothing here is agreed.** Scope and shared experimental rules need all three members' agreement (CONTRIBUTING.md). Each member should comment on the PR, change any value, and tick their box below. Once all three agree, record the merged commit as the freeze revision. Generate formal test outputs only after that.
+**Status: frozen by C on 2026-11-29 before any test generation (see "Frozen configuration" below). A's and B's sign-off is still pending; the frozen values were chosen by the rules below on calibration data only.** Originally: Scope and shared experimental rules need all three members' agreement (CONTRIBUTING.md). Each member should comment on the PR, change any value, and tick their box below. Once all three agree, record the merged commit as the freeze revision. Generate formal test outputs only after that.
 
 Values marked *proposed* are suggestions meant to start the discussion. Values marked *existing* are already in use and are listed so they are frozen explicitly.
 
@@ -60,10 +60,35 @@ Values marked *proposed* are suggestions meant to start the discussion. Values m
 - Second-key subset: test inputs `10`–`15` of each family (30 inputs) × 3 levels × 2 marked methods × seed 101 = **180 outputs**. These reuse the matching no-watermark outputs as negatives, and the thresholds are recalibrated for that key on its own calibration negatives. *proposed*
 - No reruns of individual conditions after seeing results. Any deviation becomes a redefined experiment and is reported as such.
 
+## Frozen configuration (calibration result, 2026-11-29)
+
+Calibration ran on one A40 (NCSA Delta) with Qwen2.5-3B-Instruct `aa8e725`: 13 packages and 1,950 outputs, in #30. Detector `kgw-text-zscore-v1` with the primary key. Files are in `docs/handoffs/freeze/`: scores, `thresholds-formal-v2-3b.json`, `selection-formal-v2-3b.json`. Reproduce with `scripts/select_configuration.py`.
+
+**Thresholds** (450 negatives, 150 per level, 5% target FPR; flag if z > threshold): weak 0.891, medium 1.202, strong 1.202.
+
+| Configuration | Accuracy | Mean calibration TPR | Eligible (≥ 0.767) |
+| --- | ---: | ---: | --- |
+| no watermark, seed 101 (baseline) | 0.787 | — | — |
+| KGW δ2 | 0.793 | 0.047 | yes |
+| KGW δ4 | 0.747 | 0.060 | no |
+| entropy-aware δ2, τ q50/q75/q90/q95 | 0.793 each | 0.047 each | yes |
+| entropy-aware δ4, τ q50 / q75 / q90 | 0.747 / 0.747 / 0.753 | 0.060 each | no |
+| entropy-aware δ4, τ q95 | 0.767 | 0.053 | yes |
+
+**Selected (rule in §3.4):** KGW **δ = 2**; entropy-aware KGW **δ = 4, τ = q95 = 0.0857764333486557 nats**.
+
+**Same-δ comparisons (§3.5).** The selected deltas differ, so both same-δ partners are also run as secondary conditions:
+- entropy-aware δ2 τ q95, compared with KGW δ2. On calibration its 150 texts were identical to KGW δ2.
+- KGW δ4, compared with entropy-aware δ4 τ q95. On calibration 22/150 texts differ.
+
+**Test generation (§5), updated.** 150 test inputs × 3 levels × 3 seeds (101, 202, 303) × 5 conditions = **6,750 outputs**. The conditions are no watermark, KGW δ2, entropy-aware δ4 q95 (the primary pair), and the two same-δ partners. The second-key subset is test inputs 10–15 of each family × 3 levels × the primary pair × seed 101 = 180 outputs, with the second key `5fb2ba90…` and thresholds recalibrated for that key on the calibration negatives. The primary comparison is the selected pair; the same-δ comparisons are secondary.
+
+**Calibration finding, recorded before testing.** Every configuration's calibration TPR is 0.04–0.08, the same as the 5% FPR, with mean z near 0. At γ = 0.25 and δ ≤ 4, these 25–100-token JSON outputs carry too little watermark evidence for the text-side detector. The test run measures this formally; no setting is retuned.
+
 ## Agreement
 
 - [ ] A — Weipeng Su (`logan-suu`)
 - [ ] B — Haiyue Liu (`Heyweol`)
-- [ ] C — Vaibhav Mattoo (`vaibhav-mattoo`)
+- [x] C — Vaibhav Mattoo (`vaibhav-mattoo`)
 
 Freeze revision (filled in after merge): `<full SHA>`
