@@ -28,7 +28,7 @@ Strong / medium / weak schemas allow **1 / 4 / 8** expressions per class. They d
 | One sentence pattern | Three templates per family, several fact phrasings per class. A test checks that no two inputs are identical once IDs are removed. |
 | Class imbalance (3/3/2/2) | Classes rotate. Across a family, counts differ by at most 3 per field (order statuses are exactly 10 each). Every class appears in both calibration and test. |
 | Ambiguous aliases (`sent`, `not_yet_paid`) | Aliases are whitespace-free identifiers, unique within a field. No alias contains another class's canonical label as a word (tested). |
-| `quantity: 1.0` was accepted | `alias_paths_v1` (PR #14) requires the reference's exact JSON type: `1.0 ≠ 1`, `1 ≠ true`. |
+| `quantity: 1.0` was accepted | `alias_paths_v1` (in `audit.py`, same PR) requires the reference's exact JSON type: `1.0 ≠ 1`, `1 ≠ true`. |
 | One alias field gave little watermark capacity | Two alias fields in three families, plus one per item in the array family. |
 
 The scoring metadata is not shown to the model. Its prompt contains the input, the task instruction (rules plus a neutral synonym note) and the schema.
