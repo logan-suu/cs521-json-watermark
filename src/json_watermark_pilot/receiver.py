@@ -11,6 +11,9 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 from .audit import strict_json, semantic_match
+
+# Contracts whose runs carry recomputable per-sample semantic verdicts.
+SEMANTIC_CONTRACTS = ("exact-or-enum-alias-v1", "exact-or-alias-rules-v2")
 from .data import dataset_file, digest, load_data, schema_key
 from .watermark import KGW, PILOT_KEY
 
@@ -75,7 +78,7 @@ def verify_run(project_root, run_dir, require_all_correct=False, watermark_key=P
     check(len(ids) == len(set(ids)), "Duplicate result sample IDs")
     check(set(ids) == set(expected_ids) and len(ids) == len(expected_ids), "Result coverage differs from planned inputs")
     counts = {"json_valid_count": 0, "schema_valid_count": 0, "reference_exact_match_count": 0}
-    if config.get("scoring_contract") == "exact-or-enum-alias-v1":
+    if config.get("scoring_contract") in SEMANTIC_CONTRACTS:
         counts["semantic_correct_count"] = 0
     for row in rows:
         sid = row["sample_id"]

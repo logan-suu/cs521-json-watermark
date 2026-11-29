@@ -46,7 +46,7 @@ def run(args):
     config = {
         "pipeline_version": "0.3.0", "method": args.method,
         "data_directory": str(data_dir.relative_to(PROJECT_ROOT)),
-        "scoring_contract": "exact-or-enum-alias-v1", "entropy_threshold": args.entropy_threshold,
+        "scoring_contract": "exact-or-alias-rules-v2", "entropy_threshold": args.entropy_threshold,
         "source_sha256": digest({p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                  for p in sorted(Path(__file__).parent.glob("*.py"))}),
         "key_id": watermark_config["key_id"] if watermark_config else None,

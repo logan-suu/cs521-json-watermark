@@ -19,9 +19,64 @@ def strict_json(text):
     return json.loads(text, object_pairs_hook=unique_pairs, parse_constant=reject_constant)
 
 
+def strict_equal(left, right):
+    """JSON equality that also requires equal JSON types: 1 != 1.0 and true != 1."""
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(strict_equal(left[k], right[k]) for k in left)
+    if isinstance(left, list):
+        return len(left) == len(right) and all(strict_equal(a, b) for a, b in zip(left, right))
+    return left == right
+
+
+def _containers(value, path):
+    """Yield the objects addressed by ``path``; "*" expands every array element."""
+    if not path:
+        yield value
+        return
+    head, rest = path[0], path[1:]
+    if head == "*":
+        if not isinstance(value, list):
+            raise KeyError("Expected an array")
+        for item in value:
+            yield from _containers(item, rest)
+    else:
+        if not isinstance(value, dict) or head not in value:
+            raise KeyError("Missing object member " + str(head))
+        yield from _containers(value[head], rest)
+
+
+def alias_paths_match(parsed, reference, scoring):
+    """``alias_paths_v1``: every alias leaf must belong to its reference category's group;
+    every other value must equal the reference exactly, including JSON type."""
+    import copy
+
+    parsed, reference = copy.deepcopy(parsed), copy.deepcopy(reference)
+    try:
+        for rule in scoring["rules"]:
+            mine = list(_containers(parsed, rule["path"]))
+            theirs = list(_containers(reference, rule["path"]))
+            if len(mine) != len(theirs):
+                return False
+            for got, ref in zip(mine, theirs):
+                if not isinstance(got, dict) or rule["alias_field"] not in got:
+                    return False
+                group = rule["aliases_by_category"][ref[rule["category_field"]]]
+                alias = got.pop(rule["alias_field"])
+                ref.pop(rule["alias_field"])
+                if not isinstance(alias, str) or alias not in group:
+                    return False
+    except KeyError:
+        return False
+    return strict_equal(parsed, reference)
+
+
 def semantic_match(parsed, reference, scoring=None):
     if not scoring:
         return parsed == reference
+    if scoring["type"] == "alias_paths_v1":
+        return alias_paths_match(parsed, reference, scoring)
     if scoring["type"] != "enum_alias_v1":
         raise ValueError("Unsupported semantic scoring rule")
     alias = scoring["alias_field"]
