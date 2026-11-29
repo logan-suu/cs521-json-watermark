@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "account_id": {
+      "type": "string",
+      "enum": [
+        "ACC-5200",
+        "ACC-5201",
+        "ACC-5202",
+        "ACC-5203",
+        "ACC-5204",
+        "ACC-5205",
+        "ACC-5206",
+        "ACC-5207",
+        "ACC-5208",
+        "ACC-5209",
+        "ACC-5210",
+        "ACC-5211",
+        "ACC-5212",
+        "ACC-5213",
+        "ACC-5214",
+        "ACC-5215",
+        "ACC-5216",
+        "ACC-5217",
+        "ACC-5218",
+        "ACC-5219",
+        "ACC-5220",
+        "ACC-5221",
+        "ACC-5222",
+        "ACC-5223",
+        "ACC-5224",
+        "ACC-5225",
+        "ACC-5226",
+        "ACC-5227",
+        "ACC-5228",
+        "ACC-5229",
+        "ACC-5230",
+        "ACC-5231",
+        "ACC-5232",
+        "ACC-5233",
+        "ACC-5234",
+        "ACC-5235",
+        "ACC-5236",
+        "ACC-5237",
+        "ACC-5238",
+        "ACC-5239"
+      ]
+    },
+    "balance_cents": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "overdue_days": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 365
+    },
+    "risk": {
+      "type": "string",
+      "enum": [
+        "low",
+        "elevated",
+        "high"
+      ]
+    },
+    "risk_text": {
+      "type": "string",
+      "enum": [
+        "low",
+        "elevated",
+        "high"
+      ]
+    }
+  },
+  "required": [
+    "account_id",
+    "balance_cents",
+    "open",
+    "overdue_days",
+    "risk",
+    "risk_text"
+  ],
+  "additionalProperties": false
+}

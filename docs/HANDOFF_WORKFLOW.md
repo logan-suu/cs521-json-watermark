@@ -10,11 +10,11 @@
 | --- | --- | --- |
 | **A — Weipeng Su (`logan-suu`)** | Generation, watermark implementation, ablation, formal generation, and provenance | B's data/reference/scoring contract; C's calibrated settings and generation diagnostics |
 | **B — Haiyue Liu (`Heyweol`)** | Formal data, schemas, references, grouped splits, scoring, and task-correctness analysis | A's outputs and failures; C's scores and robustness/error-analysis results |
-| **C — Vaibhav Mattoo (GitHub handle to be confirmed)** | Detector, calibration analysis, detection statistics, robustness, and plots | A's raw outputs and protocol; B's splits, correctness results, and error categories |
+| **C — Vaibhav Mattoo (`vaibhav-mattoo`)** | Detector, calibration analysis, detection statistics, robustness, and plots | A's raw outputs and protocol; B's splits, correctness results, and error categories |
 
 B has **independently accepted the existing 90-output development delivery** in [Issue #1](https://github.com/logan-suu/cs521-json-watermark/issues/1#issuecomment-6480028789). The audit code was merged at `c3ee66888e90c46787b4576cc83a369e7f521d6a`. The Issue is still open, but B's acceptance is explicit; do not describe it as awaiting B's review. The formal dataset, detector, calibrated settings, and formal evaluation remain unfinished.
 
-Before onboarding, each member needs access to this private repository and GitHub authentication for cloning. C's GitHub handle is not yet recorded here; confirm it before assigning Issues or requesting access. Do not assume an invitation has been sent or accepted.
+Before onboarding, each member needs access to this private repository and GitHub authentication for cloning. C's account is `vaibhav-mattoo`. Do not assume an invitation has been sent or accepted.
 
 **C can start now:** use the three existing development runs below, reproduce their offline checks, then deliver a text-based detector prototype with tests and development scores. No new model generation is required for this first delivery. A answers generation/key/tokenizer questions; B answers data/scoring questions. Initial scores are diagnostic and do not establish formal TPR/FPR.
 
@@ -33,7 +33,7 @@ An English example for the existing development batch:
 ```text
 Title: [Handoff] A -> C: development-v1 detector onboarding
 Direction: A -> C: generation outputs and watermark protocol
-Receiver: Vaibhav Mattoo; GitHub handle to be confirmed
+Receiver: Vaibhav Mattoo (`vaibhav-mattoo`)
 Producer revisions: <original revisions recorded in each run manifest>
 Verification version: <full agreed commit SHA with current receiver tools>
 Runs:

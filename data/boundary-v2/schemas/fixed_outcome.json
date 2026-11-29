@@ -1,0 +1,6 @@
+{
+  "type": "object",
+  "properties": {"outcome": {"type": "string", "enum": ["pass"]}},
+  "required": ["outcome"],
+  "additionalProperties": false
+}

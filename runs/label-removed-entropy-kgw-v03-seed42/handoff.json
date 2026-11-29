@@ -1,0 +1,20 @@
+{
+  "run_id": "label-removed-entropy-kgw-v03-seed42",
+  "status": "ready",
+  "config_id": "ae1fc8a8cacd854f4152570e9039d36a324511747c88617a7a5c8f55200bc235",
+  "sample_count": 30,
+  "purpose": "development experiment; not final evaluation",
+  "human_acceptance": "pending_receiver_confirmation",
+  "generator_code_commit": "39832267ff3928fcaa132842b093b30a19b89fb1",
+  "published_at": "2026-11-29T04:15:54.099568+00:00",
+  "sha256": {
+    "runs/label-removed-entropy-kgw-v03-seed42/manifest.json": "5e0f5765b624904f2ff2ebb86fb4584eb5852aeac7e4ef98df18ab07893eff72",
+    "runs/label-removed-entropy-kgw-v03-seed42/results.jsonl": "d3683630dc284e691c95da9c7465316a6816caaf290fc9674ec5e0021250885f",
+    "runs/label-removed-entropy-kgw-v03-seed42/summary.json": "4a83392a9981b00a6ca165b2c7887a146f4868979589e94f215a3ecb2d0e933c",
+    "runs/label-removed-entropy-kgw-v03-seed42/environment-freeze.txt": "b92c70790ab73a613ef103127dd6e2af4f9c2e1c022af25301a9dfd66d80d183",
+    "data/label-removal-v1/label_removed/samples.jsonl": "f0c5516d5fcc91cba6f4e8776ae4f32c9ba4ff02fb8a4062e4854ca410dc104f",
+    "data/label-removal-v1/label_removed/schemas/order_alias_strong.json": "a88488c23e5423d0e1c3d2162249f9b3072da859ed1bb5e5797f684d30c26647",
+    "data/label-removal-v1/label_removed/schemas/order_alias_medium.json": "240bd188ece856d24700517629066b2ec23dfdaaa728f197144a69a1874a59d5",
+    "data/label-removal-v1/label_removed/schemas/order_alias_weak.json": "9f7a9f81d1e6dfed1f5923d7853a187712e278354386d72f5c469ebe75efc27c"
+  }
+}

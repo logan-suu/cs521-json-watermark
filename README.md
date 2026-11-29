@@ -2,7 +2,9 @@
 
 We study how JSON grammar constraints affect watermark detection, and whether entropy-aware KGW improves the tradeoff between detection and task correctness.
 
-**Status:** all three generation methods work; B independently accepted the 90-output development handoff. Every output passed validity and semantic checks, but paired texts were identical across methods, so no detection advantage has been established. Formal data, detection, and calibration are next.
+**Status:** all three generation methods work; B independently accepted the 90-output development handoff. Every output passed validity and semantic checks, but paired texts were identical across methods, so no detection advantage has been established. A text-side detector prototype is available ([detector guide](docs/DETECTOR.md)). Formal data and calibration are next.
+
+**New development result:** the [60-output input-label ablation](docs/handoffs/label-removal-v1.md) is complete. Removing the label clause produced four correct alternative expressions and higher mean entropy, while semantic correctness fell from 30/30 to 20/30. B's semantic review and C's detection analysis remain pending.
 
 ## Scope and team
 
@@ -12,7 +14,7 @@ Core plan: one small model, five schema families, 200 independent inputs (50 cal
 | --- | --- | --- |
 | A: Weipeng Su (`logan-suu`) | `a/<task>` | Generation, watermark injection, execution, raw logs; methods and implementation |
 | B: Haiyue Liu ([Heyweol](https://github.com/Heyweol)) | `b/<task>` | Formal data, schemas, references, scoring, task correctness; data and error analysis |
-| C: Vaibhav Mattoo | `c/<task>` | Detector, calibration, detection statistics, robustness, figures; detection and results |
+| C: Vaibhav Mattoo (`vaibhav-mattoo`) | `c/<task>` | Detector, calibration, detection statistics, robustness, figures; detection and results |
 
 **Branch workflow:** update `main` → create one task branch → commit and push → open a PR to `main` → checks and required review → **Create a merge commit** → delete the completed branch. Examples: `b/formal-data-v1`, `c/text-detector`. Code/data/protocol changes need peer review; shared experiment rules need all three members' agreement. Full rules: [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -37,7 +39,9 @@ PYTHONPATH=src .venv-review/bin/python scripts/audit_development_data.py
 
 Expect three **PASS** results, 30 semantically correct records per run, and a passing data audit. Reports are generated under `reports/` and are not uploaded automatically. Default `REPORT.md` and the audit HTML are English; `REPORT.en.md` remains a compatibility copy.
 
-C can use these existing texts to implement and test the detector now. Equal paired texts should receive equal scores under identical detector settings. See [KGW shared rules](docs/KGW.md); consistently retokenize the final text for detection.
+C's text-side detector prototype scores these texts by retokenizing the final text. Equal paired texts receive equal scores. See the [detector guide](docs/DETECTOR.md) for the proposed rule, the reproduction commands (tokenizer only, no model weights), and the development scores. The [KGW shared rules](docs/KGW.md) define the partition.
+
+A can prepare the next batches using the [generation queue and compute budget](docs/GENERATION_READINESS.md). The [methods draft and boundary results](docs/GENERATION_METHODS.md) include the raw experiment packages.
 
 ## Handoffs
 
@@ -57,8 +61,10 @@ C can use these existing texts to implement and test the detector now. Equal pai
 | Formal freeze (proposal awaiting all three members) | [Freeze proposal](docs/FREEZE_PROPOSAL.md) |
 | Three-member responsibilities and contribution balance | [English team guide](https://docs.google.com/document/d/1bdZ6UaIWbAEgOqs7ezmQIMLCP_1creqb6HwpGRzAb-Y) · [Contribution rules](CONTRIBUTING.md) |
 | Current development results and acceptance | [Development handoff](docs/handoffs/development-v1.md) · [Development design](docs/DEVELOPMENT.md) |
+| Next development experiment | [Input-label removal ablation](docs/LABEL_REMOVAL_ABLATION.md) |
 | Generation setup and log format | [Pilot implementation](docs/PILOT.md) |
 | Watermark/tokenizer protocol | [KGW implementation](docs/KGW.md) |
+| Text detector, calibration helpers, development scores | [Detector guide](docs/DETECTOR.md) |
 | Data, schemas, and published outputs | [Development data](data/development-v1/README.md) · [Run index](runs/README.md) |
 
 Linked Google Docs are maintained manually. The older scope source records the original two-member plan; the current English scope and team guide describe three-member ownership.
