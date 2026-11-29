@@ -13,7 +13,9 @@ A can start the family smoke test when B supplies one calibration input with thr
 
 ## Prepare a queue
 
-From the repository root, use the existing generation environment. The planner accepts the project's samples.jsonl and schemas/ layout. Pass one combined directory or repeat --data-dir for separate packages. Each sample carries sample_id, input_id, split (calibration or test), constraint_level, schema_family, reference and input_text. Use schema_id when a family has multiple schemas. The split check groups variants by input_id. Formal test planning requires both split memberships so overlap can be checked. Use calibration data alone for early work.
+For new smoke, calibration and test runs, use a clean producer checkout that includes the [boolean enum decoder fix](https://github.com/logan-suu/cs521-json-watermark/pull/12). From the repository root, `git merge-base --is-ancestor 878325ac950e602c1cf6ac21768d35081f97acbd HEAD` exits successfully when the fix is present. The generator records the actual checkout SHA as `source_commit` in each run manifest. Use that SHA when handing off results.
+
+Use the existing generation environment. The planner accepts the project's samples.jsonl and schemas/ layout. Pass one combined directory or repeat --data-dir for separate packages. Each sample carries sample_id, input_id, split (calibration or test), constraint_level, schema_family, reference and input_text. Use schema_id when a family has multiple schemas. The split check groups variants by input_id. Formal test planning requires both split memberships so overlap can be checked. Use calibration data alone for early work.
 
 The paths below are examples. Seed 42 is the existing development seed for the smoke test. S1, S2 and S3 are shell variables for the team's three formal seeds. Run in a shell with PYTHONPATH=src. All queue commands assume the repository root.
 

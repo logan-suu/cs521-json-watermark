@@ -16,7 +16,9 @@ The accepted comparison covered ten order inputs, each with three constraint lev
 
 We tested one required string property with a single allowed value under the fixed compact serialization. For each of the three methods, one fresh GPU generation returned exactly `{"outcome":"pass"}`. All three passed JSON, schema and reference checks. A detector that reads only the final string receives the same evidence in each case. Multiple token continuations were available at some positions, and the baseline mean pre-bias entropy was 0.04824 nats per output token. A fixed string can still admit different tokenizations.
 
-An earlier diagnostic used a boolean property restricted to the single value true. All three methods emitted `{"ok":True}`, which fails strict JSON parsing. In the installed LM Format Enforcer 0.11.3, the enum handler treats a Python boolean as numeric and stringifies it with a capital letter. The string experiment used a new schema version. All six raw records are retained. For formal families containing restricted boolean enums, check the emitted literals on a representative calibration example before scheduling the full dataset. The finding applies specifically to the tested enum form.
+In the original boolean diagnostic, the schema allowed only `true`. All three methods emitted `{"ok":True}`, which failed strict JSON parsing. LM Format Enforcer 0.11.3 used Python’s spelling for boolean enum entries. The table below links the original runs, including those three failures.
+
+We corrected the allowed literals in the decoder and tested both singleton schemas through the generation CLI. With the same pinned Qwen model, seed 42 and MPS/BF16 runtime, each of the three methods emitted `{"ok":true}` for the true-only schema and `{"ok":false}` for the false-only schema. All six raw outputs passed strict JSON parsing and validation against their original schemas. [Decoder fix and verification (PR #12)](https://github.com/logan-suu/cs521-json-watermark/pull/12)
 
 | Run group | Input and schema | Raw packages, seed 42 |
 | --- | --- | --- |
