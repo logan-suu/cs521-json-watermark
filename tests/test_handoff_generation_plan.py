@@ -90,6 +90,14 @@ class GenerationQueueTests(unittest.TestCase):
                 outputs.add(option(cmd, "--output-dir"))
         self.assertEqual(len(outputs), 6)
 
+    def test_model_option_pins_its_revision(self):
+        _, cmd = self.run_queue("--seeds", "101", "202", "303", "--model", "Qwen/Qwen2.5-3B-Instruct")[:2]
+        tokens = shlex.split(cmd)
+        self.assertEqual(tokens[tokens.index("--model") + 1], "Qwen/Qwen2.5-3B-Instruct")
+        self.assertEqual(tokens[tokens.index("--revision") + 1], plan.MODELS["Qwen/Qwen2.5-3B-Instruct"])
+        default = shlex.split(self.run_queue("--seeds", "101", "202", "303")[1])
+        self.assertEqual(default[default.index("--revision") + 1], plan.REVISION)
+
     def test_candidate_mode_rejects_invalid_combinations_and_incomplete_data(self):
         flags = ["--calibration-candidate", "--method", "kgw", "--seeds", "101",
                  "--gamma", ".25", "--key-id", "a" * 64, "--delta", "2"]
