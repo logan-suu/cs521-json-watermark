@@ -125,7 +125,7 @@ Each module has one accountable owner, with implementation, verification, and wr
 | --- | --- | --- |
 | **A — Weipeng Su (`logan-suu`)** | Generation and watermark implementation; label-removal ablation; formal generation and run provenance | Reproducible generation commands, immutable outputs and manifests, token/entropy logs, latency records, and methods/implementation writing |
 | **B — Haiyue Liu (`Heyweol`)** | Formal inputs, schemas, references, split design, scoring rules, and task-correctness analysis | Five-family benchmark, calibration/test split, scoring tests, correctness/error analysis, and data/experimental-design writing |
-| **C — Vaibhav Mattoo (GitHub handle to be confirmed)** | Text-based detector, calibration analysis, detection statistics, reserialization robustness, and main plots | Detector and tests, frozen calibration results, actual TPR/FPR and confidence intervals, robustness checks, reproducible figures, and detection/results writing |
+| **C — Vaibhav Mattoo (`vaibhav-mattoo`)** | Text-based detector, calibration analysis, detection statistics, reserialization robustness, and main plots | Detector and tests, frozen calibration results, actual TPR/FPR and confidence intervals, robustness checks, reproducible figures, and detection/results writing |
 
 ### 9.1 Shared interfaces
 
