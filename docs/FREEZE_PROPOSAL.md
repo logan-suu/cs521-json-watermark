@@ -10,9 +10,9 @@ Values marked *proposed* are suggestions meant to start the discussion. Values m
 
 | Item | Proposal |
 | --- | --- |
-| Dataset | `data/formal-v1` as revised by B in #21 (current candidate; supersedes the #15 draft), once merged |
+| Dataset | `data/formal-v2`: B's formal-v1 revision (#21) with record IDs as a format pattern instead of a 40-value enum, after the smoke run showed ID copying from the enum (data/formal-v2/README.md) |
 | Split | Inputs 00–09 per family = calibration (50); 10–39 = test (150). All levels of an input stay together. *proposed* |
-| Scoring | `alias_paths_v1` with strict JSON types, run contract `exact-or-alias-rules-v2`. Generator and receiver share one predicate (#24 into #21). Invalid or truncated outputs count as incorrect and are never removed. *proposed* |
+| Scoring | `alias_paths_v1` with strict JSON types, run contract `exact-or-alias-rules-v2`. Generator, receiver and B's correctness evaluator share one predicate (`audit.score_parsed`). Invalid or truncated outputs count as incorrect and are never removed. *proposed* |
 | Metrics | Whole-record accuracy (primary) and per-field accuracy. JSON parse rate and schema compliance reported separately. *existing scope* |
 
 ## 2. Generation (owner A)
@@ -21,7 +21,8 @@ Values marked *proposed* are suggestions meant to start the discussion. Values m
 | --- | --- |
 | Model / revision | Qwen2.5-1.5B-Instruct `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` *existing* |
 | Decoding | temperature 0.8, top_k 0, top_p 1.0, max_new_tokens 128, forced field order, no whitespace, batch size 1 *existing* (worst-case formal output is 83 tokens) |
-| Producer code | A clean checkout that includes #12, #21 (with #24) and the single-seed calibration queue (#23). Record `source_commit` per run. *existing* |
+| Producer code | A clean `main` checkout that includes formal-v2. Record `source_commit` per run. *existing* |
+| Device | One device for every calibration and test run, recorded in each manifest. Device-level numerical differences are not mixed within the experiment. *proposed* |
 | Seeds | 101, 202, 303 *proposed*; any three agreed integers, fixed before calibration |
 | Primary key | A new private key, not the public development key. Shared out of band between A and C. Commit only its SHA-256 `key_id`; the planner checks it before every watermarked batch. *proposed* |
 | Second key | Another private key for the second-key subset (§5). *proposed* |
