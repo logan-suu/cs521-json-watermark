@@ -17,6 +17,9 @@ from json_watermark_pilot.audit import check_existing, semantic_match
 from json_watermark_pilot.data import PROJECT_ROOT, digest, load_data, read_jsonl, schema_key
 
 REVISION = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+# Pinned revisions for the models the freeze proposal allows (scope: 1B-3B).
+MODELS = {"Qwen/Qwen2.5-1.5B-Instruct": REVISION,
+          "Qwen/Qwen2.5-3B-Instruct": "aa8e72537993ba99e69dfaafa59ed015b17504d1"}
 METHODS = ("no_watermark", "kgw", "entropy_kgw")
 LEVELS = {"strong", "medium", "weak"}
 INPUTS = {"calibration": 50, "test": 150}
@@ -145,6 +148,7 @@ def main():
     parser.add_argument("--gamma", type=float)
     parser.add_argument("--key-id", help="SHA-256 of the actual key supplied at execution")
     parser.add_argument("--device", choices=("mps", "cuda", "cpu"), default="mps")
+    parser.add_argument("--model", choices=tuple(MODELS), default="Qwen/Qwen2.5-1.5B-Instruct")
     parser.add_argument("--temperature", type=float, default=0.8)
     parser.add_argument("--max-new-tokens", type=int, default=128)
     args = parser.parse_args()
@@ -186,14 +190,16 @@ def main():
     expected = [row["sample_id"] for row in rows]
     for method in methods:
         for seed in args.seeds:
-            settings = dict(method=method, seed=seed, source_sha256=source_hash, revision=REVISION, requested_device=args.device,
-                            model_id="Qwen/Qwen2.5-1.5B-Instruct", temperature=args.temperature,
+            revision = MODELS[args.model]
+            settings = dict(method=method, seed=seed, source_sha256=source_hash, revision=revision, requested_device=args.device,
+                            model_id=args.model, temperature=args.temperature,
                             max_new_tokens=args.max_new_tokens, data_directory=str(data),
                             dataset_sha256=digest(rows), schemas_sha256=digest(schemas),
                             entropy_threshold=args.tau if method == "entropy_kgw" else None,
                             key_id=None, watermark=None)
             cmd = [".venv/bin/python", "-m", "json_watermark_pilot", "run", "--data-dir", str(data),
-                   "--method", method, "--seed", str(seed), "--revision", REVISION, "--device", args.device,
+                   "--method", method, "--seed", str(seed), "--model", args.model, "--revision", revision,
+                   "--device", args.device,
                    "--limit", str(len(rows)), "--temperature", str(args.temperature),
                    "--max-new-tokens", str(args.max_new_tokens)]
             if method != "no_watermark":
