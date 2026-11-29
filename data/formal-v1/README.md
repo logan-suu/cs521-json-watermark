@@ -1,5 +1,7 @@
 # Formal benchmark v1 (draft)
 
+> **Superseded by [formal-v2](../formal-v2/README.md)**, which differs only in the record-ID schema (pattern instead of a 40-value enum) after the smoke run showed ID copying errors. Kept unchanged for provenance.
+
 **Status: revised by B (`Heyweol`) from C's draft; awaiting final review and team freeze (#18). Not frozen.** Data is B's area (Haiyue Liu, `Heyweol`). Do not generate calibration or test outputs from it until it is frozen.
 
 Generated deterministically by `PYTHONPATH=src .venv-review/bin/python -m json_watermark_pilot prepare-formal` from [`formal.py`](../../src/json_watermark_pilot/formal.py). Conflicting existing files are never overwritten; any change needs a new data version.
