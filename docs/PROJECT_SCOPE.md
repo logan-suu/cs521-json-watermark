@@ -2,7 +2,7 @@
 
 CS521 Trustworthy AI Systems — Course Project Scope
 
-The [original scope document](https://docs.google.com/document/d/1e4QaFRrZUhxy1eXmLjob3UcY-0oss8w9QlDTrXnkP30) records the earlier two-person design. The [current English team guide](https://docs.google.com/document/d/1bdZ6UaIWbAEgOqs7ezmQIMLCP_1creqb6HwpGRzAb-Y) describes the three-person division of work. This file is the repository scope reference, updated on 2026-10-30; the Google Docs and repository do not synchronize automatically. Update the relevant documents together when the agreed scope changes.
+The [original scope document](https://docs.google.com/document/d/1e4QaFRrZUhxy1eXmLjob3UcY-0oss8w9QlDTrXnkP30) records the earlier two-person design. The [current English team guide](https://docs.google.com/document/d/1bdZ6UaIWbAEgOqs7ezmQIMLCP_1creqb6HwpGRzAb-Y) describes the three-person division of work. This file is the repository scope reference, updated on 2026-11-10; the Google Docs and repository do not synchronize automatically. Update the relevant documents together when the agreed scope changes.
 
 This is a controlled experimental project on the relationship between JSON generation constraints and statistical watermark detection, including a simple entropy-aware KGW variant. The core contribution is a reproducible evaluation and an explanation of failure conditions. Completion does not require model training, a complex theorem, or outperforming the baseline.
 
@@ -100,13 +100,15 @@ A has implemented the generation pipeline, all three methods, constrained decodi
 
 B independently accepted the development delivery in [Issue #1](https://github.com/logan-suu/cs521-json-watermark/issues/1#issuecomment-6480028789), and the audit code was merged at `c3ee66888e90c46787b4576cc83a369e7f521d6a`. The Issue remains open, but that administrative state does not negate the explicit acceptance. The audit found no scoring discrepancies across 345,600 candidate-output evaluations on the development cases; these are evaluations, not 345,600 distinct schema-legal outputs.
 
-For a given input and constraint level, all three methods produced the same text. The model always selected the canonical expression. No detection advantage or formal TPR/FPR result has been demonstrated. The audit suggests that copying canonical labels from the input may explain the low expression diversity, but a controlled ablation is still needed. The entropy threshold τ=0.1 nats is a development setting, not a calibrated formal setting.
+For a given input and constraint level, all three methods produced the same text. The model always selected the canonical expression. No detection advantage or formal TPR/FPR result has been demonstrated. The audit's input-copying hypothesis motivated the matched ablation below; copying is not established as the sole mechanism. The entropy threshold τ=0.1 nats is a development setting, not a calibrated formal setting.
 
 The five-family formal dataset, final detector, calibration settings, and formal evaluation remain to be completed. See the [development handoff](handoffs/development-v1.md) for raw run references and limitations.
 
+On November 10, A completed a separate [60-output input-label ablation](handoffs/label-removal-v1.md): the explicit-label arm was correct in 30/30 cases, versus 20/30 without the label, with four correct alternative expressions under weak constraints. Mean pre-bias entropy increased. These are exploratory, unwatermarked results awaiting B's semantic review and C's evaluation; no detection advantage is established. The core scope and formal split remain unchanged.
+
 ### Remaining implementation stages
 
-1. **Ablation and data revision:** A tests whether removing explicit canonical labels increases expression diversity. B reviews class balance, synonyms, references, and scoring. C starts the detector against the existing 90 outputs and analyzes text-side tokenization and scores.
+1. **Ablation review and data revision:** B reviews the completed input-label comparison, class balance, synonyms, references, and scoring. A prepares any agreed follow-up data version or runs. C starts the detector against the existing outputs and analyzes text-side tokenization and scores.
 2. **Freeze the design:** B completes the five families and approximately 200 inputs, with grouped splits. A checks constrained generation on a small batch. C defines detector and statistical rules; A and C select generation settings using calibration data only. All three freeze data, parameters, thresholds, and analysis rules before test generation.
 3. **Evaluate:** A runs the frozen main experiment and second-key subset. B checks task correctness, references, and error categories. C checks coverage, computes detection statistics and confidence intervals, and runs reserialization tests. Together, check length confounding, false positives, missing runs, and duplicates.
 4. **Explain and deliver:** Complete tradeoff plots, failure analysis, cross-reproduction, the report, and the presentation. Prioritize the required deliverables before extensions.

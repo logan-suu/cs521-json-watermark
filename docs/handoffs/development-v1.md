@@ -2,7 +2,9 @@
 
 Original direction: A, Weipeng Su (`logan-suu`) → B, Haiyue Liu ([Heyweol](https://github.com/Heyweol)). **Status: accepted by B.** All 90 outputs were generated and automatically verified; B then independently verified and accepted all three batches in the [Issue #1 acceptance reply](https://github.com/logan-suu/cs521-json-watermark/issues/1#issuecomment-6480028789). The merged audit implementation is recorded at commit `c3ee66888e90c46787b4576cc83a369e7f521d6a`. The issue remaining open does not mean acceptance is pending.
 
-Current ownership: A maintains generation and runs the next ablation; B owns formal data and scoring; C, Vaibhav Mattoo, owns the planned text-based detector, calibration, detection statistics, and reserialization robustness tests. The formal detector and calibration remain unimplemented.
+Current ownership: A maintains generation and has completed the first input-label ablation; B owns formal data and scoring; C, Vaibhav Mattoo, owns the planned text-based detector, calibration, detection statistics, and reserialization robustness tests. The formal detector and calibration remain unimplemented.
+
+**Follow-up:** A has completed the [fresh 60-output input-label ablation](label-removal-v1.md). Its semantic/evaluation acceptance is pending and separate from B's accepted 90-output delivery below.
 
 ## Delivered material
 
