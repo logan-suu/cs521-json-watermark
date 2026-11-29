@@ -19,14 +19,14 @@ Values marked *proposed* are suggestions meant to start the discussion. Values m
 
 | Item | Value |
 | --- | --- |
-| Model / revision | Qwen2.5-1.5B-Instruct `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` *existing* |
-| Model check (calibration only) | The formal-v2 smoke run was 3/15 correct with 1.5B (rule-classification errors, not format errors). Before any watermarked run, generate the seed-101 no-watermark baseline on all 150 calibration samples with both Qwen2.5-1.5B-Instruct and Qwen2.5-3B-Instruct (scope allows 1B–3B). **Rule, fixed before seeing the outputs:** use 3B only if its whole-record calibration accuracy is at least 5 percentage points higher; otherwise keep 1.5B. Record both accuracies here. Test inputs are never used. *proposed* |
+| Model / revision | **Qwen2.5-3B-Instruct `aa8e72537993ba99e69dfaafa59ed015b17504d1`**, selected by the model check below (development work used 1.5B `989aa79…`). Same Qwen2.5 tokenizer and 151,936-token vocabulary. |
+| Model check (calibration only) | The formal-v2 smoke run was 3/15 correct with 1.5B (rule-classification errors, not format errors). Before any watermarked run, generate the seed-101 no-watermark baseline on all 150 calibration samples with both Qwen2.5-1.5B-Instruct and Qwen2.5-3B-Instruct (scope allows 1B–3B). **Rule, fixed before seeing the outputs:** use 3B only if its whole-record calibration accuracy is at least 5 percentage points higher; otherwise keep 1.5B. Test inputs are never used. **Result (A40, job 24773048):** 1.5B 59/150 (39.3%), 3B 118/150 (78.7%), all schema-valid, so **3B is selected**. |
 | Decoding | temperature 0.8, top_k 0, top_p 1.0, max_new_tokens 128, forced field order, no whitespace, batch size 1 *existing* (worst-case formal output is 83 tokens) |
 | Producer code | A clean `main` checkout that includes formal-v2. Record `source_commit` per run. *existing* |
 | Device | One NVIDIA A40 (NCSA Delta, bf16) for every calibration and test run, recorded in each manifest. Device-level numerical differences are not mixed within the experiment. *proposed* |
 | Seeds | 101, 202, 303 *proposed*; any three agreed integers, fixed before calibration |
-| Primary key | A new private key, not the public development key. Shared out of band between A and C. Commit only its SHA-256 `key_id`; the planner checks it before every watermarked batch. *proposed* |
-| Second key | Another private key for the second-key subset (§5). *proposed* |
+| Primary key | A new private key, not the public development key, kept out of the repository. `key_id` = `58d032cddca0a2ab315196608477bd40dd7eecf708a7481c74122c8e8f0e52ad`. The planner checks it before every watermarked batch. |
+| Second key | Another private key for the second-key subset (§5). `key_id` = `5fb2ba90a461af5921a884f296b80af27d94caa70a0a82e08bd6462f25a334d7`. |
 | gamma | 0.25 *existing* |
 | delta candidates | {2.0, 4.0} *proposed*. The development value 2.0 produced identical texts on the accepted runs, so a stronger option is included. |
 | tau candidates | The 50th and 75th percentiles (nearest rank) of pre-bias `entropy_nats`, pooled over text steps (EOS excluded) with `allowed_token_count > 1` in the seed-101 no-watermark calibration traces. C computes them with `scripts/entropy_quantiles.py` and posts both numbers here. If q50 = q75, record the tie and run that configuration once. *proposed* |
