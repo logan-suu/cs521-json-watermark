@@ -1,6 +1,6 @@
 """Exercise the queue through its CLI without spending model compute."""
 
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 import io
 import json
 from pathlib import Path
@@ -64,6 +64,42 @@ class GenerationQueueTests(unittest.TestCase):
         (stage / "samples.jsonl").write_text("")
         with self.assertRaisesRegex(ValueError, "Conflicting"):
             self.run_queue("--seeds", "42", "--smoke")
+
+    def test_candidate_grid_shares_the_seed_101_baseline_samples(self):
+        baseline = self.run_queue("--seeds", "101", "202", "303")
+        def option(command, name):
+            tokens = shlex.split(command)
+            return tokens[tokens.index(name) + 1]
+
+        stage = option(baseline[1], "--data-dir")
+        samples = plan.read_jsonl(self.root / stage / "samples.jsonl")
+        self.assertEqual([r["sample_id"] for r in samples],
+                         [r["sample_id"] for r in self.rows if r["split"] == "calibration"])
+        outputs = set()
+        for delta in ("2", "4"):
+            for tau in (None, ".25", ".5"):
+                method = "kgw" if tau is None else "entropy_kgw"
+                params = ["--delta", delta] if tau is None else ["--entropy-delta", delta, "--tau", tau]
+                flags = ["--calibration-candidate", "--method", method, "--seeds", "101",
+                         "--gamma", ".25", "--key-id", "a" * 64, *params]
+                status, cmd = self.run_queue(*flags)
+                self.assertIn("0/150", status)
+                self.assertEqual(option(cmd, "--data-dir"), stage)
+                self.assertEqual(option(cmd, "--seed"), "101")
+                self.assertEqual(option(cmd, "--limit"), "150")
+                outputs.add(option(cmd, "--output-dir"))
+        self.assertEqual(len(outputs), 6)
+
+    def test_candidate_mode_rejects_invalid_combinations_and_incomplete_data(self):
+        flags = ["--calibration-candidate", "--method", "kgw", "--seeds", "101",
+                 "--gamma", ".25", "--key-id", "a" * 64, "--delta", "2"]
+        for extra in (["--smoke"], ["--phase", "test"], ["--seeds", "101", "202", "303"],
+                      ["--method", "no_watermark"], ["--method", "all"]):
+            with self.subTest(extra=extra), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                self.run_queue(*flags, *extra)
+        self.save(self.rows[:3])
+        with self.assertRaisesRegex(ValueError, "balanced inputs"):
+            self.run_queue(*flags)
 
     def test_overlap_missing_level_and_missing_calibration_rejected(self):
         self.rows[-1]["input_id"] = self.rows[0]["input_id"]
