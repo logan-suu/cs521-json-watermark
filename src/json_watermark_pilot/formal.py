@@ -20,7 +20,7 @@ allow 1/4/8 expressions per class and differ only in alias-field enums.
 import json
 from pathlib import Path
 
-DATA_VERSION = "formal-v1"
+DATA_VERSION = "formal-v2"
 LEVELS = {"strong": 1, "medium": 4, "weak": 8}
 INPUTS_PER_FAMILY = 40
 CALIBRATION_PER_FAMILY = 10
@@ -114,9 +114,14 @@ ORDER_TEMPLATES = ["Order {id}: {facts}. Quantity: {qty}.",
                    "Note for order {id} ({qty} units). Current situation: {facts}."]
 
 
+# Record IDs are copied from the input. A 40-value enum in the prompt's schema invited copying from the list
+# instead of the record (smoke check: ORD-2000 -> ORD-2036), so IDs use a format pattern instead.
+ID_PATTERN = "^{}-[0-9]{{4}}$"
+
+
 def order_family():
     ids = ["ORD-{}".format(2000 + i) for i in range(INPUTS_PER_FAMILY)]
-    schemas = {level: _obj({"order_id": {"type": "string", "enum": ids},
+    schemas = {level: _obj({"order_id": {"type": "string", "pattern": ID_PATTERN.format("ORD")},
                             "status": {"type": "string", "enum": list(ORDER_STATUS)},
                             "quantity": {"type": "integer", "enum": list(range(1, 13))},
                             "status_text": {"type": "string", "enum": _alias_enum(ORDER_STATUS, n)}})
@@ -162,7 +167,7 @@ TICKET_TEMPLATES = ["Ticket {id}: the customer {issue}. {urgency}",
 def ticket_family():
     ids = ["TCK-{}".format(4100 + i) for i in range(INPUTS_PER_FAMILY)]
     schemas = {level: _obj({
-        "ticket_id": {"type": "string", "enum": ids},
+        "ticket_id": {"type": "string", "pattern": ID_PATTERN.format("TCK")},
         "triage": _obj({"category": {"type": "string", "enum": list(TICKET_CATEGORY)},
                         "category_text": {"type": "string", "enum": _alias_enum(TICKET_CATEGORY, n)}}),
         "handling": _obj({"priority": {"type": "string", "enum": list(TICKET_PRIORITY)},
@@ -204,7 +209,7 @@ def shipment_family():
         item = _obj({"sku": {"type": "string", "enum": SKUS}, "count": {"type": "integer", "enum": list(range(1, 10))},
                      "condition": {"type": "string", "enum": list(ITEM_CONDITION)},
                      "condition_text": {"type": "string", "enum": _alias_enum(ITEM_CONDITION, n)}})
-        schemas[level] = _obj({"shipment_id": {"type": "string", "enum": ids},
+        schemas[level] = _obj({"shipment_id": {"type": "string", "pattern": ID_PATTERN.format("SHP")},
                                "items": {"type": "array", "items": item, "minItems": 1, "maxItems": 4}})
     instruction = ("List the items in the order they are mentioned. Condition rules: intact = arrived without any "
                    "harm; damaged = arrived but harmed in any way; missing = expected but did not arrive. "
@@ -234,7 +239,7 @@ def shipment_family():
 # ---- family 4: mixed types (string, integer, boolean), rule classification --------------------------
 def account_family():
     ids = ["ACC-{}".format(5200 + i) for i in range(INPUTS_PER_FAMILY)]
-    schemas = {level: _obj({"account_id": {"type": "string", "enum": ids},
+    schemas = {level: _obj({"account_id": {"type": "string", "pattern": ID_PATTERN.format("ACC")},
                             "balance_cents": {"type": "integer", "minimum": 0, "maximum": 1000000},
                             "open": {"type": "boolean"},
                             "overdue_days": {"type": "integer", "minimum": 0, "maximum": 365},
@@ -283,7 +288,7 @@ CHANNELS = ["email", "phone", "chat"]
 
 def incident_family():
     ids = ["INC-{}".format(6300 + i) for i in range(INPUTS_PER_FAMILY)]
-    schemas = {level: _obj({"incident_id": {"type": "string", "enum": ids},
+    schemas = {level: _obj({"incident_id": {"type": "string", "pattern": ID_PATTERN.format("INC")},
                             "severity": {"type": "string", "enum": list(INCIDENT_SEVERITY)},
                             "severity_text": {"type": "string", "enum": _alias_enum(INCIDENT_SEVERITY, n)},
                             "impact": {"type": "string", "enum": list(INCIDENT_IMPACT)},

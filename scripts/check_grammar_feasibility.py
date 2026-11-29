@@ -47,7 +47,7 @@ def accepted(prefix_fn, token_ids, eos):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--data-dir", type=Path, default=PROJECT_ROOT / "data/formal-v1")
+    parser.add_argument("--data-dir", type=Path, default=PROJECT_ROOT / "data/formal-v2")
     parser.add_argument("--output", type=Path, help="Write the JSON summary here")
     args = parser.parse_args()
 
