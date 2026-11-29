@@ -2,7 +2,7 @@
 
 import unittest
 
-from json_watermark_pilot.evaluation import calibrate, evaluate
+from json_watermark_pilot.evaluation import calibrate, evaluate, join_correctness
 
 DETECTOR = {"detector_version": "kgw-text-zscore-v1", "key_id": "k"}
 
@@ -50,6 +50,49 @@ class Evaluation(unittest.TestCase):
         self.assertEqual(weak["broken"]["tpr"], 0.0)
         self.assertEqual(weak["broken"]["parse_failed"], 80)
         self.assertEqual((weak["semantic_correct"], weak["records"]), (40, 40))
+        self.assertEqual(weak["broken"]["parse_failed_watermarked"], 40)
+        self.assertEqual(weak["broken"]["parse_failed_no_watermark"], 40)
+        self.assertEqual(report["parse_failed"]["broken"], {"watermarked": 80, "no_watermark": 80})
+        self.assertEqual(report["parse_failed"]["indent2"], {"watermarked": 0, "no_watermark": 0})
+        self.assertEqual(report["correctness_source"], ["generator"])
+
+    def test_baseline_correctness_is_reported_next_to_watermarked(self):
+        freeze = calibrate(dataset("calibration"), DETECTOR, 0.05)
+        rows = dataset("test")
+        for r in rows:
+            if not r["watermarked"] and r["input_id"].endswith(("-1", "-2")):
+                r["semantic_correct"] = False
+        by = {(r["constraint_level"], r["method"]): r for r in evaluate(rows, freeze, DETECTOR, n_boot=10)["results"]}
+        self.assertEqual((by["weak", "kgw"]["baseline_semantic_correct"], by["weak", "kgw"]["baseline_records"]), (38, 40))
+        self.assertEqual(by["weak", "kgw"]["semantic_correct"], 40)
+
+    def test_join_correctness_is_one_to_one_and_replaces_generator_flags(self):
+        freeze = calibrate(dataset("calibration"), DETECTOR, 0.05)
+        rows = dataset("test")
+        table = [{"run_id": r["run_id"], "sample_id": r["sample_id"], "split": r["split"],
+                  "constraint_level": r["constraint_level"], "method": r["method"],
+                  "semantic_correct": r["watermarked"], "error_category": None if r["watermarked"] else "alias_error",
+                  "field_correct": 3, "field_total": 4} for r in rows]
+        table.append({"run_id": "unscored-run", "sample_id": "x", "semantic_correct": True})
+        joined = join_correctness(rows, table)
+        self.assertTrue(all(r["correctness_source"] == "external" for r in joined))
+        self.assertTrue(all("error_category" not in r for r in rows))
+        report = evaluate(joined, freeze, DETECTOR, n_boot=10)
+        self.assertEqual(report["correctness_source"], ["external"])
+        weak = {(r["constraint_level"], r["method"]): r for r in report["results"]}["weak", "kgw"]
+        self.assertEqual((weak["semantic_correct"], weak["baseline_semantic_correct"]), (40, 0))
+        with self.assertRaisesRegex(ValueError, "No correctness entry"):
+            join_correctness(rows, table[1:])
+        with self.assertRaisesRegex(ValueError, "Duplicate .* correctness table"):
+            join_correctness(rows, table + table[:1])
+        with self.assertRaisesRegex(ValueError, "Duplicate .* score rows"):
+            join_correctness(rows + rows[:1], table)
+        with self.assertRaisesRegex(ValueError, "not scored"):
+            join_correctness(rows[1:], table)
+        with self.assertRaisesRegex(ValueError, "constraint_level differs"):
+            join_correctness(rows, [dict(table[0], constraint_level="medium")] + table[1:])
+        with self.assertRaisesRegex(ValueError, "true or false"):
+            join_correctness(rows, [dict(table[0], semantic_correct=None)] + table[1:])
 
     def test_evaluate_guards_split_detector_and_levels(self):
         freeze = calibrate(dataset("calibration"), DETECTOR)

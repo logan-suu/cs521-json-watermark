@@ -9,8 +9,12 @@ stages keep tuning away from test outcomes:
    negatives, so they share the level's threshold.
 2. ``evaluate`` reads test rows and the frozen thresholds. It reports TPR per
    method and level, FPR on the matching negatives, input-clustered bootstrap
-   intervals, correctness, and the same rates after each reserialization with
-   the thresholds unchanged.
+   intervals, correctness for watermarked and no-watermark rows, and the same
+   rates after each reserialization with the thresholds unchanged.
+
+``join_correctness`` optionally replaces the generator's ``semantic_correct``
+with B's independently recomputed per-record table, joined one-to-one on
+``(run_id, sample_id)``.
 """
 
 import hashlib
@@ -31,6 +35,47 @@ def _score(row, variant=None):
 def _rows_digest(rows):
     keys = sorted((r["run_id"], r["sample_id"], r["text_sha256"]) for r in rows)
     return hashlib.sha256(json.dumps(keys).encode()).hexdigest()
+
+
+CORRECTNESS_FIELDS = ("semantic_correct", "error_category", "field_correct", "field_total")
+JOIN_CHECK_FIELDS = ("input_id", "split", "constraint_level", "method")
+
+
+def join_correctness(rows, table):
+    """Return copies of ``rows`` with correctness taken from ``table`` (B's ``records.jsonl``).
+
+    Every score row needs exactly one table entry. Table entries for runs that are not being
+    scored are ignored; entries for a scored run with an unknown sample are rejected, as are
+    duplicate keys on either side and metadata that disagrees between the two."""
+    def key(r):
+        return r["run_id"], r["sample_id"]
+
+    score_keys = [key(r) for r in rows]
+    if len(score_keys) != len(set(score_keys)):
+        raise ValueError("Duplicate (run_id, sample_id) in score rows")
+    by_key = {}
+    for entry in table:
+        if key(entry) in by_key:
+            raise ValueError("Duplicate (run_id, sample_id) in correctness table: {}".format(key(entry)))
+        by_key[key(entry)] = entry
+    runs = {r["run_id"] for r in rows}
+    extra = sorted(k for k in by_key if k[0] in runs and k not in set(score_keys))
+    if extra:
+        raise ValueError("Correctness table has samples that were not scored: {}".format(extra[:3]))
+    joined = []
+    for r in rows:
+        entry = by_key.get(key(r))
+        if entry is None:
+            raise ValueError("No correctness entry for {}".format(key(r)))
+        for name in JOIN_CHECK_FIELDS:
+            if name in entry and entry[name] != r.get(name):
+                raise ValueError("{}: {} differs between scores and correctness table".format(key(r), name))
+        if not isinstance(entry.get("semantic_correct"), bool):
+            raise ValueError("{}: semantic_correct must be true or false".format(key(r)))
+        merged = dict(r, correctness_source="external")
+        merged.update({name: entry[name] for name in CORRECTNESS_FIELDS if name in entry})
+        joined.append(merged)
+    return joined
 
 
 def calibrate(rows, detector, target_fpr=0.05, allowed_splits=("calibration",)):
@@ -63,7 +108,10 @@ def _block(rows, threshold, variant, n_boot, seed):
                                n_boot=n_boot, seed=seed)
         out[name + "_ci95"] = [ci["low"], ci["high"]]
     if variant is not None:
-        out["parse_failed"] = sum(r["reserialized"][variant].get("parse_failed", False) for r in rows)
+        failed = [r for r in rows if r["reserialized"][variant].get("parse_failed", False)]
+        out["parse_failed"] = len(failed)
+        out["parse_failed_watermarked"] = sum(r["watermarked"] for r in failed)
+        out["parse_failed_no_watermark"] = len(failed) - out["parse_failed_watermarked"]
     return out
 
 
@@ -91,9 +139,17 @@ def evaluate(rows, freeze, detector, variants=(), n_boot=2000, seed=0, allowed_s
             entry = {"constraint_level": level, "method": method, "threshold": threshold,
                      "original": _block(group, threshold, None, n_boot, seed),
                      "semantic_correct": sum(r["semantic_correct"] is True for r in positives),
-                     "records": len(positives)}
+                     "records": len(positives),
+                     "baseline_semantic_correct": sum(r["semantic_correct"] is True for r in negatives),
+                     "baseline_records": len(negatives)}
             for variant in variants:
                 entry[variant] = _block(group, threshold, variant, n_boot, seed)
             results.append(entry)
+    sources = sorted({r.get("correctness_source", "generator") for r in rows})
+    parse_failed = {v: {"watermarked": sum(r["watermarked"] and r["reserialized"][v].get("parse_failed", False)
+                                           for r in rows),
+                        "no_watermark": sum(not r["watermarked"] and r["reserialized"][v].get("parse_failed", False)
+                                            for r in rows)} for v in variants}
     return {"evaluation_rows_sha256": _rows_digest(rows), "evaluation_splits": sorted(map(str, splits)),
-            "target_fpr": freeze["target_fpr"], "results": results}
+            "target_fpr": freeze["target_fpr"], "correctness_source": sources, "parse_failed": parse_failed,
+            "results": results}
