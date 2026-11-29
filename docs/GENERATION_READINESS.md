@@ -28,7 +28,47 @@ export PYTHONPATH=src
 
 The first command reproduces the budget. The other commands validate the input data, stage a content-addressed split under data/generation-splits/, and print one generation command per batch. Run the printed commands sequentially on the same device. Each command supplies the exact sample limit, model revision and output path. Smoke outputs have separate IDs. Existing identical split snapshots are reusable. Keep the staged data path with the run so receiver verification can resolve it.
 
-For a calibration candidate, select --method kgw or --method entropy_kgw and supply the corresponding parameters. For example, the following prepares the complete frozen test queue. Set WATERMARK_KEY in the execution environment and supply its agreed SHA-256 identifier in KEY_ID. The command checks the identifier before invoking a watermarked batch. Temperature 0.8, maximum 128 tokens and MPS are development defaults. Supply --temperature, --max-new-tokens and --device if agreed settings differ. The planner uses the pinned development model revision.
+### Single-seed calibration checklist (proposal in [#18](https://github.com/logan-suu/cs521-json-watermark/pull/18))
+
+Each batch below uses the same 50 calibration inputs at all three constraint levels. These commands print the queue. Run the printed generation commands only after the team agrees on the data and settings and A checks the five-family smoke outputs.
+
+| Batch | Seeds | δ | τ | Outputs |
+| --- | --- | --- | --- | ---: |
+| No-watermark baseline | 101, 202, 303 | — | — | 450 |
+| KGW | 101 | 2, 4 | — | 300 |
+| Entropy-aware KGW | 101 | 2, 4 | q50 and q75 at each δ | 600 |
+
+1. **A prepares the baseline.** Run from the repository root in Bash. Keep the seed-101 baseline for paired comparisons and share its traces with C. All three seeds provide calibration negatives.
+
+   ```bash
+   export PYTHONPATH=src
+   planner=(.venv/bin/python scripts/plan_generation.py --data-dir data/formal-v1)
+   "${planner[@]}" --method no_watermark --seeds 101 202 303
+   ```
+
+2. **C returns two numeric thresholds.** Compute q50 and q75 from pre-bias entropy over seed-101 unwatermarked calibration steps with more than one legal token. Set `TAU_Q50` and `TAU_Q75` to those values. Use the SHA-256 identifier of the agreed primary key for `KEY_ID`. Supply the private `WATERMARK_KEY` only in the generation environment.
+
+3. **A prepares the candidate queue.** Continue in the same Bash session. Both methods use γ = 0.25. KGW can be prepared before the quantiles arrive. When both quantiles represent the same numeric threshold, list it once in `taus` and record the tie.
+
+   ```bash
+   candidate=("${planner[@]}" --calibration-candidate --seeds 101 --gamma 0.25 --key-id "${KEY_ID:?set the agreed key ID}")
+   for delta in 2 4; do
+     "${candidate[@]}" --method kgw --delta "$delta" || break
+   done
+
+   taus=("${TAU_Q50:?set q50}" "${TAU_Q75:?set q75}")
+   for delta in 2 4; do
+     for tau in "${taus[@]}"; do
+       "${candidate[@]}" --method entropy_kgw --entropy-delta "$delta" --tau "$tau" || break 2
+     done
+   done
+   ```
+
+4. **Check coverage and hand off.** With distinct thresholds, expect three baseline batches plus six candidate batches, each with 150 records (1,350 total). A shares verified run IDs with B for correctness and C for detection. Compare candidates with the seed-101 baseline on matching sample IDs and retain a same-δ comparison between methods. Keep held-out generation pending until the joint freeze.
+
+### Frozen test queue
+
+Set WATERMARK_KEY in the execution environment and supply its agreed SHA-256 identifier in KEY_ID. The command checks the identifier before invoking a watermarked batch. Temperature 0.8, maximum 128 tokens and MPS are development defaults. Supply --temperature, --max-new-tokens and --device if agreed settings differ. The planner uses the pinned development model revision.
 
 ```bash
 .venv/bin/python scripts/plan_generation.py --data-dir data/formal-v1 \

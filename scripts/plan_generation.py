@@ -134,7 +134,10 @@ def main():
     parser.add_argument("--data-dir", action="append", type=Path, help="Repeat for separate input directories")
     parser.add_argument("--phase", choices=INPUTS, default="calibration")
     parser.add_argument("--seeds", type=int, nargs="+", metavar="SEED")
-    parser.add_argument("--smoke", action="store_true", help="One calibration input per family, all three levels")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--smoke", action="store_true", help="One calibration input per family, all three levels")
+    mode.add_argument("--calibration-candidate", action="store_true",
+                      help="Plan one watermarked configuration on the full calibration split using one seed")
     parser.add_argument("--method", choices=(*METHODS, "all"), default="no_watermark")
     parser.add_argument("--delta", type=float, help="KGW raw-logit bias")
     parser.add_argument("--entropy-delta", type=float, help="Entropy-aware KGW raw-logit bias")
@@ -152,7 +155,9 @@ def main():
         return
     if args.smoke and args.phase != "calibration":
         parser.error("Use calibration inputs for the smoke test")
-    seed_count = 1 if args.smoke else 3
+    if args.calibration_candidate and (args.phase != "calibration" or args.method not in ("kgw", "entropy_kgw")):
+        parser.error("--calibration-candidate requires calibration and a single watermarked method")
+    seed_count = 1 if args.smoke or args.calibration_candidate else 3
     if (not args.seeds or len(args.seeds) != seed_count or len(set(args.seeds)) != seed_count
             or min(args.seeds) < 0 or max(args.seeds) >= 2**32):
         parser.error(f"Supply {seed_count} distinct seed(s) in [0, 2^32)")
