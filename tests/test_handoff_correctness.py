@@ -1,4 +1,8 @@
 import json
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -123,6 +127,98 @@ class CorrectnessEvaluationTests(unittest.TestCase):
         self.assertEqual(summary["overall"]["records"], 30)
         self.assertEqual(summary["overall"]["semantic_correct"], 30)
         self.assertEqual(summary["overall"]["field_accuracy"], 1.0)
+
+
+class ReviewRegressionTests(unittest.TestCase):
+    """A's reproducible cases from the #22 review."""
+
+    LEGACY_RUN = "development-no-watermark-v03-seed42"
+
+    def copy_run(self, root, name=None):
+        shutil.copytree(ROOT / "data", root / "data", dirs_exist_ok=True)
+        run = root / "runs" / (name or self.LEGACY_RUN)
+        shutil.copytree(ROOT / "runs" / self.LEGACY_RUN, run)
+        return run
+
+    def cli(self, *args):
+        return subprocess.run([sys.executable, str(ROOT / "scripts/evaluate_correctness.py"), *map(str, args)],
+                              capture_output=True, text=True, env={"PYTHONPATH": str(ROOT / "src")})
+
+    def test_output_inside_a_run_directory_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run = self.copy_run(Path(tmp))
+            before = (run / "summary.json").read_bytes()
+            alias = Path(tmp) / "alias"
+            alias.symlink_to(run)
+            for out in (run, run / "nested", alias):
+                result = self.cli("--run", run, "--output-dir", out)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("inside an input run", result.stderr)
+            self.assertEqual((run / "summary.json").read_bytes(), before)
+
+    def test_manifest_planned_ids_define_the_population(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run = self.copy_run(Path(tmp))
+            manifest = json.loads((run / "manifest.json").read_text())
+            rows = [json.loads(line) for line in (run / "results.jsonl").read_text().splitlines()]
+            manifest["config"]["sample_ids"] = [rows[0]["sample_id"]]
+            (run / "manifest.json").write_text(json.dumps(manifest))
+            (run / "results.jsonl").write_text(json.dumps(rows[0]) + "\n")
+            self.assertEqual(len(evaluate_run(run, Path(tmp))), 1)
+            (run / "results.jsonl").write_text(json.dumps(rows[0]) + "\n" + json.dumps(rows[1]) + "\n")
+            with self.assertRaisesRegex(ValueError, "outside the run manifest"):
+                evaluate_run(run, Path(tmp))
+            manifest["config"]["sample_ids"] = [rows[0]["sample_id"]] * 2
+            (run / "manifest.json").write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, "Duplicate planned"):
+                evaluate_run(run, Path(tmp))
+
+    def test_repeated_or_colliding_runs_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run = self.copy_run(Path(tmp))
+            other = Path(tmp) / "elsewhere"
+            other.mkdir()
+            twin = other / run.name
+            shutil.copytree(run, twin)
+            for runs in ([run, run], [run, twin]):
+                args = [x for r in runs for x in ("--run", r)]
+                result = self.cli(*args, "--output-dir", Path(tmp) / "out")
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("distinct", result.stderr)
+            self.assertFalse((Path(tmp) / "out").exists())
+
+    def test_flags_follow_the_declared_contract(self):
+        legacy = {"sample_id": "s", "input_id": "s", "schema_family": "order_flat", "schema_id": "order_flat",
+                  "constraint_level": "strong", "split": "development",
+                  "reference": {"order_id": "D1", "status": "pending", "quantity": 1, "status_text": "pending"},
+                  "scoring": {"type": "enum_alias_v1", "alias_field": "status_text", "category_field": "status",
+                              "aliases_by_category": {"pending": ["pending", "awaiting"]}}}
+        schema = {"type": "object"}
+        row = {"sample_id": "s", "method": "no_watermark", "status": "ok", "finish_reason": "eos",
+               "output_text": '{"order_id":"D1","status":"pending","quantity":1.0,"status_text":"awaiting"}'}
+        old = evaluate_record(row, legacy, schema, "r", contract="exact-or-enum-alias-v1")
+        self.assertTrue(old["semantic_correct"])
+        self.assertFalse(old["reference_exact_match"])
+        self.assertEqual(old["error_category"], "correct")
+        self.assertEqual(old["field_correct"], old["field_total"])
+        self.assertFalse(old["strict_semantic_correct"])
+        new = evaluate_record(row, legacy, schema, "r", contract="exact-or-alias-rules-v2")
+        self.assertFalse(new["semantic_correct"])
+        self.assertEqual(new["error_category"], "type_error")
+        formal = evaluate_record(make_row(dict(ARRAY_SAMPLE["reference"], insured=1)), ARRAY_SAMPLE,
+                                 {"type": "object"}, "r", contract=None)
+        self.assertFalse(formal["semantic_correct"])
+
+    def test_published_legacy_runs_match_generator_flags(self):
+        for name in ("development-no-watermark-v03-seed42", "label-removed-kgw-v03-seed42",
+                     "label-removal-v1-label-removed-no-watermark-v03-seed42"):
+            run = ROOT / "runs" / name
+            recorded = {json.loads(line)["sample_id"]: json.loads(line)
+                        for line in (run / "results.jsonl").read_text().splitlines()}
+            for r in evaluate_run(run, ROOT):
+                g = recorded[r["sample_id"]]
+                self.assertIs(r["semantic_correct"], g["semantic_correct"], (name, r["sample_id"]))
+                self.assertIs(r["reference_exact_match"], g["reference_exact_match"], (name, r["sample_id"]))
 
 
 if __name__ == "__main__":
