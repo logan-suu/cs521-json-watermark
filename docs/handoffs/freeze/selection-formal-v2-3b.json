@@ -1,0 +1,198 @@
+{
+  "baseline_seed": 101,
+  "baseline_accuracy": 0.7866666666666666,
+  "accuracy_margin": 0.02,
+  "candidates": [
+    {
+      "run_id": "formal-v2-3b-calibration-entropy-kgw-d2-tauq50-s101",
+      "method": "entropy_kgw",
+      "delta": 2.0,
+      "tau": 1.966742146919387e-08,
+      "tpr_by_level": {
+        "medium": 0.06,
+        "strong": 0.04,
+        "weak": 0.04
+      },
+      "mean_tpr": 0.04666666666666667,
+      "accuracy": 0.7933333333333333,
+      "accuracy_minus_baseline": 0.00666666666666671,
+      "eligible": true,
+      "mean_z": -0.10035754543722959
+    },
+    {
+      "run_id": "formal-v2-3b-calibration-entropy-kgw-d2-tauq75-s101",
+      "method": "entropy_kgw",
+      "delta": 2.0,
+      "tau": 5.670094196830178e-06,
+      "tpr_by_level": {
+        "medium": 0.06,
+        "strong": 0.04,
+        "weak": 0.04
+      },
+      "mean_tpr": 0.04666666666666667,
+      "accuracy": 0.7933333333333333,
+      "accuracy_minus_baseline": 0.00666666666666671,
+      "eligible": true,
+      "mean_z": -0.10035754543722959
+    },
+    {
+      "run_id": "formal-v2-3b-calibration-entropy-kgw-d2-tauq90-s101",
+      "method": "entropy_kgw",
+      "delta": 2.0,
+      "tau": 0.0023499997332692146,
+      "tpr_by_level": {
+        "medium": 0.06,
+        "strong": 0.04,
+        "weak": 0.04
+      },
+      "mean_tpr": 0.04666666666666667,
+      "accuracy": 0.7933333333333333,
+      "accuracy_minus_baseline": 0.00666666666666671,
+      "eligible": true,
+      "mean_z": -0.10035754543722959
+    },
+    {
+      "run_id": "formal-v2-3b-calibration-entropy-kgw-d2-tauq95-s101",
+      "method": "entropy_kgw",
+      "delta": 2.0,
+      "tau": 0.0857764333486557,
+      "tpr_by_level": {
+        "medium": 0.06,
+        "strong": 0.04,
+        "weak": 0.04
+      },
+      "mean_tpr": 0.04666666666666667,
+      "accuracy": 0.7933333333333333,
+      "accuracy_minus_baseline": 0.00666666666666671,
+      "eligible": true,
+      "mean_z": -0.10035754543722959
+    },
+    {
+      "run_id": "formal-v2-3b-calibration-entropy-kgw-d4-tauq50-s101",
+      "method": "entropy_kgw",
+      "delta": 4.0,
+      "tau": 1.966742146919387e-08,
+      "tpr_by_level": {
+        "medium": 0.06,
+        "strong": 0.04,
+        "weak": 0.08
+      },
+      "mean_tpr": 0.06,
+      "accuracy": 0.7466666666666667,
+      "accuracy_minus_baseline": -0.039999999999999925,
+      "eligible": false,
+      "mean_z": -0.0036195405042305927
+    },
+    {
+      "run_id": "formal-v2-3b-calibration-entropy-kgw-d4-tauq75-s101",
+      "method": "entropy_kgw",
+      "delta": 4.0,
+      "tau": 5.670094196830178e-06,
+      "tpr_by_level": {
+        "medium": 0.06,
+        "strong": 0.04,
+        "weak": 0.08
+      },
+      "mean_tpr": 0.06,
+      "accuracy": 0.7466666666666667,
+      "accuracy_minus_baseline": -0.039999999999999925,
+      "eligible": false,
+      "mean_z": -0.0036195405042305927
+    },
+    {
+      "run_id": "formal-v2-3b-calibration-entropy-kgw-d4-tauq90-s101",
+      "method": "entropy_kgw",
+      "delta": 4.0,
+      "tau": 0.0023499997332692146,
+      "tpr_by_level": {
+        "medium": 0.06,
+        "strong": 0.04,
+        "weak": 0.08
+      },
+      "mean_tpr": 0.06,
+      "accuracy": 0.7533333333333333,
+      "accuracy_minus_baseline": -0.033333333333333326,
+      "eligible": false,
+      "mean_z": -0.008838513450802327
+    },
+    {
+      "run_id": "formal-v2-3b-calibration-entropy-kgw-d4-tauq95-s101",
+      "method": "entropy_kgw",
+      "delta": 4.0,
+      "tau": 0.0857764333486557,
+      "tpr_by_level": {
+        "medium": 0.08,
+        "strong": 0.04,
+        "weak": 0.04
+      },
+      "mean_tpr": 0.05333333333333334,
+      "accuracy": 0.7666666666666667,
+      "accuracy_minus_baseline": -0.019999999999999907,
+      "eligible": true,
+      "mean_z": -0.02626768993760912
+    },
+    {
+      "run_id": "formal-v2-3b-calibration-kgw-d2-s101",
+      "method": "kgw",
+      "delta": 2.0,
+      "tau": null,
+      "tpr_by_level": {
+        "medium": 0.06,
+        "strong": 0.04,
+        "weak": 0.04
+      },
+      "mean_tpr": 0.04666666666666667,
+      "accuracy": 0.7933333333333333,
+      "accuracy_minus_baseline": 0.00666666666666671,
+      "eligible": true,
+      "mean_z": -0.10035754543722959
+    },
+    {
+      "run_id": "formal-v2-3b-calibration-kgw-d4-s101",
+      "method": "kgw",
+      "delta": 4.0,
+      "tau": null,
+      "tpr_by_level": {
+        "medium": 0.06,
+        "strong": 0.04,
+        "weak": 0.08
+      },
+      "mean_tpr": 0.06,
+      "accuracy": 0.7466666666666667,
+      "accuracy_minus_baseline": -0.039999999999999925,
+      "eligible": false,
+      "mean_z": -0.0036195405042305927
+    }
+  ],
+  "selected": {
+    "entropy_kgw": {
+      "run_id": "formal-v2-3b-calibration-entropy-kgw-d4-tauq95-s101",
+      "delta": 4.0,
+      "tau": 0.0857764333486557,
+      "rule": "max mean TPR within margin"
+    },
+    "kgw": {
+      "run_id": "formal-v2-3b-calibration-kgw-d2-s101",
+      "delta": 2.0,
+      "tau": null,
+      "rule": "max mean TPR within margin"
+    }
+  },
+  "thresholds": {
+    "medium": {
+      "threshold": 1.2018504251546631,
+      "negatives": 150,
+      "max_false_positives": 7
+    },
+    "strong": {
+      "threshold": 1.2018504251546631,
+      "negatives": 150,
+      "max_false_positives": 7
+    },
+    "weak": {
+      "threshold": 0.8908708063747479,
+      "negatives": 150,
+      "max_false_positives": 7
+    }
+  }
+}
