@@ -1,4 +1,4 @@
-"""Draft formal-v1 benchmark: structure, split, leakage, alias hygiene, balance and scoring."""
+"""Formal-v2 benchmark: structure, split, leakage, alias hygiene, balance and scoring."""
 
 import json
 import re
@@ -11,7 +11,7 @@ from json_watermark_pilot.data import build_messages, load_data, schema_key
 from json_watermark_pilot.formal import LEVELS, formal_data
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data/formal-v1"
+DATA = ROOT / "data/formal-v2"
 
 
 def alias_leaves(value, path):

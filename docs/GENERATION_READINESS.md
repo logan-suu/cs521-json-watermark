@@ -22,8 +22,8 @@ The paths below are examples. Seed 42 is the existing development seed for the s
 ```bash
 export PYTHONPATH=src
 .venv/bin/python scripts/plan_generation.py
-.venv/bin/python scripts/plan_generation.py --data-dir data/formal-v1 --smoke --seeds 42
-.venv/bin/python scripts/plan_generation.py --data-dir data/formal-v1 --seeds "$S1" "$S2" "$S3"
+.venv/bin/python scripts/plan_generation.py --data-dir data/formal-v2 --smoke --seeds 42
+.venv/bin/python scripts/plan_generation.py --data-dir data/formal-v2 --seeds "$S1" "$S2" "$S3"
 ```
 
 The first command reproduces the budget. The other commands validate the input data, stage a content-addressed split under data/generation-splits/, and print one generation command per batch. Run the printed commands sequentially on the same device. Each command supplies the exact sample limit, model revision and output path. Smoke outputs have separate IDs. Existing identical split snapshots are reusable. Keep the staged data path with the run so receiver verification can resolve it.
@@ -42,7 +42,7 @@ Each batch below uses the same 50 calibration inputs at all three constraint lev
 
    ```bash
    export PYTHONPATH=src
-   planner=(.venv/bin/python scripts/plan_generation.py --data-dir data/formal-v1)
+   planner=(.venv/bin/python scripts/plan_generation.py --data-dir data/formal-v2)
    "${planner[@]}" --method no_watermark --seeds 101 202 303
    ```
 
@@ -71,7 +71,7 @@ Each batch below uses the same 50 calibration inputs at all three constraint lev
 Set WATERMARK_KEY in the execution environment and supply its agreed SHA-256 identifier in KEY_ID. The command checks the identifier before invoking a watermarked batch. Temperature 0.8, maximum 128 tokens and MPS are development defaults. Supply --temperature, --max-new-tokens and --device if agreed settings differ. The planner uses the pinned development model revision.
 
 ```bash
-.venv/bin/python scripts/plan_generation.py --data-dir data/formal-v1 \
+.venv/bin/python scripts/plan_generation.py --data-dir data/formal-v2 \
   --phase test --method all --seeds "$S1" "$S2" "$S3" --gamma "$GAMMA" \
   --delta "$KGW_DELTA" --entropy-delta "$ENTROPY_DELTA" --tau "$TAU" --key-id "$KEY_ID"
 ```
