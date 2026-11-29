@@ -12,7 +12,7 @@ Values marked *proposed* are suggestions meant to start the discussion. Values m
 | --- | --- |
 | Dataset | `data/formal-v1`, once B approves it (draft in #15) or a B revision |
 | Split | Inputs 00–09 per family = calibration (50); 10–39 = test (150). All levels of an input stay together. *proposed* |
-| Scoring | `alias_paths_v1` with strict JSON types (#14). Invalid or truncated outputs count as incorrect and are never removed. *proposed* |
+| Scoring | `alias_paths_v1` with strict JSON types (#15). Invalid or truncated outputs count as incorrect and are never removed. *proposed* |
 | Metrics | Whole-record accuracy (primary) and per-field accuracy. JSON parse rate and schema compliance reported separately. *existing scope* |
 
 ## 2. Generation (owner A)
