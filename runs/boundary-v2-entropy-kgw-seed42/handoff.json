@@ -1,0 +1,18 @@
+{
+  "run_id": "boundary-v2-entropy-kgw-seed42",
+  "status": "ready",
+  "config_id": "b7bdfd58e48ca64166d659d1e3f9edf378d3a1838611feb56c0a5e16e52a43dc",
+  "sample_count": 1,
+  "purpose": "development experiment; not final evaluation",
+  "human_acceptance": "pending_receiver_confirmation",
+  "generator_code_commit": "8ddc1ed234b2b8c4e38028e07d8ace446712d0c0",
+  "published_at": "2026-11-29T03:59:54.104304+00:00",
+  "sha256": {
+    "runs/boundary-v2-entropy-kgw-seed42/manifest.json": "0366fbf0e1079b8840978e52877cd9e8a5c96a672dc29e52dab35eb89ea7f42e",
+    "runs/boundary-v2-entropy-kgw-seed42/results.jsonl": "ce414ed122fea79c0b53c2248a9b6de408d09d04996ed7090ea23ca4b0c31334",
+    "runs/boundary-v2-entropy-kgw-seed42/summary.json": "c2ff53a0b4cbebd4fd789a56fe963c355fcde66b2dd16a2446cb0294a8035d9a",
+    "runs/boundary-v2-entropy-kgw-seed42/environment-freeze.txt": "b92c70790ab73a613ef103127dd6e2af4f9c2e1c022af25301a9dfd66d80d183",
+    "data/boundary-v2/samples.jsonl": "6e2d2d85f6945bbf4e734628b92a58990aa0a8fd2e132a945d402bf6f00e1ec2",
+    "data/boundary-v2/schemas/fixed_outcome.json": "a83349e237bb57ba5f7f3e1c675afa81d4238f8ee053b6220420f3d65a8bc284"
+  }
+}

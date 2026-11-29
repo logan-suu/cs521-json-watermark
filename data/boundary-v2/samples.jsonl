@@ -1,0 +1,1 @@
+{"input_id":"boundary-01","sample_id":"boundary-01-fixed","schema_family":"fixed_outcome","constraint_level":"fixed","split":"development","input_text":"The check succeeded. Record the outcome as pass.","reference":{"outcome":"pass"}}
