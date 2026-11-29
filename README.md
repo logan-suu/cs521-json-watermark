@@ -54,6 +54,7 @@ C can use these existing texts to implement and test the detector now. Equal pai
 | Topic | Entry point |
 | --- | --- |
 | Experimental scope and milestones | [Project scope](docs/PROJECT_SCOPE.md) |
+| Formal freeze (proposal awaiting all three members) | [Freeze proposal](docs/FREEZE_PROPOSAL.md) |
 | Three-member responsibilities and contribution balance | [English team guide](https://docs.google.com/document/d/1bdZ6UaIWbAEgOqs7ezmQIMLCP_1creqb6HwpGRzAb-Y) · [Contribution rules](CONTRIBUTING.md) |
 | Current development results and acceptance | [Development handoff](docs/handoffs/development-v1.md) · [Development design](docs/DEVELOPMENT.md) |
 | Generation setup and log format | [Pilot implementation](docs/PILOT.md) |
