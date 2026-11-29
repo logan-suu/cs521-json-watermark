@@ -37,13 +37,15 @@ PYTHONPATH=src .venv-detector/bin/python -m unittest tests.test_handoff_detector
 [`evaluation.py`](../src/json_watermark_pilot/evaluation.py) and [`scripts/evaluate_detection.py`](../scripts/evaluate_detection.py) separate tuning from testing:
 
 1. `calibrate` accepts **only** `split=calibration` score rows. For each constraint level it freezes the threshold from the no-watermark scores at the target FPR. It also records the detector descriptor and a hash of the calibration rows.
-2. `evaluate` accepts **only** `split=test` rows, plus the frozen file. It refuses a different detector, a level with no threshold, or overlapping splits. It reports TPR per method and level, FPR on the same level's negatives (both with input-clustered 95% bootstrap intervals), and correctness. It then repeats the rates after every reserialization with the thresholds unchanged, counting parse failures separately.
+2. `evaluate` accepts **only** `split=test` rows, plus the frozen file. It refuses a different detector, a level with no threshold, or overlapping splits. It reports TPR per method and level, FPR on the same level's negatives (both with input-clustered 95% bootstrap intervals), and correctness for the watermarked rows and the no-watermark baseline side by side. It then repeats the rates after every reserialization with the thresholds unchanged, counting parse failures separately for watermarked and no-watermark outputs.
+3. `evaluate --correctness reports/correctness/records.jsonl` replaces the generator's `semantic_correct` with B's recomputed table (`scripts/evaluate_correctness.py`), joined one-to-one on `(run_id, sample_id)`. Missing or duplicate keys, unscored samples from a scored run, and mismatched metadata are rejected, and the report records which correctness source it used. Score rows also carry `schema_family` and `seed` for per-family and multi-seed reporting.
 
 ```bash
 PYTHONPATH=src .venv-detector/bin/python scripts/score_detector.py --run runs/<calibration-run> ... --output reports/cal-scores.json
 PYTHONPATH=src .venv-review/bin/python scripts/evaluate_detection.py calibrate --scores reports/cal-scores.json --output reports/thresholds.json
 PYTHONPATH=src .venv-detector/bin/python scripts/score_detector.py --run runs/<test-run> ... --output reports/test-scores.json
-PYTHONPATH=src .venv-review/bin/python scripts/evaluate_detection.py evaluate --scores reports/test-scores.json --thresholds reports/thresholds.json
+PYTHONPATH=src .venv-review/bin/python scripts/evaluate_detection.py evaluate --scores reports/test-scores.json --thresholds reports/thresholds.json \
+  --correctness reports/correctness/records.jsonl
 ```
 
 Both watermarked methods share their level's threshold because one detector scores both against the same negatives. Their actual FPRs are reported separately. With 50 calibration inputs × 3 seeds there are 150 negatives per level, so a 5% target allows at most 7 calibration false positives. A 1% target would allow only 1, which is too coarse.
