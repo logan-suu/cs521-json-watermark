@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ticket_id": {
+      "type": "string",
+      "enum": [
+        "TCK-4100",
+        "TCK-4101",
+        "TCK-4102",
+        "TCK-4103",
+        "TCK-4104",
+        "TCK-4105",
+        "TCK-4106",
+        "TCK-4107",
+        "TCK-4108",
+        "TCK-4109",
+        "TCK-4110",
+        "TCK-4111",
+        "TCK-4112",
+        "TCK-4113",
+        "TCK-4114",
+        "TCK-4115",
+        "TCK-4116",
+        "TCK-4117",
+        "TCK-4118",
+        "TCK-4119",
+        "TCK-4120",
+        "TCK-4121",
+        "TCK-4122",
+        "TCK-4123",
+        "TCK-4124",
+        "TCK-4125",
+        "TCK-4126",
+        "TCK-4127",
+        "TCK-4128",
+        "TCK-4129",
+        "TCK-4130",
+        "TCK-4131",
+        "TCK-4132",
+        "TCK-4133",
+        "TCK-4134",
+        "TCK-4135",
+        "TCK-4136",
+        "TCK-4137",
+        "TCK-4138",
+        "TCK-4139"
+      ]
+    },
+    "triage": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "billing",
+            "technical",
+            "account"
+          ]
+        },
+        "category_text": {
+          "type": "string",
+          "enum": [
+            "billing",
+            "payments",
+            "invoicing",
+            "charges",
+            "technical",
+            "tech_support",
+            "engineering",
+            "software_fault",
+            "account",
+            "account_access",
+            "login",
+            "user_profile"
+          ]
+        }
+      },
+      "required": [
+        "category",
+        "category_text"
+      ],
+      "additionalProperties": false
+    },
+    "handling": {
+      "type": "object",
+      "properties": {
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "priority_text": {
+          "type": "string",
+          "enum": [
+            "low",
+            "minor",
+            "trivial",
+            "routine",
+            "medium",
+            "moderate",
+            "normal",
+            "standard",
+            "high",
+            "urgent",
+            "critical",
+            "severe"
+          ]
+        }
+      },
+      "required": [
+        "priority",
+        "priority_text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "ticket_id",
+    "triage",
+    "handling"
+  ],
+  "additionalProperties": false
+}
