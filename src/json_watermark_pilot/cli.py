@@ -157,6 +157,8 @@ def main():
     prep.add_argument("--data-dir", type=Path, default=PROJECT_ROOT / "data")
     dev = commands.add_parser("prepare-development", help="Create 10 development inputs with 3 alias constraints")
     dev.add_argument("--data-dir", type=Path, default=PROJECT_ROOT / "data/development-v1")
+    formal = commands.add_parser("prepare-formal", help="Create the draft formal-v1 benchmark (5 families x 40 inputs x 3 levels)")
+    formal.add_argument("--data-dir", type=Path, default=PROJECT_ROOT / "data/formal-v1")
     verify = commands.add_parser("verify", help="Verify a published handoff without loading a model")
     verify.add_argument("--run", type=Path, required=True)
     verify.add_argument("--report-dir", type=Path)
@@ -184,6 +186,9 @@ def main():
     elif args.command == "prepare-development":
         from .development import prepare_development
         print("Prepared {} development prompt-schema pairs in {}".format(prepare_development(args.data_dir), args.data_dir))
+    elif args.command == "prepare-formal":
+        from .formal import prepare_formal
+        print("Prepared {} formal prompt-schema pairs in {}".format(prepare_formal(args.data_dir), args.data_dir))
     elif args.command == "verify":
         from .receiver import verify_run, write_report
 
