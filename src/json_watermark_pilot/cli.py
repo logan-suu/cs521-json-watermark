@@ -129,7 +129,8 @@ def run(args):
         error = None
         try:
             record.update(generator.generate(build_messages(sample, schema), schema, args.seed, watermark, args.entropy_threshold))
-            record.update(validate_output(record["output_text"], schema, sample["reference"], sample.get("scoring")))
+            record.update(validate_output(record["output_text"], schema, sample["reference"], sample.get("scoring"),
+                                          config["scoring_contract"]))
             record["status"] = ("truncated" if record["finish_reason"] == "length" else
                                 "invalid_json" if not record["json_valid"] else
                                 "schema_invalid" if not record["schema_valid"] else "ok")

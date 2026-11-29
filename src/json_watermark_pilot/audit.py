@@ -72,20 +72,41 @@ def alias_paths_match(parsed, reference, scoring):
     return strict_equal(parsed, reference)
 
 
-def semantic_match(parsed, reference, scoring=None):
+# Run-level scoring contracts that compare every non-alias value with JSON types (1 != 1.0, true != 1).
+STRICT_TYPE_CONTRACTS = ("exact-or-alias-rules-v2",)
+
+
+def uses_strict_types(contract=None, scoring=None):
+    """One switch for generation and verification: the run's declared contract or the sample's rule."""
+    return contract in STRICT_TYPE_CONTRACTS or bool(scoring) and scoring.get("type") == "alias_paths_v1"
+
+
+def semantic_match(parsed, reference, scoring=None, strict=False):
+    equal = strict_equal if strict else (lambda left, right: left == right)
     if not scoring:
-        return parsed == reference
+        return equal(parsed, reference)
     if scoring["type"] == "alias_paths_v1":
         return alias_paths_match(parsed, reference, scoring)
     if scoring["type"] != "enum_alias_v1":
         raise ValueError("Unsupported semantic scoring rule")
     alias = scoring["alias_field"]
     return (isinstance(parsed, dict) and alias in parsed and
-            {k: v for k, v in parsed.items() if k != alias} == {k: v for k, v in reference.items() if k != alias} and
-            parsed[alias] in scoring["aliases_by_category"][reference[scoring["category_field"]]])
+            equal({k: v for k, v in parsed.items() if k != alias}, {k: v for k, v in reference.items() if k != alias})
+            and parsed[alias] in scoring["aliases_by_category"][reference[scoring["category_field"]]])
 
 
-def validate_output(text, schema, reference, scoring=None):
+def score_parsed(parsed, reference, scoring=None, contract=None):
+    """Return (reference_exact_match, semantic_correct) for a schema-valid parsed output.
+
+    ``contract`` is the run's ``scoring_contract``. Historical runs (``exact-or-enum-alias-v1`` or none) keep
+    Python equality for legacy rules; ``exact-or-alias-rules-v2`` runs and ``alias_paths_v1`` samples use
+    strict JSON types for both flags."""
+    strict = uses_strict_types(contract, scoring)
+    exact = strict_equal(parsed, reference) if strict else parsed == reference
+    return exact, semantic_match(parsed, reference, scoring, strict=strict)
+
+
+def validate_output(text, schema, reference, scoring=None, contract=None):
     from jsonschema import Draft202012Validator
 
     try:
@@ -94,10 +115,10 @@ def validate_output(text, schema, reference, scoring=None):
         return {"json_valid": False, "schema_valid": False, "reference_exact_match": False, "semantic_correct": False,
                 "parsed_output": None, "validation_errors": [str(exc)]}
     errors = sorted(Draft202012Validator(schema).iter_errors(parsed), key=lambda e: str(list(e.path)))
-    exact = strict_equal(parsed, reference) if scoring and scoring.get("type") == "alias_paths_v1" else parsed == reference
+    exact, semantic = score_parsed(parsed, reference, scoring, contract)
     return {"json_valid": True, "schema_valid": not errors,
             "reference_exact_match": not errors and exact,
-            "semantic_correct": not errors and semantic_match(parsed, reference, scoring),
+            "semantic_correct": not errors and semantic,
             "parsed_output": parsed,
             "validation_errors": ["{}: {}".format(list(e.path), e.message) for e in errors]}
 
