@@ -58,6 +58,7 @@ A can prepare the next batches using the [generation queue and compute budget](d
 | Topic | Entry point |
 | --- | --- |
 | Experimental scope and milestones | [Project scope](docs/PROJECT_SCOPE.md) |
+| Formal freeze (proposal awaiting all three members) | [Freeze proposal](docs/FREEZE_PROPOSAL.md) |
 | Three-member responsibilities and contribution balance | [English team guide](https://docs.google.com/document/d/1bdZ6UaIWbAEgOqs7ezmQIMLCP_1creqb6HwpGRzAb-Y) · [Contribution rules](CONTRIBUTING.md) |
 | Current development results and acceptance | [Development handoff](docs/handoffs/development-v1.md) · [Development design](docs/DEVELOPMENT.md) |
 | Next development experiment | [Input-label removal ablation](docs/LABEL_REMOVAL_ABLATION.md) |
