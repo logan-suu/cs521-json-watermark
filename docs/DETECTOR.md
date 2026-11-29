@@ -32,6 +32,24 @@ PYTHONPATH=src .venv-detector/bin/python -m unittest tests.test_handoff_detector
 
 `score_detector.py` scores the three accepted development runs by default. Pass `--run runs/<run_id>` one or more times to score other batches. Reports go to `reports/detector-development-v1/` (`REPORT.md`, `scores.json`). The committed snapshot stores each record's text hash, retokenized IDs and scores. CI (`test_handoff_detector.py`, lightweight environment) checks the hashes against the immutable runs, rescores every stored token sequence, and checks that identical texts get identical scores.
 
+## Calibration and evaluation pipeline
+
+[`evaluation.py`](../src/json_watermark_pilot/evaluation.py) and [`scripts/evaluate_detection.py`](../scripts/evaluate_detection.py) separate tuning from testing:
+
+1. `calibrate` accepts **only** `split=calibration` score rows. For each constraint level it freezes the threshold from the no-watermark scores at the target FPR. It also records the detector descriptor and a hash of the calibration rows.
+2. `evaluate` accepts **only** `split=test` rows, plus the frozen file. It refuses a different detector, a level with no threshold, or overlapping splits. It reports TPR per method and level, FPR on the same level's negatives (both with input-clustered 95% bootstrap intervals), and correctness. It then repeats the rates after every reserialization with the thresholds unchanged, counting parse failures separately.
+
+```bash
+PYTHONPATH=src .venv-detector/bin/python scripts/score_detector.py --run runs/<calibration-run> ... --output reports/cal-scores.json
+PYTHONPATH=src .venv-review/bin/python scripts/evaluate_detection.py calibrate --scores reports/cal-scores.json --output reports/thresholds.json
+PYTHONPATH=src .venv-detector/bin/python scripts/score_detector.py --run runs/<test-run> ... --output reports/test-scores.json
+PYTHONPATH=src .venv-review/bin/python scripts/evaluate_detection.py evaluate --scores reports/test-scores.json --thresholds reports/thresholds.json
+```
+
+Both watermarked methods share their level's threshold because one detector scores both against the same negatives. Their actual FPRs are reported separately. With 50 calibration inputs × 3 seeds there are 150 negatives per level, so a 5% target allows at most 7 calibration false positives. A 1% target would allow only 1, which is too coarse.
+
+`--allow-development` runs both stages on the development snapshot to check the plumbing only. It shows the point about reserialization directly: with frozen thresholds, `indent2` flags **every** unwatermarked development output (FPR 1.0). New whitespace pairs score as green by chance, so the robustness table must always be read together with the transformed negatives.
+
 ## Development results (diagnostic only)
 
 **Accepted development runs (90 outputs).** Paired texts are identical across all three methods, and also across constraint levels. Every record therefore scores the same in every run: mean z −0.792, max z 0.000, mean green fraction 0.174, 0/30 records with p < 0.05 in each run. All 90 retokenize differently from their generation traces. `compact` changes nothing. `sort_keys` changes 18% of tokens and leaves z unchanged. `indent2` changes 36% of tokens and moves mean z to 1.739 for every method, watermarked or not. This happens because the new whitespace tokens create new pairs, not because of watermark evidence. It is one reason robustness must be judged against negatives transformed the same way.
@@ -55,5 +73,5 @@ All 30 KGW / entropy-aware pairs are identical texts with identical scores, as I
 
 ## Not yet done
 
-- Calibration (needs B's frozen split and A's calibration outputs), threshold freeze, test TPR/FPR with input-level intervals, second-key check, and figures.
+- Running calibration and evaluation on real data (the pipeline above is ready; it needs B's frozen split and A's calibration/test outputs), the second-key check, and figures.
 - Agreement from all three members on the rule above before formal use.
