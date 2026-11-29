@@ -48,6 +48,7 @@ def score_runs(run_dirs, key, gamma, cache_dir):
             text = record.get("output_text") or ""
             row = {"run_id": directory.name, "sample_id": record["sample_id"],
                    "input_id": record.get("input_id"), "split": record.get("split"),
+                   "schema_family": record.get("schema_family"), "seed": record.get("seed"),
                    "constraint_level": record.get("constraint_level"),
                    "method": record["method"], "watermarked": bool(manifest.get("watermark")),
                    "status": record["status"], "semantic_correct": record.get("semantic_correct"),
