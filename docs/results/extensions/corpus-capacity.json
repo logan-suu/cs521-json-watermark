@@ -1,0 +1,59 @@
+{
+ "key_id": "58d032cddca0a2ab315196608477bd40dd7eecf708a7481c74122c8e8f0e52ad",
+ "gamma": 0.25,
+ "distinct_pairs_all_test_outputs": 432,
+ "distinct_pairs_calibration": 354,
+ "test_outputs": 6750,
+ "conditions": {
+  "entropy-kgw-d2-tauq95": {
+   "outputs": 1350,
+   "distinct_pairs": 401,
+   "green_distinct_pairs": 107,
+   "corpus_z_distinct_pairs": 0.7784504078016042,
+   "occurrence_weighted_green_fraction": 0.25696125907990314,
+   "pairs_not_in_no_watermark": 21,
+   "green_pairs_not_in_no_watermark": 8
+  },
+  "entropy-kgw-d4-tauq95": {
+   "outputs": 1350,
+   "distinct_pairs": 407,
+   "green_distinct_pairs": 113,
+   "corpus_z_distinct_pairs": 1.2878185658223207,
+   "occurrence_weighted_green_fraction": 0.26105708062881416,
+   "pairs_not_in_no_watermark": 38,
+   "green_pairs_not_in_no_watermark": 16
+  },
+  "kgw-d2": {
+   "outputs": 1350,
+   "distinct_pairs": 395,
+   "green_distinct_pairs": 103,
+   "corpus_z_distinct_pairs": 0.4938439597080077,
+   "occurrence_weighted_green_fraction": 0.2573585068881247,
+   "pairs_not_in_no_watermark": 17,
+   "green_pairs_not_in_no_watermark": 5
+  },
+  "kgw-d4": {
+   "outputs": 1350,
+   "distinct_pairs": 409,
+   "green_distinct_pairs": 115,
+   "corpus_z_distinct_pairs": 1.4559548073267918,
+   "occurrence_weighted_green_fraction": 0.2627955508702481,
+   "pairs_not_in_no_watermark": 38,
+   "green_pairs_not_in_no_watermark": 17
+  },
+  "no-watermark": {
+   "outputs": 1350,
+   "distinct_pairs": 393,
+   "green_distinct_pairs": 100,
+   "corpus_z_distinct_pairs": 0.2038642798875755,
+   "occurrence_weighted_green_fraction": 0.2529795319112186,
+   "pairs_not_in_no_watermark": 0,
+   "green_pairs_not_in_no_watermark": 0
+  }
+ },
+ "calibration_no_watermark": {
+  "distinct_pairs": 321,
+  "green_distinct_pairs": 83,
+  "corpus_z_distinct_pairs": 0.35447004598341
+ }
+}

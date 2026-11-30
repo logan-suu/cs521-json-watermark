@@ -1,0 +1,72 @@
+{
+ "split": "calibration",
+ "seed": 101,
+ "method": "kgw",
+ "points": [
+  {
+   "delta": 0.0,
+   "records": 150,
+   "tpr": 0.04666666666666667,
+   "tpr_by_level": {
+    "weak": 0.04,
+    "medium": 0.06,
+    "strong": 0.04
+   },
+   "accuracy": 0.7866666666666666,
+   "mean_z": -0.14274173273071522,
+   "green_fraction": 0.23546475289432858
+  },
+  {
+   "delta": 2.0,
+   "records": 150,
+   "tpr": 0.04666666666666667,
+   "tpr_by_level": {
+    "weak": 0.04,
+    "medium": 0.06,
+    "strong": 0.04
+   },
+   "accuracy": 0.7933333333333333,
+   "mean_z": -0.10035754543722959,
+   "green_fraction": 0.23891945029020956
+  },
+  {
+   "delta": 4.0,
+   "records": 150,
+   "tpr": 0.06,
+   "tpr_by_level": {
+    "weak": 0.08,
+    "medium": 0.06,
+    "strong": 0.04
+   },
+   "accuracy": 0.7466666666666667,
+   "mean_z": -0.0036195405042305923,
+   "green_fraction": 0.24681221127592604
+  },
+  {
+   "delta": 8.0,
+   "records": 150,
+   "tpr": 0.07333333333333333,
+   "tpr_by_level": {
+    "weak": 0.12,
+    "medium": 0.06,
+    "strong": 0.04
+   },
+   "accuracy": 0.5266666666666666,
+   "mean_z": 0.19648409157669391,
+   "green_fraction": 0.26292454238634766
+  },
+  {
+   "delta": 16.0,
+   "records": 150,
+   "tpr": 0.21333333333333335,
+   "tpr_by_level": {
+    "weak": 0.26,
+    "medium": 0.22,
+    "strong": 0.16
+   },
+   "accuracy": 0.25333333333333335,
+   "mean_z": 0.6804885351946289,
+   "green_fraction": 0.3014410189503433
+  }
+ ]
+}

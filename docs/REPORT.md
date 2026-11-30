@@ -115,6 +115,12 @@ The table locates the bottleneck. Grammar rarely forces a token (about 6% of ste
 
 On the 30-input second-key subset (seed 101, thresholds recalibrated for that key: z > 1.732 weak/medium, 1.890 strong), both methods have TPR 0.033 at every level, equal to the FPR. Accuracy matches the primary key's pattern (for example KGW 75/90 vs baseline 75/90 summed over levels). The null does not depend on the key.
 
+### 5.6 Extensions (exploratory, after the freeze)
+
+**Corpus-level capacity** ([data](results/extensions/corpus-capacity.json), `scripts/extension_pooled_detection.py`). All 6,750 test outputs together contain only 432 distinct token bigrams. Pooling every output of one condition, and counting each distinct bigram once as the detector does, gives z = 1.46 for KGW δ = 4 (1,350 outputs, 409 bigrams) and 1.29 for entropy-aware δ = 4, both below the 1.645 needed for one-sided p < 0.05. The watermark does leave a trace: KGW δ = 4 produces 38 bigrams the baseline never uses, 45% of them green against 25% by chance. There is too little distinct text for that trace to add up.
+
+**Dose-response positive control** ([data](results/extensions/dose-response.json), `scripts/extension_dose_response.py`). On calibration inputs only (seed 101, 150 outputs per δ, frozen thresholds), KGW at δ = 0 / 2 / 4 / 8 / 16 gives TPR 0.047 / 0.047 / 0.060 / 0.073 / 0.213 and whole-record accuracy 0.787 / 0.793 / 0.747 / 0.527 / 0.253. The detector does respond once the bias overrides the model (mean z −0.14 → 0.68), but only after accuracy has collapsed. No δ in this range is both detectable and correct.
+
 ## 6. Discussion
 
 **RQ1.** With γ = 0.25, δ ≤ 4 and 35-token JSON outputs, standard KGW leaves no detectable trace at any constraint level. Stronger constraints lower the measured entropy (0.024 → 0.013 nats per step) and make marked outputs more often identical to the baseline (≈ 75% → 92% at δ = 2), but the signal is already absent at the weak level, so the constraint gradient shows up in the mechanism columns rather than in TPR.
