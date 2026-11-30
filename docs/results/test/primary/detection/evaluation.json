@@ -1,0 +1,475 @@
+{
+  "evaluation_rows_sha256": "1a1491660d5032d51dc1e17c13f26fd1c376b071e5f825ebb48765e170257569",
+  "evaluation_splits": [
+    "test"
+  ],
+  "target_fpr": 0.05,
+  "correctness_source": [
+    "external"
+  ],
+  "parse_failed": {
+    "compact": {
+      "watermarked": 0,
+      "no_watermark": 0
+    },
+    "indent2": {
+      "watermarked": 0,
+      "no_watermark": 0
+    },
+    "sort_keys": {
+      "watermarked": 0,
+      "no_watermark": 0
+    }
+  },
+  "results": [
+    {
+      "constraint_level": "medium",
+      "method": "entropy_kgw",
+      "threshold": 1.2018504251546631,
+      "original": {
+        "tpr": 0.044444444444444446,
+        "fpr": 0.02666666666666667,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.015555555555555555,
+          0.08
+        ],
+        "fpr_ci95": [
+          0.006666666666666667,
+          0.05333333333333334
+        ]
+      },
+      "semantic_correct": 366,
+      "records": 450,
+      "baseline_semantic_correct": 356,
+      "baseline_records": 450,
+      "compact": {
+        "tpr": 0.044444444444444446,
+        "fpr": 0.02666666666666667,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.015555555555555555,
+          0.08
+        ],
+        "fpr_ci95": [
+          0.006666666666666667,
+          0.05333333333333334
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "indent2": {
+        "tpr": 0.057777777777777775,
+        "fpr": 0.04,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.02666666666666667,
+          0.09555555555555556
+        ],
+        "fpr_ci95": [
+          0.013333333333333334,
+          0.07111111111111111
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "sort_keys": {
+        "tpr": 0.06,
+        "fpr": 0.06222222222222222,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.02666666666666667,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.028888888888888888,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      }
+    },
+    {
+      "constraint_level": "medium",
+      "method": "kgw",
+      "threshold": 1.2018504251546631,
+      "original": {
+        "tpr": 0.03777777777777778,
+        "fpr": 0.02666666666666667,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.013333333333333334,
+          0.06888888888888889
+        ],
+        "fpr_ci95": [
+          0.006666666666666667,
+          0.05333333333333334
+        ]
+      },
+      "semantic_correct": 357,
+      "records": 450,
+      "baseline_semantic_correct": 356,
+      "baseline_records": 450,
+      "compact": {
+        "tpr": 0.03777777777777778,
+        "fpr": 0.02666666666666667,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.013333333333333334,
+          0.06888888888888889
+        ],
+        "fpr_ci95": [
+          0.006666666666666667,
+          0.05333333333333334
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "indent2": {
+        "tpr": 0.057777777777777775,
+        "fpr": 0.04,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.02666666666666667,
+          0.09333333333333334
+        ],
+        "fpr_ci95": [
+          0.013333333333333334,
+          0.07111111111111111
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "sort_keys": {
+        "tpr": 0.06222222222222222,
+        "fpr": 0.06222222222222222,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.028888888888888888,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.028888888888888888,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      }
+    },
+    {
+      "constraint_level": "strong",
+      "method": "entropy_kgw",
+      "threshold": 1.2018504251546631,
+      "original": {
+        "tpr": 0.042222222222222223,
+        "fpr": 0.042222222222222223,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.013333333333333334,
+          0.07555555555555556
+        ],
+        "fpr_ci95": [
+          0.013333333333333334,
+          0.07555555555555556
+        ]
+      },
+      "semantic_correct": 382,
+      "records": 450,
+      "baseline_semantic_correct": 385,
+      "baseline_records": 450,
+      "compact": {
+        "tpr": 0.042222222222222223,
+        "fpr": 0.042222222222222223,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.013333333333333334,
+          0.07555555555555556
+        ],
+        "fpr_ci95": [
+          0.013333333333333334,
+          0.07555555555555556
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "indent2": {
+        "tpr": 0.09777777777777778,
+        "fpr": 0.09111111111111111,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.05333333333333334,
+          0.1511111111111111
+        ],
+        "fpr_ci95": [
+          0.04888888888888889,
+          0.14
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "sort_keys": {
+        "tpr": 0.05555555555555555,
+        "fpr": 0.05555555555555555,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.022222222222222223,
+          0.09333333333333334
+        ],
+        "fpr_ci95": [
+          0.022222222222222223,
+          0.09333333333333334
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      }
+    },
+    {
+      "constraint_level": "strong",
+      "method": "kgw",
+      "threshold": 1.2018504251546631,
+      "original": {
+        "tpr": 0.042222222222222223,
+        "fpr": 0.042222222222222223,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.013333333333333334,
+          0.07555555555555556
+        ],
+        "fpr_ci95": [
+          0.013333333333333334,
+          0.07555555555555556
+        ]
+      },
+      "semantic_correct": 384,
+      "records": 450,
+      "baseline_semantic_correct": 385,
+      "baseline_records": 450,
+      "compact": {
+        "tpr": 0.042222222222222223,
+        "fpr": 0.042222222222222223,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.013333333333333334,
+          0.07555555555555556
+        ],
+        "fpr_ci95": [
+          0.013333333333333334,
+          0.07555555555555556
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "indent2": {
+        "tpr": 0.10222222222222223,
+        "fpr": 0.09111111111111111,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.057777777777777775,
+          0.15333333333333332
+        ],
+        "fpr_ci95": [
+          0.04888888888888889,
+          0.14
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "sort_keys": {
+        "tpr": 0.05555555555555555,
+        "fpr": 0.05555555555555555,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.022222222222222223,
+          0.09333333333333334
+        ],
+        "fpr_ci95": [
+          0.022222222222222223,
+          0.09333333333333334
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      }
+    },
+    {
+      "constraint_level": "weak",
+      "method": "entropy_kgw",
+      "threshold": 0.8908708063747479,
+      "original": {
+        "tpr": 0.08666666666666667,
+        "fpr": 0.06444444444444444,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.04666666666666667,
+          0.13333333333333333
+        ],
+        "fpr_ci95": [
+          0.028888888888888888,
+          0.10666666666666667
+        ]
+      },
+      "semantic_correct": 353,
+      "records": 450,
+      "baseline_semantic_correct": 359,
+      "baseline_records": 450,
+      "compact": {
+        "tpr": 0.08666666666666667,
+        "fpr": 0.06444444444444444,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.04666666666666667,
+          0.13333333333333333
+        ],
+        "fpr_ci95": [
+          0.028888888888888888,
+          0.10666666666666667
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "indent2": {
+        "tpr": 0.14888888888888888,
+        "fpr": 0.17555555555555555,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.09777777777777778,
+          0.20444444444444446
+        ],
+        "fpr_ci95": [
+          0.12222222222222222,
+          0.23333333333333334
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "sort_keys": {
+        "tpr": 0.11333333333333333,
+        "fpr": 0.06888888888888889,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.06888888888888889,
+          0.16444444444444445
+        ],
+        "fpr_ci95": [
+          0.03333333333333333,
+          0.10666666666666667
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      }
+    },
+    {
+      "constraint_level": "weak",
+      "method": "kgw",
+      "threshold": 0.8908708063747479,
+      "original": {
+        "tpr": 0.07111111111111111,
+        "fpr": 0.06444444444444444,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.03333333333333333,
+          0.11555555555555555
+        ],
+        "fpr_ci95": [
+          0.028888888888888888,
+          0.10666666666666667
+        ]
+      },
+      "semantic_correct": 352,
+      "records": 450,
+      "baseline_semantic_correct": 359,
+      "baseline_records": 450,
+      "compact": {
+        "tpr": 0.07111111111111111,
+        "fpr": 0.06444444444444444,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.03333333333333333,
+          0.11555555555555555
+        ],
+        "fpr_ci95": [
+          0.028888888888888888,
+          0.10666666666666667
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "indent2": {
+        "tpr": 0.15777777777777777,
+        "fpr": 0.17555555555555555,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.10444444444444445,
+          0.21333333333333335
+        ],
+        "fpr_ci95": [
+          0.12222222222222222,
+          0.23333333333333334
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "sort_keys": {
+        "tpr": 0.09111111111111111,
+        "fpr": 0.06888888888888889,
+        "positives": 450,
+        "negatives": 450,
+        "tpr_ci95": [
+          0.051111111111111114,
+          0.13555555555555557
+        ],
+        "fpr_ci95": [
+          0.03333333333333333,
+          0.10666666666666667
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      }
+    }
+  ],
+  "variants": [
+    "compact",
+    "indent2",
+    "sort_keys"
+  ]
+}

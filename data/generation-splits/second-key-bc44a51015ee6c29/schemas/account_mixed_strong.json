@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "account_id": {
+      "type": "string",
+      "pattern": "^ACC-[0-9]{4}$"
+    },
+    "balance_cents": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "overdue_days": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 365
+    },
+    "risk": {
+      "type": "string",
+      "enum": [
+        "low",
+        "elevated",
+        "high"
+      ]
+    },
+    "risk_text": {
+      "type": "string",
+      "enum": [
+        "low",
+        "elevated",
+        "high"
+      ]
+    }
+  },
+  "required": [
+    "account_id",
+    "balance_cents",
+    "open",
+    "overdue_days",
+    "risk",
+    "risk_text"
+  ],
+  "additionalProperties": false
+}

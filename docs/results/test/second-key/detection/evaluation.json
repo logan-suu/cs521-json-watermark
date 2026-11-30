@@ -1,0 +1,475 @@
+{
+  "evaluation_rows_sha256": "06342be9ad51f7077b7735c2cb3ce485908e0083ff1213db78c460550199003f",
+  "evaluation_splits": [
+    "test"
+  ],
+  "target_fpr": 0.05,
+  "correctness_source": [
+    "external"
+  ],
+  "parse_failed": {
+    "compact": {
+      "watermarked": 0,
+      "no_watermark": 0
+    },
+    "indent2": {
+      "watermarked": 0,
+      "no_watermark": 0
+    },
+    "sort_keys": {
+      "watermarked": 0,
+      "no_watermark": 0
+    }
+  },
+  "results": [
+    {
+      "constraint_level": "medium",
+      "method": "entropy_kgw",
+      "threshold": 1.7320508075688772,
+      "original": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ]
+      },
+      "semantic_correct": 23,
+      "records": 30,
+      "baseline_semantic_correct": 24,
+      "baseline_records": 30,
+      "compact": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "indent2": {
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "sort_keys": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      }
+    },
+    {
+      "constraint_level": "medium",
+      "method": "kgw",
+      "threshold": 1.7320508075688772,
+      "original": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ]
+      },
+      "semantic_correct": 24,
+      "records": 30,
+      "baseline_semantic_correct": 24,
+      "baseline_records": 30,
+      "compact": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "indent2": {
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "sort_keys": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      }
+    },
+    {
+      "constraint_level": "strong",
+      "method": "entropy_kgw",
+      "threshold": 1.889822365046136,
+      "original": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ]
+      },
+      "semantic_correct": 26,
+      "records": 30,
+      "baseline_semantic_correct": 26,
+      "baseline_records": 30,
+      "compact": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "indent2": {
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "sort_keys": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      }
+    },
+    {
+      "constraint_level": "strong",
+      "method": "kgw",
+      "threshold": 1.889822365046136,
+      "original": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ]
+      },
+      "semantic_correct": 26,
+      "records": 30,
+      "baseline_semantic_correct": 26,
+      "baseline_records": 30,
+      "compact": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "indent2": {
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "sort_keys": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      }
+    },
+    {
+      "constraint_level": "weak",
+      "method": "entropy_kgw",
+      "threshold": 1.7320508075688772,
+      "original": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ]
+      },
+      "semantic_correct": 24,
+      "records": 30,
+      "baseline_semantic_correct": 25,
+      "baseline_records": 30,
+      "compact": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "indent2": {
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "sort_keys": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      }
+    },
+    {
+      "constraint_level": "weak",
+      "method": "kgw",
+      "threshold": 1.7320508075688772,
+      "original": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ]
+      },
+      "semantic_correct": 25,
+      "records": 30,
+      "baseline_semantic_correct": 25,
+      "baseline_records": 30,
+      "compact": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "indent2": {
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.0
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      },
+      "sort_keys": {
+        "tpr": 0.03333333333333333,
+        "fpr": 0.03333333333333333,
+        "positives": 30,
+        "negatives": 30,
+        "tpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "fpr_ci95": [
+          0.0,
+          0.1
+        ],
+        "parse_failed": 0,
+        "parse_failed_watermarked": 0,
+        "parse_failed_no_watermark": 0
+      }
+    }
+  ],
+  "variants": [
+    "compact",
+    "indent2",
+    "sort_keys"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "incident_id": {
+      "type": "string",
+      "pattern": "^INC-[0-9]{4}$"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "major",
+        "minor"
+      ]
+    },
+    "severity_text": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "sev1",
+        "outage",
+        "emergency",
+        "major",
+        "sev2",
+        "degraded",
+        "significant",
+        "minor",
+        "sev3",
+        "cosmetic",
+        "trivial"
+      ]
+    },
+    "impact": {
+      "type": "string",
+      "enum": [
+        "individual",
+        "team",
+        "organization"
+      ]
+    },
+    "impact_text": {
+      "type": "string",
+      "enum": [
+        "individual",
+        "single_user",
+        "one_person",
+        "personal",
+        "team",
+        "department",
+        "group",
+        "team_level",
+        "organization",
+        "company_wide",
+        "org_wide",
+        "enterprise"
+      ]
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "email",
+        "phone",
+        "chat"
+      ]
+    }
+  },
+  "required": [
+    "incident_id",
+    "severity",
+    "severity_text",
+    "impact",
+    "impact_text",
+    "channel"
+  ],
+  "additionalProperties": false
+}

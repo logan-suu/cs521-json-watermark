@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ticket_id": {
+      "type": "string",
+      "pattern": "^TCK-[0-9]{4}$"
+    },
+    "triage": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "billing",
+            "technical",
+            "account"
+          ]
+        },
+        "category_text": {
+          "type": "string",
+          "enum": [
+            "billing",
+            "technical",
+            "account"
+          ]
+        }
+      },
+      "required": [
+        "category",
+        "category_text"
+      ],
+      "additionalProperties": false
+    },
+    "handling": {
+      "type": "object",
+      "properties": {
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "priority_text": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "priority",
+        "priority_text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "ticket_id",
+    "triage",
+    "handling"
+  ],
+  "additionalProperties": false
+}

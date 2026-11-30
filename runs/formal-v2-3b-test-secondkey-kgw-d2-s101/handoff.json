@@ -1,0 +1,32 @@
+{
+  "run_id": "formal-v2-3b-test-secondkey-kgw-d2-s101",
+  "status": "ready",
+  "config_id": "d06477e13889b27295144d7cf8ff9242ab08cda012cac1c6011d061caf74bb7c",
+  "sample_count": 90,
+  "purpose": "held-out test evaluation",
+  "human_acceptance": "pending_receiver_confirmation",
+  "generator_code_commit": "1a6c18d4d0c479fd1ac2ffe4b6cf7ccf751b3006",
+  "published_at": "2026-11-30T01:07:53.778626+00:00",
+  "sha256": {
+    "runs/formal-v2-3b-test-secondkey-kgw-d2-s101/manifest.json": "a921dc2f04b5f70151e957adb9a45c3f6b120ad26f73d3f0b6fcb6e11d923a2a",
+    "runs/formal-v2-3b-test-secondkey-kgw-d2-s101/results.jsonl": "8bb856ee2cca23de0935e4a2cb2c9a6ed0d7e40271bb5bf5d9ef454070ec0633",
+    "runs/formal-v2-3b-test-secondkey-kgw-d2-s101/summary.json": "d75e8f104bb0f16aa2a402255e935ca30055611b146180044a84968be26b7947",
+    "runs/formal-v2-3b-test-secondkey-kgw-d2-s101/environment-freeze.txt": "a6f31596d02917d41150c4b23b948675b14ef4bb16a8625f01b4a023c9d9b51d",
+    "data/generation-splits/second-key-bc44a51015ee6c29/samples.jsonl": "bc44a51015ee6c29d191dbb0207d6404875d80f07e1ea1ba4bd8f23fff9a44af",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/order_flat_strong.json": "ab59e40ff59a868e294db6b697f6694282055249dda26beb8959de1d26025d7d",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/order_flat_medium.json": "c365f99dfd604de921e937c99640e3e240cd6249a4791490b5598cd5894e786a",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/order_flat_weak.json": "d2be2b85e0f4c391783e5d0136490382d6549e3801fb196b9cecde5b5721e0e6",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/ticket_nested_strong.json": "f23555c9fe8fb12853a652efc54fc0bcd6b56497a3e0f79b734b9c06eba77801",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/ticket_nested_medium.json": "2efd667c0d3ea9a4ac3db5914e1bfa8f357813f4260aed58615986a3960d008d",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/ticket_nested_weak.json": "67cd4d61a2d0b1c4f575f31819504193477fd98fa5c3cdf752dea36d3bd3ff41",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/shipment_items_strong.json": "71c1261f2bab0fd75cb52dbc5161218a445e2271fe0851fa944b7ae5b4df8a77",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/shipment_items_medium.json": "b57e1aa3866b65569ce85f17b14112a37810af25391bba5f3568cd47549ab5bb",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/shipment_items_weak.json": "c9cf35141eead235e3651f9643369642b6a7795d2cb6454f9c677696a62c92b7",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/account_mixed_strong.json": "b7082661eb95554c96334e4644ca0c8f5f7c5522e6e19d71d7f903de4c342061",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/account_mixed_medium.json": "ce7498ecc01e80e5397220163dce3673025abfe4e7ff275af7c318556fee7588",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/account_mixed_weak.json": "bf480e68d3c59df0c1ffc9e581db668ac2490bf30cf5fb8a697e34bd1d873890",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/incident_multi_strong.json": "ba69cbb6a0fc4f81b0735b7adc99679f0181e1a7f4ada98b03e35ff761cabf4d",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/incident_multi_medium.json": "1c1d238b8c7dd648928a0ca38fbe2076d701f6930e17c35c5fbf2d55770e8c5e",
+    "data/generation-splits/second-key-bc44a51015ee6c29/schemas/incident_multi_weak.json": "a7dc85d14ee6b07168172469dc54fbacee8bd2d449ca60b461a15f70090594b6"
+  }
+}

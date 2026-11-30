@@ -1,0 +1,21 @@
+{
+  "planned": 90,
+  "recorded": 90,
+  "complete": true,
+  "status_counts": {
+    "ok": 90
+  },
+  "json_valid_count": 90,
+  "schema_valid_count": 90,
+  "reference_exact_match_count": 46,
+  "total_generated_tokens": 3950,
+  "generation_seconds": 152.641,
+  "families": {
+    "order_flat": 18,
+    "ticket_nested": 18,
+    "shipment_items": 18,
+    "account_mixed": 18,
+    "incident_multi": 18
+  },
+  "semantic_correct_count": 73
+}
