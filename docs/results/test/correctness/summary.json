@@ -1,0 +1,6316 @@
+{
+  "overall": {
+    "records": 6930,
+    "json_valid": 6930,
+    "schema_valid": 6930,
+    "reference_exact_match": 3412,
+    "semantic_correct": 5615,
+    "whole_record_accuracy": 0.8102453102453102,
+    "strict_semantic_correct": 5615,
+    "field_correct": 41526,
+    "field_total": 44352,
+    "field_accuracy": 0.9362824675324676,
+    "correct_with_noncanonical_alias": 2203,
+    "error_categories": {
+      "alias_wrong_class": 189,
+      "business_and_alias_inconsistent": 13,
+      "business_field_error": 58,
+      "correct": 5615,
+      "multiple_field_errors": 1055
+    },
+    "per_field_accuracy": {
+      "account_id": {
+        "correct": 1386,
+        "total": 1386,
+        "accuracy": 1.0
+      },
+      "balance_cents": {
+        "correct": 1386,
+        "total": 1386,
+        "accuracy": 1.0
+      },
+      "channel": {
+        "correct": 1386,
+        "total": 1386,
+        "accuracy": 1.0
+      },
+      "handling.priority": {
+        "correct": 1386,
+        "total": 1386,
+        "accuracy": 1.0
+      },
+      "handling.priority_text": {
+        "correct": 1382,
+        "total": 1386,
+        "accuracy": 0.9971139971139971
+      },
+      "impact": {
+        "correct": 1231,
+        "total": 1386,
+        "accuracy": 0.8881673881673882
+      },
+      "impact_text": {
+        "correct": 1220,
+        "total": 1386,
+        "accuracy": 0.8802308802308803
+      },
+      "incident_id": {
+        "correct": 1386,
+        "total": 1386,
+        "accuracy": 1.0
+      },
+      "items[*].condition": {
+        "correct": 3333,
+        "total": 3465,
+        "accuracy": 0.9619047619047619
+      },
+      "items[*].condition_text": {
+        "correct": 3333,
+        "total": 3465,
+        "accuracy": 0.9619047619047619
+      },
+      "items[*].count": {
+        "correct": 3333,
+        "total": 3465,
+        "accuracy": 0.9619047619047619
+      },
+      "items[*].sku": {
+        "correct": 3333,
+        "total": 3465,
+        "accuracy": 0.9619047619047619
+      },
+      "open": {
+        "correct": 1336,
+        "total": 1386,
+        "accuracy": 0.963924963924964
+      },
+      "order_id": {
+        "correct": 1386,
+        "total": 1386,
+        "accuracy": 1.0
+      },
+      "overdue_days": {
+        "correct": 1386,
+        "total": 1386,
+        "accuracy": 1.0
+      },
+      "quantity": {
+        "correct": 1386,
+        "total": 1386,
+        "accuracy": 1.0
+      },
+      "risk": {
+        "correct": 1015,
+        "total": 1386,
+        "accuracy": 0.7323232323232324
+      },
+      "risk_text": {
+        "correct": 1010,
+        "total": 1386,
+        "accuracy": 0.7287157287157288
+      },
+      "severity": {
+        "correct": 1218,
+        "total": 1386,
+        "accuracy": 0.8787878787878788
+      },
+      "severity_text": {
+        "correct": 1214,
+        "total": 1386,
+        "accuracy": 0.8759018759018758
+      },
+      "shipment_id": {
+        "correct": 1386,
+        "total": 1386,
+        "accuracy": 1.0
+      },
+      "status": {
+        "correct": 1140,
+        "total": 1386,
+        "accuracy": 0.8225108225108225
+      },
+      "status_text": {
+        "correct": 974,
+        "total": 1386,
+        "accuracy": 0.7027417027417028
+      },
+      "ticket_id": {
+        "correct": 1386,
+        "total": 1386,
+        "accuracy": 1.0
+      },
+      "triage.category": {
+        "correct": 1297,
+        "total": 1386,
+        "accuracy": 0.9357864357864358
+      },
+      "triage.category_text": {
+        "correct": 1297,
+        "total": 1386,
+        "accuracy": 0.9357864357864358
+      }
+    }
+  },
+  "by_method_level": [
+    {
+      "method": "entropy_kgw",
+      "constraint_level": "medium",
+      "records": 930,
+      "json_valid": 930,
+      "schema_valid": 930,
+      "reference_exact_match": 377,
+      "semantic_correct": 749,
+      "whole_record_accuracy": 0.8053763440860215,
+      "strict_semantic_correct": 749,
+      "field_correct": 5575,
+      "field_total": 5952,
+      "field_accuracy": 0.9366599462365591,
+      "correct_with_noncanonical_alias": 372,
+      "error_categories": {
+        "alias_wrong_class": 33,
+        "business_field_error": 13,
+        "correct": 749,
+        "multiple_field_errors": 135
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 166,
+          "total": 186,
+          "accuracy": 0.8924731182795699
+        },
+        "impact_text": {
+          "correct": 163,
+          "total": 186,
+          "accuracy": 0.8763440860215054
+        },
+        "incident_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].condition_text": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].count": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].sku": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "open": {
+          "correct": 174,
+          "total": 186,
+          "accuracy": 0.9354838709677419
+        },
+        "order_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 137,
+          "total": 186,
+          "accuracy": 0.7365591397849462
+        },
+        "risk_text": {
+          "correct": 137,
+          "total": 186,
+          "accuracy": 0.7365591397849462
+        },
+        "severity": {
+          "correct": 171,
+          "total": 186,
+          "accuracy": 0.9193548387096774
+        },
+        "severity_text": {
+          "correct": 171,
+          "total": 186,
+          "accuracy": 0.9193548387096774
+        },
+        "shipment_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 155,
+          "total": 186,
+          "accuracy": 0.8333333333333334
+        },
+        "status_text": {
+          "correct": 125,
+          "total": 186,
+          "accuracy": 0.6720430107526881
+        },
+        "ticket_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 171,
+          "total": 186,
+          "accuracy": 0.9193548387096774
+        },
+        "triage.category_text": {
+          "correct": 171,
+          "total": 186,
+          "accuracy": 0.9193548387096774
+        }
+      }
+    },
+    {
+      "method": "entropy_kgw",
+      "constraint_level": "strong",
+      "records": 930,
+      "json_valid": 930,
+      "schema_valid": 930,
+      "reference_exact_match": 791,
+      "semantic_correct": 791,
+      "whole_record_accuracy": 0.8505376344086022,
+      "strict_semantic_correct": 791,
+      "field_correct": 5626,
+      "field_total": 5952,
+      "field_accuracy": 0.9452284946236559,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "alias_wrong_class": 11,
+        "business_and_alias_inconsistent": 5,
+        "correct": 791,
+        "multiple_field_errors": 123
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 168,
+          "total": 186,
+          "accuracy": 0.9032258064516129
+        },
+        "impact_text": {
+          "correct": 168,
+          "total": 186,
+          "accuracy": 0.9032258064516129
+        },
+        "incident_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].condition_text": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].count": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].sku": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "open": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "order_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 139,
+          "total": 186,
+          "accuracy": 0.7473118279569892
+        },
+        "risk_text": {
+          "correct": 139,
+          "total": 186,
+          "accuracy": 0.7473118279569892
+        },
+        "severity": {
+          "correct": 167,
+          "total": 186,
+          "accuracy": 0.8978494623655914
+        },
+        "severity_text": {
+          "correct": 168,
+          "total": 186,
+          "accuracy": 0.9032258064516129
+        },
+        "shipment_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 157,
+          "total": 186,
+          "accuracy": 0.8440860215053764
+        },
+        "status_text": {
+          "correct": 146,
+          "total": 186,
+          "accuracy": 0.7849462365591398
+        },
+        "ticket_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 177,
+          "total": 186,
+          "accuracy": 0.9516129032258065
+        },
+        "triage.category_text": {
+          "correct": 177,
+          "total": 186,
+          "accuracy": 0.9516129032258065
+        }
+      }
+    },
+    {
+      "method": "entropy_kgw",
+      "constraint_level": "weak",
+      "records": 930,
+      "json_valid": 930,
+      "schema_valid": 930,
+      "reference_exact_match": 206,
+      "semantic_correct": 733,
+      "whole_record_accuracy": 0.7881720430107527,
+      "strict_semantic_correct": 733,
+      "field_correct": 5535,
+      "field_total": 5952,
+      "field_accuracy": 0.9299395161290323,
+      "correct_with_noncanonical_alias": 527,
+      "error_categories": {
+        "alias_wrong_class": 31,
+        "business_field_error": 8,
+        "correct": 733,
+        "multiple_field_errors": 158
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 184,
+          "total": 186,
+          "accuracy": 0.989247311827957
+        },
+        "impact": {
+          "correct": 166,
+          "total": 186,
+          "accuracy": 0.8924731182795699
+        },
+        "impact_text": {
+          "correct": 166,
+          "total": 186,
+          "accuracy": 0.8924731182795699
+        },
+        "incident_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].condition_text": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].count": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].sku": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "open": {
+          "correct": 178,
+          "total": 186,
+          "accuracy": 0.956989247311828
+        },
+        "order_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 133,
+          "total": 186,
+          "accuracy": 0.7150537634408602
+        },
+        "risk_text": {
+          "correct": 131,
+          "total": 186,
+          "accuracy": 0.7043010752688172
+        },
+        "severity": {
+          "correct": 163,
+          "total": 186,
+          "accuracy": 0.8763440860215054
+        },
+        "severity_text": {
+          "correct": 163,
+          "total": 186,
+          "accuracy": 0.8763440860215054
+        },
+        "shipment_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 143,
+          "total": 186,
+          "accuracy": 0.7688172043010753
+        },
+        "status_text": {
+          "correct": 116,
+          "total": 186,
+          "accuracy": 0.6236559139784946
+        },
+        "ticket_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 172,
+          "total": 186,
+          "accuracy": 0.9247311827956989
+        },
+        "triage.category_text": {
+          "correct": 172,
+          "total": 186,
+          "accuracy": 0.9247311827956989
+        }
+      }
+    },
+    {
+      "method": "kgw",
+      "constraint_level": "medium",
+      "records": 930,
+      "json_valid": 930,
+      "schema_valid": 930,
+      "reference_exact_match": 365,
+      "semantic_correct": 746,
+      "whole_record_accuracy": 0.8021505376344086,
+      "strict_semantic_correct": 746,
+      "field_correct": 5572,
+      "field_total": 5952,
+      "field_accuracy": 0.9361559139784946,
+      "correct_with_noncanonical_alias": 381,
+      "error_categories": {
+        "alias_wrong_class": 32,
+        "business_field_error": 14,
+        "correct": 746,
+        "multiple_field_errors": 138
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 167,
+          "total": 186,
+          "accuracy": 0.8978494623655914
+        },
+        "impact_text": {
+          "correct": 165,
+          "total": 186,
+          "accuracy": 0.8870967741935484
+        },
+        "incident_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].condition_text": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].count": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].sku": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "open": {
+          "correct": 174,
+          "total": 186,
+          "accuracy": 0.9354838709677419
+        },
+        "order_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 137,
+          "total": 186,
+          "accuracy": 0.7365591397849462
+        },
+        "risk_text": {
+          "correct": 137,
+          "total": 186,
+          "accuracy": 0.7365591397849462
+        },
+        "severity": {
+          "correct": 169,
+          "total": 186,
+          "accuracy": 0.9086021505376344
+        },
+        "severity_text": {
+          "correct": 169,
+          "total": 186,
+          "accuracy": 0.9086021505376344
+        },
+        "shipment_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 155,
+          "total": 186,
+          "accuracy": 0.8333333333333334
+        },
+        "status_text": {
+          "correct": 125,
+          "total": 186,
+          "accuracy": 0.6720430107526881
+        },
+        "ticket_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 170,
+          "total": 186,
+          "accuracy": 0.9139784946236559
+        },
+        "triage.category_text": {
+          "correct": 170,
+          "total": 186,
+          "accuracy": 0.9139784946236559
+        }
+      }
+    },
+    {
+      "method": "kgw",
+      "constraint_level": "strong",
+      "records": 930,
+      "json_valid": 930,
+      "schema_valid": 930,
+      "reference_exact_match": 781,
+      "semantic_correct": 781,
+      "whole_record_accuracy": 0.8397849462365592,
+      "strict_semantic_correct": 781,
+      "field_correct": 5610,
+      "field_total": 5952,
+      "field_accuracy": 0.9425403225806451,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "alias_wrong_class": 19,
+        "business_and_alias_inconsistent": 7,
+        "correct": 781,
+        "multiple_field_errors": 123
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 171,
+          "total": 186,
+          "accuracy": 0.9193548387096774
+        },
+        "impact_text": {
+          "correct": 167,
+          "total": 186,
+          "accuracy": 0.8978494623655914
+        },
+        "incident_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].condition_text": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].count": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].sku": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "open": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "order_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 139,
+          "total": 186,
+          "accuracy": 0.7473118279569892
+        },
+        "risk_text": {
+          "correct": 139,
+          "total": 186,
+          "accuracy": 0.7473118279569892
+        },
+        "severity": {
+          "correct": 166,
+          "total": 186,
+          "accuracy": 0.8924731182795699
+        },
+        "severity_text": {
+          "correct": 160,
+          "total": 186,
+          "accuracy": 0.8602150537634409
+        },
+        "shipment_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 156,
+          "total": 186,
+          "accuracy": 0.8387096774193549
+        },
+        "status_text": {
+          "correct": 144,
+          "total": 186,
+          "accuracy": 0.7741935483870968
+        },
+        "ticket_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 174,
+          "total": 186,
+          "accuracy": 0.9354838709677419
+        },
+        "triage.category_text": {
+          "correct": 174,
+          "total": 186,
+          "accuracy": 0.9354838709677419
+        }
+      }
+    },
+    {
+      "method": "kgw",
+      "constraint_level": "weak",
+      "records": 930,
+      "json_valid": 930,
+      "schema_valid": 930,
+      "reference_exact_match": 204,
+      "semantic_correct": 715,
+      "whole_record_accuracy": 0.7688172043010753,
+      "strict_semantic_correct": 715,
+      "field_correct": 5507,
+      "field_total": 5952,
+      "field_accuracy": 0.9252352150537635,
+      "correct_with_noncanonical_alias": 511,
+      "error_categories": {
+        "alias_wrong_class": 31,
+        "business_field_error": 13,
+        "correct": 715,
+        "multiple_field_errors": 171
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 184,
+          "total": 186,
+          "accuracy": 0.989247311827957
+        },
+        "impact": {
+          "correct": 158,
+          "total": 186,
+          "accuracy": 0.8494623655913979
+        },
+        "impact_text": {
+          "correct": 158,
+          "total": 186,
+          "accuracy": 0.8494623655913979
+        },
+        "incident_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].condition_text": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].count": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].sku": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "open": {
+          "correct": 178,
+          "total": 186,
+          "accuracy": 0.956989247311828
+        },
+        "order_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 133,
+          "total": 186,
+          "accuracy": 0.7150537634408602
+        },
+        "risk_text": {
+          "correct": 131,
+          "total": 186,
+          "accuracy": 0.7043010752688172
+        },
+        "severity": {
+          "correct": 157,
+          "total": 186,
+          "accuracy": 0.8440860215053764
+        },
+        "severity_text": {
+          "correct": 157,
+          "total": 186,
+          "accuracy": 0.8440860215053764
+        },
+        "shipment_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 143,
+          "total": 186,
+          "accuracy": 0.7688172043010753
+        },
+        "status_text": {
+          "correct": 116,
+          "total": 186,
+          "accuracy": 0.6236559139784946
+        },
+        "ticket_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 172,
+          "total": 186,
+          "accuracy": 0.9247311827956989
+        },
+        "triage.category_text": {
+          "correct": 172,
+          "total": 186,
+          "accuracy": 0.9247311827956989
+        }
+      }
+    },
+    {
+      "method": "no_watermark",
+      "constraint_level": "medium",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 178,
+      "semantic_correct": 356,
+      "whole_record_accuracy": 0.7911111111111111,
+      "strict_semantic_correct": 356,
+      "field_correct": 2684,
+      "field_total": 2880,
+      "field_accuracy": 0.9319444444444445,
+      "correct_with_noncanonical_alias": 178,
+      "error_categories": {
+        "alias_wrong_class": 18,
+        "business_field_error": 6,
+        "correct": 356,
+        "multiple_field_errors": 70
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 76,
+          "total": 90,
+          "accuracy": 0.8444444444444444
+        },
+        "impact_text": {
+          "correct": 74,
+          "total": 90,
+          "accuracy": 0.8222222222222222
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 84,
+          "total": 90,
+          "accuracy": 0.9333333333333333
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 66,
+          "total": 90,
+          "accuracy": 0.7333333333333333
+        },
+        "risk_text": {
+          "correct": 66,
+          "total": 90,
+          "accuracy": 0.7333333333333333
+        },
+        "severity": {
+          "correct": 76,
+          "total": 90,
+          "accuracy": 0.8444444444444444
+        },
+        "severity_text": {
+          "correct": 76,
+          "total": 90,
+          "accuracy": 0.8444444444444444
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 78,
+          "total": 90,
+          "accuracy": 0.8666666666666667
+        },
+        "status_text": {
+          "correct": 62,
+          "total": 90,
+          "accuracy": 0.6888888888888889
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 86,
+          "total": 90,
+          "accuracy": 0.9555555555555556
+        },
+        "triage.category_text": {
+          "correct": 86,
+          "total": 90,
+          "accuracy": 0.9555555555555556
+        }
+      }
+    },
+    {
+      "method": "no_watermark",
+      "constraint_level": "strong",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 385,
+      "semantic_correct": 385,
+      "whole_record_accuracy": 0.8555555555555555,
+      "strict_semantic_correct": 385,
+      "field_correct": 2721,
+      "field_total": 2880,
+      "field_accuracy": 0.9447916666666667,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "business_and_alias_inconsistent": 1,
+        "correct": 385,
+        "multiple_field_errors": 64
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 79,
+          "total": 90,
+          "accuracy": 0.8777777777777778
+        },
+        "impact_text": {
+          "correct": 79,
+          "total": 90,
+          "accuracy": 0.8777777777777778
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 67,
+          "total": 90,
+          "accuracy": 0.7444444444444445
+        },
+        "risk_text": {
+          "correct": 67,
+          "total": 90,
+          "accuracy": 0.7444444444444445
+        },
+        "severity": {
+          "correct": 74,
+          "total": 90,
+          "accuracy": 0.8222222222222222
+        },
+        "severity_text": {
+          "correct": 75,
+          "total": 90,
+          "accuracy": 0.8333333333333334
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        },
+        "status_text": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        },
+        "triage.category_text": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        }
+      }
+    },
+    {
+      "method": "no_watermark",
+      "constraint_level": "weak",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 125,
+      "semantic_correct": 359,
+      "whole_record_accuracy": 0.7977777777777778,
+      "strict_semantic_correct": 359,
+      "field_correct": 2696,
+      "field_total": 2880,
+      "field_accuracy": 0.9361111111111111,
+      "correct_with_noncanonical_alias": 234,
+      "error_categories": {
+        "alias_wrong_class": 14,
+        "business_field_error": 4,
+        "correct": 359,
+        "multiple_field_errors": 73
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        },
+        "impact_text": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 219,
+          "total": 225,
+          "accuracy": 0.9733333333333334
+        },
+        "items[*].condition_text": {
+          "correct": 219,
+          "total": 225,
+          "accuracy": 0.9733333333333334
+        },
+        "items[*].count": {
+          "correct": 219,
+          "total": 225,
+          "accuracy": 0.9733333333333334
+        },
+        "items[*].sku": {
+          "correct": 219,
+          "total": 225,
+          "accuracy": 0.9733333333333334
+        },
+        "open": {
+          "correct": 86,
+          "total": 90,
+          "accuracy": 0.9555555555555556
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 64,
+          "total": 90,
+          "accuracy": 0.7111111111111111
+        },
+        "risk_text": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "severity": {
+          "correct": 75,
+          "total": 90,
+          "accuracy": 0.8333333333333334
+        },
+        "severity_text": {
+          "correct": 75,
+          "total": 90,
+          "accuracy": 0.8333333333333334
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 73,
+          "total": 90,
+          "accuracy": 0.8111111111111111
+        },
+        "status_text": {
+          "correct": 60,
+          "total": 90,
+          "accuracy": 0.6666666666666666
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 87,
+          "total": 90,
+          "accuracy": 0.9666666666666667
+        },
+        "triage.category_text": {
+          "correct": 87,
+          "total": 90,
+          "accuracy": 0.9666666666666667
+        }
+      }
+    }
+  ],
+  "by_family_method_level": [
+    {
+      "schema_family": "account_mixed",
+      "method": "entropy_kgw",
+      "constraint_level": "medium",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 48,
+      "semantic_correct": 125,
+      "whole_record_accuracy": 0.6720430107526881,
+      "strict_semantic_correct": 125,
+      "field_correct": 1006,
+      "field_total": 1116,
+      "field_accuracy": 0.9014336917562724,
+      "correct_with_noncanonical_alias": 77,
+      "error_categories": {
+        "business_field_error": 12,
+        "correct": 125,
+        "multiple_field_errors": 49
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "open": {
+          "correct": 174,
+          "total": 186,
+          "accuracy": 0.9354838709677419
+        },
+        "overdue_days": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 137,
+          "total": 186,
+          "accuracy": 0.7365591397849462
+        },
+        "risk_text": {
+          "correct": 137,
+          "total": 186,
+          "accuracy": 0.7365591397849462
+        }
+      }
+    },
+    {
+      "schema_family": "account_mixed",
+      "method": "entropy_kgw",
+      "constraint_level": "strong",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 139,
+      "semantic_correct": 139,
+      "whole_record_accuracy": 0.7473118279569892,
+      "strict_semantic_correct": 139,
+      "field_correct": 1022,
+      "field_total": 1116,
+      "field_accuracy": 0.9157706093189965,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "correct": 139,
+        "multiple_field_errors": 47
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "open": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 139,
+          "total": 186,
+          "accuracy": 0.7473118279569892
+        },
+        "risk_text": {
+          "correct": 139,
+          "total": 186,
+          "accuracy": 0.7473118279569892
+        }
+      }
+    },
+    {
+      "schema_family": "account_mixed",
+      "method": "entropy_kgw",
+      "constraint_level": "weak",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 0,
+      "semantic_correct": 123,
+      "whole_record_accuracy": 0.6612903225806451,
+      "strict_semantic_correct": 123,
+      "field_correct": 1000,
+      "field_total": 1116,
+      "field_accuracy": 0.8960573476702509,
+      "correct_with_noncanonical_alias": 123,
+      "error_categories": {
+        "alias_wrong_class": 2,
+        "business_field_error": 8,
+        "correct": 123,
+        "multiple_field_errors": 53
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "open": {
+          "correct": 178,
+          "total": 186,
+          "accuracy": 0.956989247311828
+        },
+        "overdue_days": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 133,
+          "total": 186,
+          "accuracy": 0.7150537634408602
+        },
+        "risk_text": {
+          "correct": 131,
+          "total": 186,
+          "accuracy": 0.7043010752688172
+        }
+      }
+    },
+    {
+      "schema_family": "account_mixed",
+      "method": "kgw",
+      "constraint_level": "medium",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 46,
+      "semantic_correct": 125,
+      "whole_record_accuracy": 0.6720430107526881,
+      "strict_semantic_correct": 125,
+      "field_correct": 1006,
+      "field_total": 1116,
+      "field_accuracy": 0.9014336917562724,
+      "correct_with_noncanonical_alias": 79,
+      "error_categories": {
+        "business_field_error": 12,
+        "correct": 125,
+        "multiple_field_errors": 49
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "open": {
+          "correct": 174,
+          "total": 186,
+          "accuracy": 0.9354838709677419
+        },
+        "overdue_days": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 137,
+          "total": 186,
+          "accuracy": 0.7365591397849462
+        },
+        "risk_text": {
+          "correct": 137,
+          "total": 186,
+          "accuracy": 0.7365591397849462
+        }
+      }
+    },
+    {
+      "schema_family": "account_mixed",
+      "method": "kgw",
+      "constraint_level": "strong",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 139,
+      "semantic_correct": 139,
+      "whole_record_accuracy": 0.7473118279569892,
+      "strict_semantic_correct": 139,
+      "field_correct": 1022,
+      "field_total": 1116,
+      "field_accuracy": 0.9157706093189965,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "correct": 139,
+        "multiple_field_errors": 47
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "open": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 139,
+          "total": 186,
+          "accuracy": 0.7473118279569892
+        },
+        "risk_text": {
+          "correct": 139,
+          "total": 186,
+          "accuracy": 0.7473118279569892
+        }
+      }
+    },
+    {
+      "schema_family": "account_mixed",
+      "method": "kgw",
+      "constraint_level": "weak",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 0,
+      "semantic_correct": 123,
+      "whole_record_accuracy": 0.6612903225806451,
+      "strict_semantic_correct": 123,
+      "field_correct": 1000,
+      "field_total": 1116,
+      "field_accuracy": 0.8960573476702509,
+      "correct_with_noncanonical_alias": 123,
+      "error_categories": {
+        "alias_wrong_class": 2,
+        "business_field_error": 8,
+        "correct": 123,
+        "multiple_field_errors": 53
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "open": {
+          "correct": 178,
+          "total": 186,
+          "accuracy": 0.956989247311828
+        },
+        "overdue_days": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 133,
+          "total": 186,
+          "accuracy": 0.7150537634408602
+        },
+        "risk_text": {
+          "correct": 131,
+          "total": 186,
+          "accuracy": 0.7043010752688172
+        }
+      }
+    },
+    {
+      "schema_family": "account_mixed",
+      "method": "no_watermark",
+      "constraint_level": "medium",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 27,
+      "semantic_correct": 60,
+      "whole_record_accuracy": 0.6666666666666666,
+      "strict_semantic_correct": 60,
+      "field_correct": 486,
+      "field_total": 540,
+      "field_accuracy": 0.9,
+      "correct_with_noncanonical_alias": 33,
+      "error_categories": {
+        "business_field_error": 6,
+        "correct": 60,
+        "multiple_field_errors": 24
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "open": {
+          "correct": 84,
+          "total": 90,
+          "accuracy": 0.9333333333333333
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 66,
+          "total": 90,
+          "accuracy": 0.7333333333333333
+        },
+        "risk_text": {
+          "correct": 66,
+          "total": 90,
+          "accuracy": 0.7333333333333333
+        }
+      }
+    },
+    {
+      "schema_family": "account_mixed",
+      "method": "no_watermark",
+      "constraint_level": "strong",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 67,
+      "semantic_correct": 67,
+      "whole_record_accuracy": 0.7444444444444445,
+      "strict_semantic_correct": 67,
+      "field_correct": 494,
+      "field_total": 540,
+      "field_accuracy": 0.9148148148148149,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "correct": 67,
+        "multiple_field_errors": 23
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "open": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 67,
+          "total": 90,
+          "accuracy": 0.7444444444444445
+        },
+        "risk_text": {
+          "correct": 67,
+          "total": 90,
+          "accuracy": 0.7444444444444445
+        }
+      }
+    },
+    {
+      "schema_family": "account_mixed",
+      "method": "no_watermark",
+      "constraint_level": "weak",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 0,
+      "semantic_correct": 59,
+      "whole_record_accuracy": 0.6555555555555556,
+      "strict_semantic_correct": 59,
+      "field_correct": 483,
+      "field_total": 540,
+      "field_accuracy": 0.8944444444444445,
+      "correct_with_noncanonical_alias": 59,
+      "error_categories": {
+        "alias_wrong_class": 1,
+        "business_field_error": 4,
+        "correct": 59,
+        "multiple_field_errors": 26
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "open": {
+          "correct": 86,
+          "total": 90,
+          "accuracy": 0.9555555555555556
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 64,
+          "total": 90,
+          "accuracy": 0.7111111111111111
+        },
+        "risk_text": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        }
+      }
+    },
+    {
+      "schema_family": "incident_multi",
+      "method": "entropy_kgw",
+      "constraint_level": "medium",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 80,
+      "semantic_correct": 149,
+      "whole_record_accuracy": 0.8010752688172043,
+      "strict_semantic_correct": 149,
+      "field_correct": 1043,
+      "field_total": 1116,
+      "field_accuracy": 0.9345878136200717,
+      "correct_with_noncanonical_alias": 69,
+      "error_categories": {
+        "alias_wrong_class": 3,
+        "correct": 149,
+        "multiple_field_errors": 34
+      },
+      "per_field_accuracy": {
+        "channel": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 166,
+          "total": 186,
+          "accuracy": 0.8924731182795699
+        },
+        "impact_text": {
+          "correct": 163,
+          "total": 186,
+          "accuracy": 0.8763440860215054
+        },
+        "incident_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "severity": {
+          "correct": 171,
+          "total": 186,
+          "accuracy": 0.9193548387096774
+        },
+        "severity_text": {
+          "correct": 171,
+          "total": 186,
+          "accuracy": 0.9193548387096774
+        }
+      }
+    },
+    {
+      "schema_family": "incident_multi",
+      "method": "entropy_kgw",
+      "constraint_level": "strong",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 149,
+      "semantic_correct": 149,
+      "whole_record_accuracy": 0.8010752688172043,
+      "strict_semantic_correct": 149,
+      "field_correct": 1043,
+      "field_total": 1116,
+      "field_accuracy": 0.9345878136200717,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "business_and_alias_inconsistent": 5,
+        "correct": 149,
+        "multiple_field_errors": 32
+      },
+      "per_field_accuracy": {
+        "channel": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 168,
+          "total": 186,
+          "accuracy": 0.9032258064516129
+        },
+        "impact_text": {
+          "correct": 168,
+          "total": 186,
+          "accuracy": 0.9032258064516129
+        },
+        "incident_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "severity": {
+          "correct": 167,
+          "total": 186,
+          "accuracy": 0.8978494623655914
+        },
+        "severity_text": {
+          "correct": 168,
+          "total": 186,
+          "accuracy": 0.9032258064516129
+        }
+      }
+    },
+    {
+      "schema_family": "incident_multi",
+      "method": "entropy_kgw",
+      "constraint_level": "weak",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 47,
+      "semantic_correct": 144,
+      "whole_record_accuracy": 0.7741935483870968,
+      "strict_semantic_correct": 144,
+      "field_correct": 1030,
+      "field_total": 1116,
+      "field_accuracy": 0.9229390681003584,
+      "correct_with_noncanonical_alias": 97,
+      "error_categories": {
+        "correct": 144,
+        "multiple_field_errors": 42
+      },
+      "per_field_accuracy": {
+        "channel": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 166,
+          "total": 186,
+          "accuracy": 0.8924731182795699
+        },
+        "impact_text": {
+          "correct": 166,
+          "total": 186,
+          "accuracy": 0.8924731182795699
+        },
+        "incident_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "severity": {
+          "correct": 163,
+          "total": 186,
+          "accuracy": 0.8763440860215054
+        },
+        "severity_text": {
+          "correct": 163,
+          "total": 186,
+          "accuracy": 0.8763440860215054
+        }
+      }
+    },
+    {
+      "schema_family": "incident_multi",
+      "method": "kgw",
+      "constraint_level": "medium",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 78,
+      "semantic_correct": 148,
+      "whole_record_accuracy": 0.7956989247311828,
+      "strict_semantic_correct": 148,
+      "field_correct": 1042,
+      "field_total": 1116,
+      "field_accuracy": 0.9336917562724014,
+      "correct_with_noncanonical_alias": 70,
+      "error_categories": {
+        "alias_wrong_class": 2,
+        "correct": 148,
+        "multiple_field_errors": 36
+      },
+      "per_field_accuracy": {
+        "channel": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 167,
+          "total": 186,
+          "accuracy": 0.8978494623655914
+        },
+        "impact_text": {
+          "correct": 165,
+          "total": 186,
+          "accuracy": 0.8870967741935484
+        },
+        "incident_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "severity": {
+          "correct": 169,
+          "total": 186,
+          "accuracy": 0.9086021505376344
+        },
+        "severity_text": {
+          "correct": 169,
+          "total": 186,
+          "accuracy": 0.9086021505376344
+        }
+      }
+    },
+    {
+      "schema_family": "incident_multi",
+      "method": "kgw",
+      "constraint_level": "strong",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 144,
+      "semantic_correct": 144,
+      "whole_record_accuracy": 0.7741935483870968,
+      "strict_semantic_correct": 144,
+      "field_correct": 1036,
+      "field_total": 1116,
+      "field_accuracy": 0.9283154121863799,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "alias_wrong_class": 7,
+        "business_and_alias_inconsistent": 7,
+        "correct": 144,
+        "multiple_field_errors": 28
+      },
+      "per_field_accuracy": {
+        "channel": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 171,
+          "total": 186,
+          "accuracy": 0.9193548387096774
+        },
+        "impact_text": {
+          "correct": 167,
+          "total": 186,
+          "accuracy": 0.8978494623655914
+        },
+        "incident_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "severity": {
+          "correct": 166,
+          "total": 186,
+          "accuracy": 0.8924731182795699
+        },
+        "severity_text": {
+          "correct": 160,
+          "total": 186,
+          "accuracy": 0.8602150537634409
+        }
+      }
+    },
+    {
+      "schema_family": "incident_multi",
+      "method": "kgw",
+      "constraint_level": "weak",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 47,
+      "semantic_correct": 131,
+      "whole_record_accuracy": 0.7043010752688172,
+      "strict_semantic_correct": 131,
+      "field_correct": 1002,
+      "field_total": 1116,
+      "field_accuracy": 0.8978494623655914,
+      "correct_with_noncanonical_alias": 84,
+      "error_categories": {
+        "correct": 131,
+        "multiple_field_errors": 55
+      },
+      "per_field_accuracy": {
+        "channel": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 158,
+          "total": 186,
+          "accuracy": 0.8494623655913979
+        },
+        "impact_text": {
+          "correct": 158,
+          "total": 186,
+          "accuracy": 0.8494623655913979
+        },
+        "incident_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "severity": {
+          "correct": 157,
+          "total": 186,
+          "accuracy": 0.8440860215053764
+        },
+        "severity_text": {
+          "correct": 157,
+          "total": 186,
+          "accuracy": 0.8440860215053764
+        }
+      }
+    },
+    {
+      "schema_family": "incident_multi",
+      "method": "no_watermark",
+      "constraint_level": "medium",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 25,
+      "semantic_correct": 61,
+      "whole_record_accuracy": 0.6777777777777778,
+      "strict_semantic_correct": 61,
+      "field_correct": 482,
+      "field_total": 540,
+      "field_accuracy": 0.8925925925925926,
+      "correct_with_noncanonical_alias": 36,
+      "error_categories": {
+        "alias_wrong_class": 2,
+        "correct": 61,
+        "multiple_field_errors": 27
+      },
+      "per_field_accuracy": {
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 76,
+          "total": 90,
+          "accuracy": 0.8444444444444444
+        },
+        "impact_text": {
+          "correct": 74,
+          "total": 90,
+          "accuracy": 0.8222222222222222
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "severity": {
+          "correct": 76,
+          "total": 90,
+          "accuracy": 0.8444444444444444
+        },
+        "severity_text": {
+          "correct": 76,
+          "total": 90,
+          "accuracy": 0.8444444444444444
+        }
+      }
+    },
+    {
+      "schema_family": "incident_multi",
+      "method": "no_watermark",
+      "constraint_level": "strong",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 63,
+      "semantic_correct": 63,
+      "whole_record_accuracy": 0.7,
+      "strict_semantic_correct": 63,
+      "field_correct": 487,
+      "field_total": 540,
+      "field_accuracy": 0.9018518518518519,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "business_and_alias_inconsistent": 1,
+        "correct": 63,
+        "multiple_field_errors": 26
+      },
+      "per_field_accuracy": {
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 79,
+          "total": 90,
+          "accuracy": 0.8777777777777778
+        },
+        "impact_text": {
+          "correct": 79,
+          "total": 90,
+          "accuracy": 0.8777777777777778
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "severity": {
+          "correct": 74,
+          "total": 90,
+          "accuracy": 0.8222222222222222
+        },
+        "severity_text": {
+          "correct": 75,
+          "total": 90,
+          "accuracy": 0.8333333333333334
+        }
+      }
+    },
+    {
+      "schema_family": "incident_multi",
+      "method": "no_watermark",
+      "constraint_level": "weak",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 23,
+      "semantic_correct": 65,
+      "whole_record_accuracy": 0.7222222222222222,
+      "strict_semantic_correct": 65,
+      "field_correct": 490,
+      "field_total": 540,
+      "field_accuracy": 0.9074074074074074,
+      "correct_with_noncanonical_alias": 42,
+      "error_categories": {
+        "correct": 65,
+        "multiple_field_errors": 25
+      },
+      "per_field_accuracy": {
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        },
+        "impact_text": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "severity": {
+          "correct": 75,
+          "total": 90,
+          "accuracy": 0.8333333333333334
+        },
+        "severity_text": {
+          "correct": 75,
+          "total": 90,
+          "accuracy": 0.8333333333333334
+        }
+      }
+    },
+    {
+      "schema_family": "order_flat",
+      "method": "entropy_kgw",
+      "constraint_level": "medium",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 81,
+      "semantic_correct": 125,
+      "whole_record_accuracy": 0.6720430107526881,
+      "strict_semantic_correct": 125,
+      "field_correct": 652,
+      "field_total": 744,
+      "field_accuracy": 0.8763440860215054,
+      "correct_with_noncanonical_alias": 44,
+      "error_categories": {
+        "alias_wrong_class": 30,
+        "correct": 125,
+        "multiple_field_errors": 31
+      },
+      "per_field_accuracy": {
+        "order_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 155,
+          "total": 186,
+          "accuracy": 0.8333333333333334
+        },
+        "status_text": {
+          "correct": 125,
+          "total": 186,
+          "accuracy": 0.6720430107526881
+        }
+      }
+    },
+    {
+      "schema_family": "order_flat",
+      "method": "entropy_kgw",
+      "constraint_level": "strong",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 146,
+      "semantic_correct": 146,
+      "whole_record_accuracy": 0.7849462365591398,
+      "strict_semantic_correct": 146,
+      "field_correct": 675,
+      "field_total": 744,
+      "field_accuracy": 0.907258064516129,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "alias_wrong_class": 11,
+        "correct": 146,
+        "multiple_field_errors": 29
+      },
+      "per_field_accuracy": {
+        "order_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 157,
+          "total": 186,
+          "accuracy": 0.8440860215053764
+        },
+        "status_text": {
+          "correct": 146,
+          "total": 186,
+          "accuracy": 0.7849462365591398
+        }
+      }
+    },
+    {
+      "schema_family": "order_flat",
+      "method": "entropy_kgw",
+      "constraint_level": "weak",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 39,
+      "semantic_correct": 116,
+      "whole_record_accuracy": 0.6236559139784946,
+      "strict_semantic_correct": 116,
+      "field_correct": 631,
+      "field_total": 744,
+      "field_accuracy": 0.8481182795698925,
+      "correct_with_noncanonical_alias": 77,
+      "error_categories": {
+        "alias_wrong_class": 27,
+        "correct": 116,
+        "multiple_field_errors": 43
+      },
+      "per_field_accuracy": {
+        "order_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 143,
+          "total": 186,
+          "accuracy": 0.7688172043010753
+        },
+        "status_text": {
+          "correct": 116,
+          "total": 186,
+          "accuracy": 0.6236559139784946
+        }
+      }
+    },
+    {
+      "schema_family": "order_flat",
+      "method": "kgw",
+      "constraint_level": "medium",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 81,
+      "semantic_correct": 125,
+      "whole_record_accuracy": 0.6720430107526881,
+      "strict_semantic_correct": 125,
+      "field_correct": 652,
+      "field_total": 744,
+      "field_accuracy": 0.8763440860215054,
+      "correct_with_noncanonical_alias": 44,
+      "error_categories": {
+        "alias_wrong_class": 30,
+        "correct": 125,
+        "multiple_field_errors": 31
+      },
+      "per_field_accuracy": {
+        "order_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 155,
+          "total": 186,
+          "accuracy": 0.8333333333333334
+        },
+        "status_text": {
+          "correct": 125,
+          "total": 186,
+          "accuracy": 0.6720430107526881
+        }
+      }
+    },
+    {
+      "schema_family": "order_flat",
+      "method": "kgw",
+      "constraint_level": "strong",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 144,
+      "semantic_correct": 144,
+      "whole_record_accuracy": 0.7741935483870968,
+      "strict_semantic_correct": 144,
+      "field_correct": 672,
+      "field_total": 744,
+      "field_accuracy": 0.9032258064516129,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "alias_wrong_class": 12,
+        "correct": 144,
+        "multiple_field_errors": 30
+      },
+      "per_field_accuracy": {
+        "order_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 156,
+          "total": 186,
+          "accuracy": 0.8387096774193549
+        },
+        "status_text": {
+          "correct": 144,
+          "total": 186,
+          "accuracy": 0.7741935483870968
+        }
+      }
+    },
+    {
+      "schema_family": "order_flat",
+      "method": "kgw",
+      "constraint_level": "weak",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 39,
+      "semantic_correct": 116,
+      "whole_record_accuracy": 0.6236559139784946,
+      "strict_semantic_correct": 116,
+      "field_correct": 631,
+      "field_total": 744,
+      "field_accuracy": 0.8481182795698925,
+      "correct_with_noncanonical_alias": 77,
+      "error_categories": {
+        "alias_wrong_class": 27,
+        "correct": 116,
+        "multiple_field_errors": 43
+      },
+      "per_field_accuracy": {
+        "order_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 143,
+          "total": 186,
+          "accuracy": 0.7688172043010753
+        },
+        "status_text": {
+          "correct": 116,
+          "total": 186,
+          "accuracy": 0.6236559139784946
+        }
+      }
+    },
+    {
+      "schema_family": "order_flat",
+      "method": "no_watermark",
+      "constraint_level": "medium",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 36,
+      "semantic_correct": 62,
+      "whole_record_accuracy": 0.6888888888888889,
+      "strict_semantic_correct": 62,
+      "field_correct": 320,
+      "field_total": 360,
+      "field_accuracy": 0.8888888888888888,
+      "correct_with_noncanonical_alias": 26,
+      "error_categories": {
+        "alias_wrong_class": 16,
+        "correct": 62,
+        "multiple_field_errors": 12
+      },
+      "per_field_accuracy": {
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 78,
+          "total": 90,
+          "accuracy": 0.8666666666666667
+        },
+        "status_text": {
+          "correct": 62,
+          "total": 90,
+          "accuracy": 0.6888888888888889
+        }
+      }
+    },
+    {
+      "schema_family": "order_flat",
+      "method": "no_watermark",
+      "constraint_level": "strong",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 80,
+      "semantic_correct": 80,
+      "whole_record_accuracy": 0.8888888888888888,
+      "strict_semantic_correct": 80,
+      "field_correct": 340,
+      "field_total": 360,
+      "field_accuracy": 0.9444444444444444,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "correct": 80,
+        "multiple_field_errors": 10
+      },
+      "per_field_accuracy": {
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        },
+        "status_text": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        }
+      }
+    },
+    {
+      "schema_family": "order_flat",
+      "method": "no_watermark",
+      "constraint_level": "weak",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 17,
+      "semantic_correct": 60,
+      "whole_record_accuracy": 0.6666666666666666,
+      "strict_semantic_correct": 60,
+      "field_correct": 313,
+      "field_total": 360,
+      "field_accuracy": 0.8694444444444445,
+      "correct_with_noncanonical_alias": 43,
+      "error_categories": {
+        "alias_wrong_class": 13,
+        "correct": 60,
+        "multiple_field_errors": 17
+      },
+      "per_field_accuracy": {
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 73,
+          "total": 90,
+          "accuracy": 0.8111111111111111
+        },
+        "status_text": {
+          "correct": 60,
+          "total": 90,
+          "accuracy": 0.6666666666666666
+        }
+      }
+    },
+    {
+      "schema_family": "shipment_items",
+      "method": "entropy_kgw",
+      "constraint_level": "medium",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 83,
+      "semantic_correct": 179,
+      "whole_record_accuracy": 0.9623655913978495,
+      "strict_semantic_correct": 179,
+      "field_correct": 1974,
+      "field_total": 2046,
+      "field_accuracy": 0.9648093841642229,
+      "correct_with_noncanonical_alias": 96,
+      "error_categories": {
+        "business_field_error": 1,
+        "correct": 179,
+        "multiple_field_errors": 6
+      },
+      "per_field_accuracy": {
+        "items[*].condition": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].condition_text": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].count": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].sku": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "shipment_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        }
+      }
+    },
+    {
+      "schema_family": "shipment_items",
+      "method": "entropy_kgw",
+      "constraint_level": "strong",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 180,
+      "semantic_correct": 180,
+      "whole_record_accuracy": 0.967741935483871,
+      "strict_semantic_correct": 180,
+      "field_correct": 1974,
+      "field_total": 2046,
+      "field_accuracy": 0.9648093841642229,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "correct": 180,
+        "multiple_field_errors": 6
+      },
+      "per_field_accuracy": {
+        "items[*].condition": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].condition_text": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].count": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].sku": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "shipment_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        }
+      }
+    },
+    {
+      "schema_family": "shipment_items",
+      "method": "entropy_kgw",
+      "constraint_level": "weak",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 73,
+      "semantic_correct": 180,
+      "whole_record_accuracy": 0.967741935483871,
+      "strict_semantic_correct": 180,
+      "field_correct": 1974,
+      "field_total": 2046,
+      "field_accuracy": 0.9648093841642229,
+      "correct_with_noncanonical_alias": 107,
+      "error_categories": {
+        "correct": 180,
+        "multiple_field_errors": 6
+      },
+      "per_field_accuracy": {
+        "items[*].condition": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].condition_text": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].count": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].sku": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "shipment_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        }
+      }
+    },
+    {
+      "schema_family": "shipment_items",
+      "method": "kgw",
+      "constraint_level": "medium",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 76,
+      "semantic_correct": 178,
+      "whole_record_accuracy": 0.956989247311828,
+      "strict_semantic_correct": 178,
+      "field_correct": 1974,
+      "field_total": 2046,
+      "field_accuracy": 0.9648093841642229,
+      "correct_with_noncanonical_alias": 102,
+      "error_categories": {
+        "business_field_error": 2,
+        "correct": 178,
+        "multiple_field_errors": 6
+      },
+      "per_field_accuracy": {
+        "items[*].condition": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].condition_text": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].count": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].sku": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "shipment_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        }
+      }
+    },
+    {
+      "schema_family": "shipment_items",
+      "method": "kgw",
+      "constraint_level": "strong",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 180,
+      "semantic_correct": 180,
+      "whole_record_accuracy": 0.967741935483871,
+      "strict_semantic_correct": 180,
+      "field_correct": 1974,
+      "field_total": 2046,
+      "field_accuracy": 0.9648093841642229,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "correct": 180,
+        "multiple_field_errors": 6
+      },
+      "per_field_accuracy": {
+        "items[*].condition": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].condition_text": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].count": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].sku": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "shipment_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        }
+      }
+    },
+    {
+      "schema_family": "shipment_items",
+      "method": "kgw",
+      "constraint_level": "weak",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 71,
+      "semantic_correct": 175,
+      "whole_record_accuracy": 0.9408602150537635,
+      "strict_semantic_correct": 175,
+      "field_correct": 1974,
+      "field_total": 2046,
+      "field_accuracy": 0.9648093841642229,
+      "correct_with_noncanonical_alias": 104,
+      "error_categories": {
+        "business_field_error": 5,
+        "correct": 175,
+        "multiple_field_errors": 6
+      },
+      "per_field_accuracy": {
+        "items[*].condition": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].condition_text": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].count": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "items[*].sku": {
+          "correct": 447,
+          "total": 465,
+          "accuracy": 0.9612903225806452
+        },
+        "shipment_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        }
+      }
+    },
+    {
+      "schema_family": "shipment_items",
+      "method": "no_watermark",
+      "constraint_level": "medium",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 74,
+      "semantic_correct": 87,
+      "whole_record_accuracy": 0.9666666666666667,
+      "strict_semantic_correct": 87,
+      "field_correct": 954,
+      "field_total": 990,
+      "field_accuracy": 0.9636363636363636,
+      "correct_with_noncanonical_alias": 13,
+      "error_categories": {
+        "correct": 87,
+        "multiple_field_errors": 3
+      },
+      "per_field_accuracy": {
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        }
+      }
+    },
+    {
+      "schema_family": "shipment_items",
+      "method": "no_watermark",
+      "constraint_level": "strong",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 87,
+      "semantic_correct": 87,
+      "whole_record_accuracy": 0.9666666666666667,
+      "strict_semantic_correct": 87,
+      "field_correct": 954,
+      "field_total": 990,
+      "field_accuracy": 0.9636363636363636,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "correct": 87,
+        "multiple_field_errors": 3
+      },
+      "per_field_accuracy": {
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        }
+      }
+    },
+    {
+      "schema_family": "shipment_items",
+      "method": "no_watermark",
+      "constraint_level": "weak",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 74,
+      "semantic_correct": 88,
+      "whole_record_accuracy": 0.9777777777777777,
+      "strict_semantic_correct": 88,
+      "field_correct": 966,
+      "field_total": 990,
+      "field_accuracy": 0.9757575757575757,
+      "correct_with_noncanonical_alias": 14,
+      "error_categories": {
+        "correct": 88,
+        "multiple_field_errors": 2
+      },
+      "per_field_accuracy": {
+        "items[*].condition": {
+          "correct": 219,
+          "total": 225,
+          "accuracy": 0.9733333333333334
+        },
+        "items[*].condition_text": {
+          "correct": 219,
+          "total": 225,
+          "accuracy": 0.9733333333333334
+        },
+        "items[*].count": {
+          "correct": 219,
+          "total": 225,
+          "accuracy": 0.9733333333333334
+        },
+        "items[*].sku": {
+          "correct": 219,
+          "total": 225,
+          "accuracy": 0.9733333333333334
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        }
+      }
+    },
+    {
+      "schema_family": "ticket_nested",
+      "method": "entropy_kgw",
+      "constraint_level": "medium",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 85,
+      "semantic_correct": 171,
+      "whole_record_accuracy": 0.9193548387096774,
+      "strict_semantic_correct": 171,
+      "field_correct": 900,
+      "field_total": 930,
+      "field_accuracy": 0.967741935483871,
+      "correct_with_noncanonical_alias": 86,
+      "error_categories": {
+        "correct": 171,
+        "multiple_field_errors": 15
+      },
+      "per_field_accuracy": {
+        "handling.priority": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "ticket_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 171,
+          "total": 186,
+          "accuracy": 0.9193548387096774
+        },
+        "triage.category_text": {
+          "correct": 171,
+          "total": 186,
+          "accuracy": 0.9193548387096774
+        }
+      }
+    },
+    {
+      "schema_family": "ticket_nested",
+      "method": "entropy_kgw",
+      "constraint_level": "strong",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 177,
+      "semantic_correct": 177,
+      "whole_record_accuracy": 0.9516129032258065,
+      "strict_semantic_correct": 177,
+      "field_correct": 912,
+      "field_total": 930,
+      "field_accuracy": 0.9806451612903225,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "correct": 177,
+        "multiple_field_errors": 9
+      },
+      "per_field_accuracy": {
+        "handling.priority": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "ticket_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 177,
+          "total": 186,
+          "accuracy": 0.9516129032258065
+        },
+        "triage.category_text": {
+          "correct": 177,
+          "total": 186,
+          "accuracy": 0.9516129032258065
+        }
+      }
+    },
+    {
+      "schema_family": "ticket_nested",
+      "method": "entropy_kgw",
+      "constraint_level": "weak",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 47,
+      "semantic_correct": 170,
+      "whole_record_accuracy": 0.9139784946236559,
+      "strict_semantic_correct": 170,
+      "field_correct": 900,
+      "field_total": 930,
+      "field_accuracy": 0.967741935483871,
+      "correct_with_noncanonical_alias": 123,
+      "error_categories": {
+        "alias_wrong_class": 2,
+        "correct": 170,
+        "multiple_field_errors": 14
+      },
+      "per_field_accuracy": {
+        "handling.priority": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 184,
+          "total": 186,
+          "accuracy": 0.989247311827957
+        },
+        "ticket_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 172,
+          "total": 186,
+          "accuracy": 0.9247311827956989
+        },
+        "triage.category_text": {
+          "correct": 172,
+          "total": 186,
+          "accuracy": 0.9247311827956989
+        }
+      }
+    },
+    {
+      "schema_family": "ticket_nested",
+      "method": "kgw",
+      "constraint_level": "medium",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 84,
+      "semantic_correct": 170,
+      "whole_record_accuracy": 0.9139784946236559,
+      "strict_semantic_correct": 170,
+      "field_correct": 898,
+      "field_total": 930,
+      "field_accuracy": 0.9655913978494624,
+      "correct_with_noncanonical_alias": 86,
+      "error_categories": {
+        "correct": 170,
+        "multiple_field_errors": 16
+      },
+      "per_field_accuracy": {
+        "handling.priority": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "ticket_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 170,
+          "total": 186,
+          "accuracy": 0.9139784946236559
+        },
+        "triage.category_text": {
+          "correct": 170,
+          "total": 186,
+          "accuracy": 0.9139784946236559
+        }
+      }
+    },
+    {
+      "schema_family": "ticket_nested",
+      "method": "kgw",
+      "constraint_level": "strong",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 174,
+      "semantic_correct": 174,
+      "whole_record_accuracy": 0.9354838709677419,
+      "strict_semantic_correct": 174,
+      "field_correct": 906,
+      "field_total": 930,
+      "field_accuracy": 0.9741935483870968,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "correct": 174,
+        "multiple_field_errors": 12
+      },
+      "per_field_accuracy": {
+        "handling.priority": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "ticket_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 174,
+          "total": 186,
+          "accuracy": 0.9354838709677419
+        },
+        "triage.category_text": {
+          "correct": 174,
+          "total": 186,
+          "accuracy": 0.9354838709677419
+        }
+      }
+    },
+    {
+      "schema_family": "ticket_nested",
+      "method": "kgw",
+      "constraint_level": "weak",
+      "records": 186,
+      "json_valid": 186,
+      "schema_valid": 186,
+      "reference_exact_match": 47,
+      "semantic_correct": 170,
+      "whole_record_accuracy": 0.9139784946236559,
+      "strict_semantic_correct": 170,
+      "field_correct": 900,
+      "field_total": 930,
+      "field_accuracy": 0.967741935483871,
+      "correct_with_noncanonical_alias": 123,
+      "error_categories": {
+        "alias_wrong_class": 2,
+        "correct": 170,
+        "multiple_field_errors": 14
+      },
+      "per_field_accuracy": {
+        "handling.priority": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 184,
+          "total": 186,
+          "accuracy": 0.989247311827957
+        },
+        "ticket_id": {
+          "correct": 186,
+          "total": 186,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 172,
+          "total": 186,
+          "accuracy": 0.9247311827956989
+        },
+        "triage.category_text": {
+          "correct": 172,
+          "total": 186,
+          "accuracy": 0.9247311827956989
+        }
+      }
+    },
+    {
+      "schema_family": "ticket_nested",
+      "method": "no_watermark",
+      "constraint_level": "medium",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 16,
+      "semantic_correct": 86,
+      "whole_record_accuracy": 0.9555555555555556,
+      "strict_semantic_correct": 86,
+      "field_correct": 442,
+      "field_total": 450,
+      "field_accuracy": 0.9822222222222222,
+      "correct_with_noncanonical_alias": 70,
+      "error_categories": {
+        "correct": 86,
+        "multiple_field_errors": 4
+      },
+      "per_field_accuracy": {
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 86,
+          "total": 90,
+          "accuracy": 0.9555555555555556
+        },
+        "triage.category_text": {
+          "correct": 86,
+          "total": 90,
+          "accuracy": 0.9555555555555556
+        }
+      }
+    },
+    {
+      "schema_family": "ticket_nested",
+      "method": "no_watermark",
+      "constraint_level": "strong",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 88,
+      "semantic_correct": 88,
+      "whole_record_accuracy": 0.9777777777777777,
+      "strict_semantic_correct": 88,
+      "field_correct": 446,
+      "field_total": 450,
+      "field_accuracy": 0.9911111111111112,
+      "correct_with_noncanonical_alias": 0,
+      "error_categories": {
+        "correct": 88,
+        "multiple_field_errors": 2
+      },
+      "per_field_accuracy": {
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        },
+        "triage.category_text": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        }
+      }
+    },
+    {
+      "schema_family": "ticket_nested",
+      "method": "no_watermark",
+      "constraint_level": "weak",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 11,
+      "semantic_correct": 87,
+      "whole_record_accuracy": 0.9666666666666667,
+      "strict_semantic_correct": 87,
+      "field_correct": 444,
+      "field_total": 450,
+      "field_accuracy": 0.9866666666666667,
+      "correct_with_noncanonical_alias": 76,
+      "error_categories": {
+        "correct": 87,
+        "multiple_field_errors": 3
+      },
+      "per_field_accuracy": {
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 87,
+          "total": 90,
+          "accuracy": 0.9666666666666667
+        },
+        "triage.category_text": {
+          "correct": 87,
+          "total": 90,
+          "accuracy": 0.9666666666666667
+        }
+      }
+    }
+  ],
+  "by_run": [
+    {
+      "run_id": "formal-v2-3b-test-entropy-kgw-d2-tauq95-s101",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 225,
+      "semantic_correct": 367,
+      "whole_record_accuracy": 0.8155555555555556,
+      "strict_semantic_correct": 367,
+      "field_correct": 2700,
+      "field_total": 2880,
+      "field_accuracy": 0.9375,
+      "correct_with_noncanonical_alias": 142,
+      "error_categories": {
+        "alias_wrong_class": 12,
+        "business_and_alias_inconsistent": 1,
+        "business_field_error": 3,
+        "correct": 367,
+        "multiple_field_errors": 67
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 89,
+          "total": 90,
+          "accuracy": 0.9888888888888889
+        },
+        "impact": {
+          "correct": 81,
+          "total": 90,
+          "accuracy": 0.9
+        },
+        "impact_text": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 87,
+          "total": 90,
+          "accuracy": 0.9666666666666667
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 69,
+          "total": 90,
+          "accuracy": 0.7666666666666667
+        },
+        "risk_text": {
+          "correct": 69,
+          "total": 90,
+          "accuracy": 0.7666666666666667
+        },
+        "severity": {
+          "correct": 79,
+          "total": 90,
+          "accuracy": 0.8777777777777778
+        },
+        "severity_text": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 73,
+          "total": 90,
+          "accuracy": 0.8111111111111111
+        },
+        "status_text": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 83,
+          "total": 90,
+          "accuracy": 0.9222222222222223
+        },
+        "triage.category_text": {
+          "correct": 83,
+          "total": 90,
+          "accuracy": 0.9222222222222223
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-entropy-kgw-d2-tauq95-s202",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 239,
+      "semantic_correct": 372,
+      "whole_record_accuracy": 0.8266666666666667,
+      "strict_semantic_correct": 372,
+      "field_correct": 2712,
+      "field_total": 2880,
+      "field_accuracy": 0.9416666666666667,
+      "correct_with_noncanonical_alias": 133,
+      "error_categories": {
+        "alias_wrong_class": 14,
+        "business_field_error": 3,
+        "correct": 372,
+        "multiple_field_errors": 61
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 84,
+          "total": 90,
+          "accuracy": 0.9333333333333333
+        },
+        "impact_text": {
+          "correct": 83,
+          "total": 90,
+          "accuracy": 0.9222222222222223
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "risk_text": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "severity": {
+          "correct": 86,
+          "total": 90,
+          "accuracy": 0.9555555555555556
+        },
+        "severity_text": {
+          "correct": 86,
+          "total": 90,
+          "accuracy": 0.9555555555555556
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 77,
+          "total": 90,
+          "accuracy": 0.8555555555555555
+        },
+        "status_text": {
+          "correct": 64,
+          "total": 90,
+          "accuracy": 0.7111111111111111
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 82,
+          "total": 90,
+          "accuracy": 0.9111111111111111
+        },
+        "triage.category_text": {
+          "correct": 82,
+          "total": 90,
+          "accuracy": 0.9111111111111111
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-entropy-kgw-d2-tauq95-s303",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 224,
+      "semantic_correct": 360,
+      "whole_record_accuracy": 0.8,
+      "strict_semantic_correct": 360,
+      "field_correct": 2686,
+      "field_total": 2880,
+      "field_accuracy": 0.9326388888888889,
+      "correct_with_noncanonical_alias": 136,
+      "error_categories": {
+        "alias_wrong_class": 11,
+        "business_and_alias_inconsistent": 1,
+        "business_field_error": 5,
+        "correct": 360,
+        "multiple_field_errors": 73
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 74,
+          "total": 90,
+          "accuracy": 0.8222222222222222
+        },
+        "impact_text": {
+          "correct": 74,
+          "total": 90,
+          "accuracy": 0.8222222222222222
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 65,
+          "total": 90,
+          "accuracy": 0.7222222222222222
+        },
+        "risk_text": {
+          "correct": 64,
+          "total": 90,
+          "accuracy": 0.7111111111111111
+        },
+        "severity": {
+          "correct": 76,
+          "total": 90,
+          "accuracy": 0.8444444444444444
+        },
+        "severity_text": {
+          "correct": 76,
+          "total": 90,
+          "accuracy": 0.8444444444444444
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 76,
+          "total": 90,
+          "accuracy": 0.8444444444444444
+        },
+        "status_text": {
+          "correct": 66,
+          "total": 90,
+          "accuracy": 0.7333333333333333
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        },
+        "triage.category_text": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-entropy-kgw-d4-tauq95-s101",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 207,
+      "semantic_correct": 367,
+      "whole_record_accuracy": 0.8155555555555556,
+      "strict_semantic_correct": 367,
+      "field_correct": 2700,
+      "field_total": 2880,
+      "field_accuracy": 0.9375,
+      "correct_with_noncanonical_alias": 160,
+      "error_categories": {
+        "alias_wrong_class": 13,
+        "business_and_alias_inconsistent": 1,
+        "business_field_error": 3,
+        "correct": 367,
+        "multiple_field_errors": 66
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 89,
+          "total": 90,
+          "accuracy": 0.9888888888888889
+        },
+        "impact": {
+          "correct": 83,
+          "total": 90,
+          "accuracy": 0.9222222222222223
+        },
+        "impact_text": {
+          "correct": 83,
+          "total": 90,
+          "accuracy": 0.9222222222222223
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 87,
+          "total": 90,
+          "accuracy": 0.9666666666666667
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 69,
+          "total": 90,
+          "accuracy": 0.7666666666666667
+        },
+        "risk_text": {
+          "correct": 69,
+          "total": 90,
+          "accuracy": 0.7666666666666667
+        },
+        "severity": {
+          "correct": 82,
+          "total": 90,
+          "accuracy": 0.9111111111111111
+        },
+        "severity_text": {
+          "correct": 82,
+          "total": 90,
+          "accuracy": 0.9111111111111111
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 70,
+          "total": 90,
+          "accuracy": 0.7777777777777778
+        },
+        "status_text": {
+          "correct": 58,
+          "total": 90,
+          "accuracy": 0.6444444444444445
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 82,
+          "total": 90,
+          "accuracy": 0.9111111111111111
+        },
+        "triage.category_text": {
+          "correct": 82,
+          "total": 90,
+          "accuracy": 0.9111111111111111
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-entropy-kgw-d4-tauq95-s202",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 220,
+      "semantic_correct": 369,
+      "whole_record_accuracy": 0.82,
+      "strict_semantic_correct": 369,
+      "field_correct": 2703,
+      "field_total": 2880,
+      "field_accuracy": 0.9385416666666667,
+      "correct_with_noncanonical_alias": 149,
+      "error_categories": {
+        "alias_wrong_class": 14,
+        "business_field_error": 2,
+        "correct": 369,
+        "multiple_field_errors": 65
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 84,
+          "total": 90,
+          "accuracy": 0.9333333333333333
+        },
+        "impact_text": {
+          "correct": 83,
+          "total": 90,
+          "accuracy": 0.9222222222222223
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "risk_text": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "severity": {
+          "correct": 86,
+          "total": 90,
+          "accuracy": 0.9555555555555556
+        },
+        "severity_text": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 73,
+          "total": 90,
+          "accuracy": 0.8111111111111111
+        },
+        "status_text": {
+          "correct": 60,
+          "total": 90,
+          "accuracy": 0.6666666666666666
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 82,
+          "total": 90,
+          "accuracy": 0.9111111111111111
+        },
+        "triage.category_text": {
+          "correct": 82,
+          "total": 90,
+          "accuracy": 0.9111111111111111
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-entropy-kgw-d4-tauq95-s303",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 213,
+      "semantic_correct": 365,
+      "whole_record_accuracy": 0.8111111111111111,
+      "strict_semantic_correct": 365,
+      "field_correct": 2695,
+      "field_total": 2880,
+      "field_accuracy": 0.9357638888888888,
+      "correct_with_noncanonical_alias": 152,
+      "error_categories": {
+        "alias_wrong_class": 9,
+        "business_and_alias_inconsistent": 2,
+        "business_field_error": 5,
+        "correct": 365,
+        "multiple_field_errors": 69
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 82,
+          "total": 90,
+          "accuracy": 0.9111111111111111
+        },
+        "impact_text": {
+          "correct": 82,
+          "total": 90,
+          "accuracy": 0.9111111111111111
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 65,
+          "total": 90,
+          "accuracy": 0.7222222222222222
+        },
+        "risk_text": {
+          "correct": 64,
+          "total": 90,
+          "accuracy": 0.7111111111111111
+        },
+        "severity": {
+          "correct": 79,
+          "total": 90,
+          "accuracy": 0.8777777777777778
+        },
+        "severity_text": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 71,
+          "total": 90,
+          "accuracy": 0.7888888888888889
+        },
+        "status_text": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        },
+        "triage.category_text": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-kgw-d2-s101",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 225,
+      "semantic_correct": 363,
+      "whole_record_accuracy": 0.8066666666666666,
+      "strict_semantic_correct": 363,
+      "field_correct": 2692,
+      "field_total": 2880,
+      "field_accuracy": 0.9347222222222222,
+      "correct_with_noncanonical_alias": 138,
+      "error_categories": {
+        "alias_wrong_class": 12,
+        "business_and_alias_inconsistent": 1,
+        "business_field_error": 3,
+        "correct": 363,
+        "multiple_field_errors": 71
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 89,
+          "total": 90,
+          "accuracy": 0.9888888888888889
+        },
+        "impact": {
+          "correct": 77,
+          "total": 90,
+          "accuracy": 0.8555555555555555
+        },
+        "impact_text": {
+          "correct": 76,
+          "total": 90,
+          "accuracy": 0.8444444444444444
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 87,
+          "total": 90,
+          "accuracy": 0.9666666666666667
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 69,
+          "total": 90,
+          "accuracy": 0.7666666666666667
+        },
+        "risk_text": {
+          "correct": 69,
+          "total": 90,
+          "accuracy": 0.7666666666666667
+        },
+        "severity": {
+          "correct": 79,
+          "total": 90,
+          "accuracy": 0.8777777777777778
+        },
+        "severity_text": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 73,
+          "total": 90,
+          "accuracy": 0.8111111111111111
+        },
+        "status_text": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 83,
+          "total": 90,
+          "accuracy": 0.9222222222222223
+        },
+        "triage.category_text": {
+          "correct": 83,
+          "total": 90,
+          "accuracy": 0.9222222222222223
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-kgw-d2-s202",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 240,
+      "semantic_correct": 370,
+      "whole_record_accuracy": 0.8222222222222222,
+      "strict_semantic_correct": 370,
+      "field_correct": 2708,
+      "field_total": 2880,
+      "field_accuracy": 0.9402777777777778,
+      "correct_with_noncanonical_alias": 130,
+      "error_categories": {
+        "alias_wrong_class": 14,
+        "business_field_error": 3,
+        "correct": 370,
+        "multiple_field_errors": 63
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 84,
+          "total": 90,
+          "accuracy": 0.9333333333333333
+        },
+        "impact_text": {
+          "correct": 83,
+          "total": 90,
+          "accuracy": 0.9222222222222223
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "risk_text": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "severity": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        },
+        "severity_text": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 77,
+          "total": 90,
+          "accuracy": 0.8555555555555555
+        },
+        "status_text": {
+          "correct": 64,
+          "total": 90,
+          "accuracy": 0.7111111111111111
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 81,
+          "total": 90,
+          "accuracy": 0.9
+        },
+        "triage.category_text": {
+          "correct": 81,
+          "total": 90,
+          "accuracy": 0.9
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-kgw-d2-s303",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 224,
+      "semantic_correct": 360,
+      "whole_record_accuracy": 0.8,
+      "strict_semantic_correct": 360,
+      "field_correct": 2685,
+      "field_total": 2880,
+      "field_accuracy": 0.9322916666666666,
+      "correct_with_noncanonical_alias": 136,
+      "error_categories": {
+        "alias_wrong_class": 11,
+        "business_and_alias_inconsistent": 1,
+        "business_field_error": 5,
+        "correct": 360,
+        "multiple_field_errors": 73
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 74,
+          "total": 90,
+          "accuracy": 0.8222222222222222
+        },
+        "impact_text": {
+          "correct": 74,
+          "total": 90,
+          "accuracy": 0.8222222222222222
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 65,
+          "total": 90,
+          "accuracy": 0.7222222222222222
+        },
+        "risk_text": {
+          "correct": 64,
+          "total": 90,
+          "accuracy": 0.7111111111111111
+        },
+        "severity": {
+          "correct": 76,
+          "total": 90,
+          "accuracy": 0.8444444444444444
+        },
+        "severity_text": {
+          "correct": 75,
+          "total": 90,
+          "accuracy": 0.8333333333333334
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 76,
+          "total": 90,
+          "accuracy": 0.8444444444444444
+        },
+        "status_text": {
+          "correct": 66,
+          "total": 90,
+          "accuracy": 0.7333333333333333
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        },
+        "triage.category_text": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-kgw-d4-s101",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 196,
+      "semantic_correct": 356,
+      "whole_record_accuracy": 0.7911111111111111,
+      "strict_semantic_correct": 356,
+      "field_correct": 2682,
+      "field_total": 2880,
+      "field_accuracy": 0.93125,
+      "correct_with_noncanonical_alias": 160,
+      "error_categories": {
+        "alias_wrong_class": 17,
+        "business_and_alias_inconsistent": 2,
+        "business_field_error": 3,
+        "correct": 356,
+        "multiple_field_errors": 72
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 89,
+          "total": 90,
+          "accuracy": 0.9888888888888889
+        },
+        "impact": {
+          "correct": 79,
+          "total": 90,
+          "accuracy": 0.8777777777777778
+        },
+        "impact_text": {
+          "correct": 77,
+          "total": 90,
+          "accuracy": 0.8555555555555555
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 87,
+          "total": 90,
+          "accuracy": 0.9666666666666667
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 69,
+          "total": 90,
+          "accuracy": 0.7666666666666667
+        },
+        "risk_text": {
+          "correct": 69,
+          "total": 90,
+          "accuracy": 0.7666666666666667
+        },
+        "severity": {
+          "correct": 81,
+          "total": 90,
+          "accuracy": 0.9
+        },
+        "severity_text": {
+          "correct": 79,
+          "total": 90,
+          "accuracy": 0.8777777777777778
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 69,
+          "total": 90,
+          "accuracy": 0.7666666666666667
+        },
+        "status_text": {
+          "correct": 57,
+          "total": 90,
+          "accuracy": 0.6333333333333333
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 81,
+          "total": 90,
+          "accuracy": 0.9
+        },
+        "triage.category_text": {
+          "correct": 81,
+          "total": 90,
+          "accuracy": 0.9
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-kgw-d4-s202",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 216,
+      "semantic_correct": 363,
+      "whole_record_accuracy": 0.8066666666666666,
+      "strict_semantic_correct": 363,
+      "field_correct": 2697,
+      "field_total": 2880,
+      "field_accuracy": 0.9364583333333333,
+      "correct_with_noncanonical_alias": 147,
+      "error_categories": {
+        "alias_wrong_class": 14,
+        "business_field_error": 7,
+        "correct": 363,
+        "multiple_field_errors": 66
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 86,
+          "total": 90,
+          "accuracy": 0.9555555555555556
+        },
+        "impact_text": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "risk_text": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "severity": {
+          "correct": 84,
+          "total": 90,
+          "accuracy": 0.9333333333333333
+        },
+        "severity_text": {
+          "correct": 81,
+          "total": 90,
+          "accuracy": 0.9
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 73,
+          "total": 90,
+          "accuracy": 0.8111111111111111
+        },
+        "status_text": {
+          "correct": 60,
+          "total": 90,
+          "accuracy": 0.6666666666666666
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        },
+        "triage.category_text": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-kgw-d4-s303",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 202,
+      "semantic_correct": 355,
+      "whole_record_accuracy": 0.7888888888888889,
+      "strict_semantic_correct": 355,
+      "field_correct": 2677,
+      "field_total": 2880,
+      "field_accuracy": 0.9295138888888889,
+      "correct_with_noncanonical_alias": 153,
+      "error_categories": {
+        "alias_wrong_class": 12,
+        "business_and_alias_inconsistent": 3,
+        "business_field_error": 6,
+        "correct": 355,
+        "multiple_field_errors": 74
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 82,
+          "total": 90,
+          "accuracy": 0.9111111111111111
+        },
+        "impact_text": {
+          "correct": 81,
+          "total": 90,
+          "accuracy": 0.9
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 65,
+          "total": 90,
+          "accuracy": 0.7222222222222222
+        },
+        "risk_text": {
+          "correct": 64,
+          "total": 90,
+          "accuracy": 0.7111111111111111
+        },
+        "severity": {
+          "correct": 72,
+          "total": 90,
+          "accuracy": 0.8
+        },
+        "severity_text": {
+          "correct": 71,
+          "total": 90,
+          "accuracy": 0.7888888888888889
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 71,
+          "total": 90,
+          "accuracy": 0.7888888888888889
+        },
+        "status_text": {
+          "correct": 62,
+          "total": 90,
+          "accuracy": 0.6888888888888889
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        },
+        "triage.category_text": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-no-watermark-s101",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 224,
+      "semantic_correct": 369,
+      "whole_record_accuracy": 0.82,
+      "strict_semantic_correct": 369,
+      "field_correct": 2699,
+      "field_total": 2880,
+      "field_accuracy": 0.9371527777777777,
+      "correct_with_noncanonical_alias": 145,
+      "error_categories": {
+        "alias_wrong_class": 10,
+        "business_field_error": 3,
+        "correct": 369,
+        "multiple_field_errors": 68
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 81,
+          "total": 90,
+          "accuracy": 0.9
+        },
+        "impact_text": {
+          "correct": 80,
+          "total": 90,
+          "accuracy": 0.8888888888888888
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 87,
+          "total": 90,
+          "accuracy": 0.9666666666666667
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 69,
+          "total": 90,
+          "accuracy": 0.7666666666666667
+        },
+        "risk_text": {
+          "correct": 69,
+          "total": 90,
+          "accuracy": 0.7666666666666667
+        },
+        "severity": {
+          "correct": 70,
+          "total": 90,
+          "accuracy": 0.7777777777777778
+        },
+        "severity_text": {
+          "correct": 70,
+          "total": 90,
+          "accuracy": 0.7777777777777778
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 76,
+          "total": 90,
+          "accuracy": 0.8444444444444444
+        },
+        "status_text": {
+          "correct": 67,
+          "total": 90,
+          "accuracy": 0.7444444444444445
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        },
+        "triage.category_text": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-no-watermark-s202",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 251,
+      "semantic_correct": 375,
+      "whole_record_accuracy": 0.8333333333333334,
+      "strict_semantic_correct": 375,
+      "field_correct": 2724,
+      "field_total": 2880,
+      "field_accuracy": 0.9458333333333333,
+      "correct_with_noncanonical_alias": 124,
+      "error_categories": {
+        "alias_wrong_class": 12,
+        "business_field_error": 2,
+        "correct": 375,
+        "multiple_field_errors": 61
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 82,
+          "total": 90,
+          "accuracy": 0.9111111111111111
+        },
+        "impact_text": {
+          "correct": 81,
+          "total": 90,
+          "accuracy": 0.9
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 219,
+          "total": 225,
+          "accuracy": 0.9733333333333334
+        },
+        "items[*].condition_text": {
+          "correct": 219,
+          "total": 225,
+          "accuracy": 0.9733333333333334
+        },
+        "items[*].count": {
+          "correct": 219,
+          "total": 225,
+          "accuracy": 0.9733333333333334
+        },
+        "items[*].sku": {
+          "correct": 219,
+          "total": 225,
+          "accuracy": 0.9733333333333334
+        },
+        "open": {
+          "correct": 88,
+          "total": 90,
+          "accuracy": 0.9777777777777777
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "risk_text": {
+          "correct": 63,
+          "total": 90,
+          "accuracy": 0.7
+        },
+        "severity": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        },
+        "severity_text": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 78,
+          "total": 90,
+          "accuracy": 0.8666666666666667
+        },
+        "status_text": {
+          "correct": 67,
+          "total": 90,
+          "accuracy": 0.7444444444444445
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 83,
+          "total": 90,
+          "accuracy": 0.9222222222222223
+        },
+        "triage.category_text": {
+          "correct": 83,
+          "total": 90,
+          "accuracy": 0.9222222222222223
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-no-watermark-s303",
+      "records": 450,
+      "json_valid": 450,
+      "schema_valid": 450,
+      "reference_exact_match": 213,
+      "semantic_correct": 356,
+      "whole_record_accuracy": 0.7911111111111111,
+      "strict_semantic_correct": 356,
+      "field_correct": 2678,
+      "field_total": 2880,
+      "field_accuracy": 0.9298611111111111,
+      "correct_with_noncanonical_alias": 143,
+      "error_categories": {
+        "alias_wrong_class": 10,
+        "business_and_alias_inconsistent": 1,
+        "business_field_error": 5,
+        "correct": 356,
+        "multiple_field_errors": 78
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 72,
+          "total": 90,
+          "accuracy": 0.8
+        },
+        "impact_text": {
+          "correct": 72,
+          "total": 90,
+          "accuracy": 0.8
+        },
+        "incident_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].condition_text": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].count": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "items[*].sku": {
+          "correct": 216,
+          "total": 225,
+          "accuracy": 0.96
+        },
+        "open": {
+          "correct": 85,
+          "total": 90,
+          "accuracy": 0.9444444444444444
+        },
+        "order_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 65,
+          "total": 90,
+          "accuracy": 0.7222222222222222
+        },
+        "risk_text": {
+          "correct": 64,
+          "total": 90,
+          "accuracy": 0.7111111111111111
+        },
+        "severity": {
+          "correct": 70,
+          "total": 90,
+          "accuracy": 0.7777777777777778
+        },
+        "severity_text": {
+          "correct": 71,
+          "total": 90,
+          "accuracy": 0.7888888888888889
+        },
+        "shipment_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 77,
+          "total": 90,
+          "accuracy": 0.8555555555555555
+        },
+        "status_text": {
+          "correct": 68,
+          "total": 90,
+          "accuracy": 0.7555555555555555
+        },
+        "ticket_id": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        },
+        "triage.category_text": {
+          "correct": 90,
+          "total": 90,
+          "accuracy": 1.0
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-secondkey-entropy-kgw-d4-tauq95-s101",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 46,
+      "semantic_correct": 73,
+      "whole_record_accuracy": 0.8111111111111111,
+      "strict_semantic_correct": 73,
+      "field_correct": 540,
+      "field_total": 576,
+      "field_accuracy": 0.9375,
+      "correct_with_noncanonical_alias": 27,
+      "error_categories": {
+        "alias_wrong_class": 2,
+        "correct": 73,
+        "multiple_field_errors": 15
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 12,
+          "total": 18,
+          "accuracy": 0.6666666666666666
+        },
+        "impact_text": {
+          "correct": 12,
+          "total": 18,
+          "accuracy": 0.6666666666666666
+        },
+        "incident_id": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 45,
+          "total": 45,
+          "accuracy": 1.0
+        },
+        "items[*].condition_text": {
+          "correct": 45,
+          "total": 45,
+          "accuracy": 1.0
+        },
+        "items[*].count": {
+          "correct": 45,
+          "total": 45,
+          "accuracy": 1.0
+        },
+        "items[*].sku": {
+          "correct": 45,
+          "total": 45,
+          "accuracy": 1.0
+        },
+        "open": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "order_id": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 15,
+          "total": 18,
+          "accuracy": 0.8333333333333334
+        },
+        "risk_text": {
+          "correct": 15,
+          "total": 18,
+          "accuracy": 0.8333333333333334
+        },
+        "severity": {
+          "correct": 13,
+          "total": 18,
+          "accuracy": 0.7222222222222222
+        },
+        "severity_text": {
+          "correct": 13,
+          "total": 18,
+          "accuracy": 0.7222222222222222
+        },
+        "shipment_id": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 15,
+          "total": 18,
+          "accuracy": 0.8333333333333334
+        },
+        "status_text": {
+          "correct": 13,
+          "total": 18,
+          "accuracy": 0.7222222222222222
+        },
+        "ticket_id": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "triage.category_text": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        }
+      }
+    },
+    {
+      "run_id": "formal-v2-3b-test-secondkey-kgw-d2-s101",
+      "records": 90,
+      "json_valid": 90,
+      "schema_valid": 90,
+      "reference_exact_match": 47,
+      "semantic_correct": 75,
+      "whole_record_accuracy": 0.8333333333333334,
+      "strict_semantic_correct": 75,
+      "field_correct": 548,
+      "field_total": 576,
+      "field_accuracy": 0.9513888888888888,
+      "correct_with_noncanonical_alias": 28,
+      "error_categories": {
+        "alias_wrong_class": 2,
+        "correct": 75,
+        "multiple_field_errors": 13
+      },
+      "per_field_accuracy": {
+        "account_id": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "balance_cents": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "channel": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "handling.priority": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "handling.priority_text": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "impact": {
+          "correct": 14,
+          "total": 18,
+          "accuracy": 0.7777777777777778
+        },
+        "impact_text": {
+          "correct": 14,
+          "total": 18,
+          "accuracy": 0.7777777777777778
+        },
+        "incident_id": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "items[*].condition": {
+          "correct": 45,
+          "total": 45,
+          "accuracy": 1.0
+        },
+        "items[*].condition_text": {
+          "correct": 45,
+          "total": 45,
+          "accuracy": 1.0
+        },
+        "items[*].count": {
+          "correct": 45,
+          "total": 45,
+          "accuracy": 1.0
+        },
+        "items[*].sku": {
+          "correct": 45,
+          "total": 45,
+          "accuracy": 1.0
+        },
+        "open": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "order_id": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "overdue_days": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "quantity": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "risk": {
+          "correct": 15,
+          "total": 18,
+          "accuracy": 0.8333333333333334
+        },
+        "risk_text": {
+          "correct": 15,
+          "total": 18,
+          "accuracy": 0.8333333333333334
+        },
+        "severity": {
+          "correct": 15,
+          "total": 18,
+          "accuracy": 0.8333333333333334
+        },
+        "severity_text": {
+          "correct": 15,
+          "total": 18,
+          "accuracy": 0.8333333333333334
+        },
+        "shipment_id": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "status": {
+          "correct": 15,
+          "total": 18,
+          "accuracy": 0.8333333333333334
+        },
+        "status_text": {
+          "correct": 13,
+          "total": 18,
+          "accuracy": 0.7222222222222222
+        },
+        "ticket_id": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "triage.category": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        },
+        "triage.category_text": {
+          "correct": 18,
+          "total": 18,
+          "accuracy": 1.0
+        }
+      }
+    }
+  ]
+}

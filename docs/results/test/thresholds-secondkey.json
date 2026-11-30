@@ -1,0 +1,38 @@
+{
+  "freeze_version": "detection-freeze-v1",
+  "target_fpr": 0.05,
+  "score": "text z_score",
+  "decision": "flag when z_score > threshold",
+  "detector": {
+    "detector_version": "kgw-text-zscore-v1",
+    "tokenization": "full received text; add_special_tokens=False; no generation traces",
+    "repeat_policy": "distinct adjacent pairs; first token unscored",
+    "partition_version": "kgw-hmac-sha256-python-sample-v1",
+    "context_width": 1,
+    "vocab_size": 151936,
+    "gamma": 0.25,
+    "green_size": 37984,
+    "key_id": "5fb2ba90a461af5921a884f296b80af27d94caa70a0a82e08bd6462f25a334d7"
+  },
+  "calibration_splits": [
+    "calibration"
+  ],
+  "calibration_rows_sha256": "d9ac6c21f3d4315702571aef5adbbb1c3c9d7b8781c60769d1a340ef7fcaa563",
+  "thresholds": {
+    "medium": {
+      "threshold": 1.7320508075688772,
+      "negatives": 150,
+      "max_false_positives": 7
+    },
+    "strong": {
+      "threshold": 1.889822365046136,
+      "negatives": 150,
+      "max_false_positives": 7
+    },
+    "weak": {
+      "threshold": 1.7320508075688772,
+      "negatives": 150,
+      "max_false_positives": 7
+    }
+  }
+}

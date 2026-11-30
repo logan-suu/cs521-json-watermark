@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "shipment_id": {
+      "type": "string",
+      "pattern": "^SHP-[0-9]{4}$"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "enum": [
+              "SKU-A12",
+              "SKU-B07",
+              "SKU-C33",
+              "SKU-D41",
+              "SKU-E58",
+              "SKU-F64"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "intact",
+              "damaged",
+              "missing"
+            ]
+          },
+          "condition_text": {
+            "type": "string",
+            "enum": [
+              "intact",
+              "undamaged",
+              "good_condition",
+              "unharmed",
+              "damaged",
+              "broken",
+              "defective",
+              "harmed",
+              "missing",
+              "absent",
+              "lost",
+              "undelivered"
+            ]
+          }
+        },
+        "required": [
+          "sku",
+          "count",
+          "condition",
+          "condition_text"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 4
+    }
+  },
+  "required": [
+    "shipment_id",
+    "items"
+  ],
+  "additionalProperties": false
+}

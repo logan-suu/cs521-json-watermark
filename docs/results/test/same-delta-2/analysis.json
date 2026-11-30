@@ -1,0 +1,1950 @@
+{
+ "target_fpr": 0.05,
+ "splits": [
+  "test"
+ ],
+ "records": 4050,
+ "inputs": 150,
+ "seeds": [
+  101,
+  202,
+  303
+ ],
+ "constraint_vs_detection": [
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.07111111111111111,
+    "n": 450,
+    "ci95": [
+     0.03333333333333333,
+     0.11555555555555555
+    ]
+   },
+   "fpr": {
+    "value": 0.06444444444444444,
+    "n": 450,
+    "ci95": [
+     0.028888888888888888,
+     0.10666666666666667
+    ]
+   },
+   "mean_z": 0.026039241961453043,
+   "constraint_level": "weak",
+   "threshold": 0.8908708063747479,
+   "mean_green_fraction": 0.2485703715820505,
+   "mean_scored_pairs": 34.937777777777775
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.03777777777777778,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.06888888888888889
+    ]
+   },
+   "fpr": {
+    "value": 0.02666666666666667,
+    "n": 450,
+    "ci95": [
+     0.006666666666666667,
+     0.05333333333333334
+    ]
+   },
+   "mean_z": 0.02735885936342708,
+   "constraint_level": "medium",
+   "threshold": 1.2018504251546631,
+   "mean_green_fraction": 0.24788875720628234,
+   "mean_scored_pairs": 34.59777777777778
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "fpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "mean_z": 0.07990692333213842,
+   "constraint_level": "strong",
+   "threshold": 1.2018504251546631,
+   "mean_green_fraction": 0.25162423265140765,
+   "mean_scored_pairs": 33.25555555555555
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.07111111111111111,
+    "n": 450,
+    "ci95": [
+     0.03333333333333333,
+     0.11555555555555555
+    ]
+   },
+   "fpr": {
+    "value": 0.06444444444444444,
+    "n": 450,
+    "ci95": [
+     0.028888888888888888,
+     0.10666666666666667
+    ]
+   },
+   "mean_z": 0.036641414318962305,
+   "constraint_level": "weak",
+   "threshold": 0.8908708063747479,
+   "mean_green_fraction": 0.24948362710869107,
+   "mean_scored_pairs": 34.9
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.03777777777777778,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.06888888888888889
+    ]
+   },
+   "fpr": {
+    "value": 0.02666666666666667,
+    "n": 450,
+    "ci95": [
+     0.006666666666666667,
+     0.05333333333333334
+    ]
+   },
+   "mean_z": 0.030011947994249135,
+   "constraint_level": "medium",
+   "threshold": 1.2018504251546631,
+   "mean_green_fraction": 0.24812436202292165,
+   "mean_scored_pairs": 34.593333333333334
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "fpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "mean_z": 0.08551526610116625,
+   "constraint_level": "strong",
+   "threshold": 1.2018504251546631,
+   "mean_green_fraction": 0.25210743987296613,
+   "mean_scored_pairs": 33.26
+  }
+ ],
+ "detection_vs_correctness": [
+  {
+   "constraint_level": "weak",
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.07111111111111111,
+    "n": 450,
+    "ci95": [
+     0.03333333333333333,
+     0.11555555555555555
+    ]
+   },
+   "accuracy": {
+    "value": 0.7911111111111111,
+    "n": 450,
+    "ci95": [
+     0.7333333333333333,
+     0.8488888888888889
+    ]
+   },
+   "baseline_accuracy": {
+    "value": 0.7977777777777778,
+    "n": 450,
+    "ci95": [
+     0.7377777777777778,
+     0.8533333333333334
+    ]
+   },
+   "paired_accuracy_difference": {
+    "value": -0.006666666666666667,
+    "n": 450,
+    "ci95": [
+     -0.02666666666666667,
+     0.013333333333333334
+    ]
+   }
+  },
+  {
+   "constraint_level": "weak",
+   "method": "kgw",
+   "tpr": {
+    "value": 0.07111111111111111,
+    "n": 450,
+    "ci95": [
+     0.03333333333333333,
+     0.11555555555555555
+    ]
+   },
+   "accuracy": {
+    "value": 0.7822222222222223,
+    "n": 450,
+    "ci95": [
+     0.7244444444444444,
+     0.84
+    ]
+   },
+   "baseline_accuracy": {
+    "value": 0.7977777777777778,
+    "n": 450,
+    "ci95": [
+     0.7377777777777778,
+     0.8533333333333334
+    ]
+   },
+   "paired_accuracy_difference": {
+    "value": -0.015555555555555555,
+    "n": 450,
+    "ci95": [
+     -0.03333333333333333,
+     0.0022222222222222222
+    ]
+   }
+  },
+  {
+   "constraint_level": "medium",
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.03777777777777778,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.06888888888888889
+    ]
+   },
+   "accuracy": {
+    "value": 0.8,
+    "n": 450,
+    "ci95": [
+     0.74,
+     0.8577777777777778
+    ]
+   },
+   "baseline_accuracy": {
+    "value": 0.7911111111111111,
+    "n": 450,
+    "ci95": [
+     0.7311111111111112,
+     0.8488888888888889
+    ]
+   },
+   "paired_accuracy_difference": {
+    "value": 0.008888888888888889,
+    "n": 450,
+    "ci95": [
+     -0.013333333333333334,
+     0.03333333333333333
+    ]
+   }
+  },
+  {
+   "constraint_level": "medium",
+   "method": "kgw",
+   "tpr": {
+    "value": 0.03777777777777778,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.06888888888888889
+    ]
+   },
+   "accuracy": {
+    "value": 0.7933333333333333,
+    "n": 450,
+    "ci95": [
+     0.7311111111111112,
+     0.8511111111111112
+    ]
+   },
+   "baseline_accuracy": {
+    "value": 0.7911111111111111,
+    "n": 450,
+    "ci95": [
+     0.7311111111111112,
+     0.8488888888888889
+    ]
+   },
+   "paired_accuracy_difference": {
+    "value": 0.0022222222222222222,
+    "n": 450,
+    "ci95": [
+     -0.015555555555555555,
+     0.022222222222222223
+    ]
+   }
+  },
+  {
+   "constraint_level": "strong",
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "accuracy": {
+    "value": 0.8511111111111112,
+    "n": 450,
+    "ci95": [
+     0.8,
+     0.8977777777777778
+    ]
+   },
+   "baseline_accuracy": {
+    "value": 0.8555555555555555,
+    "n": 450,
+    "ci95": [
+     0.8044444444444444,
+     0.9
+    ]
+   },
+   "paired_accuracy_difference": {
+    "value": -0.0044444444444444444,
+    "n": 450,
+    "ci95": [
+     -0.03333333333333333,
+     0.024444444444444446
+    ]
+   }
+  },
+  {
+   "constraint_level": "strong",
+   "method": "kgw",
+   "tpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "accuracy": {
+    "value": 0.8533333333333334,
+    "n": 450,
+    "ci95": [
+     0.8044444444444444,
+     0.9
+    ]
+   },
+   "baseline_accuracy": {
+    "value": 0.8555555555555555,
+    "n": 450,
+    "ci95": [
+     0.8044444444444444,
+     0.9
+    ]
+   },
+   "paired_accuracy_difference": {
+    "value": -0.0022222222222222222,
+    "n": 450,
+    "ci95": [
+     -0.03111111111111111,
+     0.028888888888888888
+    ]
+   }
+  }
+ ],
+ "entropy_length_vs_detection": {
+  "length_tertile_edges_tokens": [
+   34,
+   42
+  ],
+  "by_length_tertile": [
+   {
+    "group": "T1 short",
+    "method": "entropy_kgw",
+    "tpr": {
+     "value": 0.0,
+     "n": 477,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "fpr": {
+     "value": 0.0,
+     "n": 457,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "mean_z": -0.5504959037544161
+   },
+   {
+    "group": "T1 short",
+    "method": "kgw",
+    "tpr": {
+     "value": 0.0,
+     "n": 475,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "fpr": {
+     "value": 0.0,
+     "n": 457,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "mean_z": -0.536957752990259
+   },
+   {
+    "group": "T2 middle",
+    "method": "entropy_kgw",
+    "tpr": {
+     "value": 0.09936575052854123,
+     "n": 473,
+     "ci95": [
+      0.04132231404958678,
+      0.16842105263157894
+     ]
+    },
+    "fpr": {
+     "value": 0.08249496981891348,
+     "n": 497,
+     "ci95": [
+      0.03490759753593429,
+      0.13729508196721313
+     ]
+    },
+    "mean_z": 0.3937725928693893
+   },
+   {
+    "group": "T2 middle",
+    "method": "kgw",
+    "tpr": {
+     "value": 0.09894736842105263,
+     "n": 475,
+     "ci95": [
+      0.04338394793926247,
+      0.16424116424116425
+     ]
+    },
+    "fpr": {
+     "value": 0.08249496981891348,
+     "n": 497,
+     "ci95": [
+      0.03490759753593429,
+      0.13729508196721313
+     ]
+    },
+    "mean_z": 0.3947372658670665
+   },
+   {
+    "group": "T3 long",
+    "method": "entropy_kgw",
+    "tpr": {
+     "value": 0.0525,
+     "n": 400,
+     "ci95": [
+      0.00966183574879227,
+      0.1095890410958904
+     ]
+    },
+    "fpr": {
+     "value": 0.047979797979797977,
+     "n": 396,
+     "ci95": [
+      0.007792207792207792,
+      0.10317460317460317
+     ]
+    },
+    "mean_z": 0.34079842689823425
+   },
+   {
+    "group": "T3 long",
+    "method": "kgw",
+    "tpr": {
+     "value": 0.0525,
+     "n": 400,
+     "ci95": [
+      0.00966183574879227,
+      0.1095890410958904
+     ]
+    },
+    "fpr": {
+     "value": 0.047979797979797977,
+     "n": 396,
+     "ci95": [
+      0.007792207792207792,
+      0.10317460317460317
+     ]
+    },
+    "mean_z": 0.340076535424966
+   }
+  ],
+  "entropy_by_level": [
+   {
+    "constraint_level": "weak",
+    "method": "entropy_kgw",
+    "records": 450,
+    "mean_entropy_nats": 0.02449514962335833,
+    "singleton_support_fraction": 0.06126203872233114,
+    "effective_bias_fraction": 0.04601944563658429,
+    "gate_open_fraction": 0.05304424293757272,
+    "median_text_tokens": 36.0
+   },
+   {
+    "constraint_level": "weak",
+    "method": "kgw",
+    "records": 450,
+    "mean_entropy_nats": 0.024332249537665905,
+    "singleton_support_fraction": 0.061252094575887206,
+    "effective_bias_fraction": 0.66344219899624,
+    "gate_open_fraction": 1.0,
+    "median_text_tokens": 36.0
+   },
+   {
+    "constraint_level": "weak",
+    "method": "no_watermark",
+    "records": 450,
+    "mean_entropy_nats": 0.024192890176212702,
+    "singleton_support_fraction": 0.061220259563345425,
+    "effective_bias_fraction": null,
+    "gate_open_fraction": null,
+    "median_text_tokens": 36.0
+   },
+   {
+    "constraint_level": "medium",
+    "method": "entropy_kgw",
+    "records": 450,
+    "mean_entropy_nats": 0.023491206687207132,
+    "singleton_support_fraction": 0.06378596059202864,
+    "effective_bias_fraction": 0.04441028936206503,
+    "gate_open_fraction": 0.05590747532727792,
+    "median_text_tokens": 36.0
+   },
+   {
+    "constraint_level": "medium",
+    "method": "kgw",
+    "records": 450,
+    "mean_entropy_nats": 0.023494107012407034,
+    "singleton_support_fraction": 0.06388989564333211,
+    "effective_bias_fraction": 0.6639021780777722,
+    "gate_open_fraction": 1.0,
+    "median_text_tokens": 36.0
+   },
+   {
+    "constraint_level": "medium",
+    "method": "no_watermark",
+    "records": 450,
+    "mean_entropy_nats": 0.02249995322851088,
+    "singleton_support_fraction": 0.06422020504037168,
+    "effective_bias_fraction": null,
+    "gate_open_fraction": null,
+    "median_text_tokens": 36.0
+   },
+   {
+    "constraint_level": "strong",
+    "method": "entropy_kgw",
+    "records": 450,
+    "mean_entropy_nats": 0.012515430978799617,
+    "singleton_support_fraction": 0.06111293642545146,
+    "effective_bias_fraction": 0.0189011260502061,
+    "gate_open_fraction": 0.030895068662569764,
+    "median_text_tokens": 35.0
+   },
+   {
+    "constraint_level": "strong",
+    "method": "kgw",
+    "records": 450,
+    "mean_entropy_nats": 0.01251550300476202,
+    "singleton_support_fraction": 0.06111293642545146,
+    "effective_bias_fraction": 0.6578929135712411,
+    "gate_open_fraction": 1.0,
+    "median_text_tokens": 35.0
+   },
+   {
+    "constraint_level": "strong",
+    "method": "no_watermark",
+    "records": 450,
+    "mean_entropy_nats": 0.012797095861723005,
+    "singleton_support_fraction": 0.061026518892539815,
+    "effective_bias_fraction": null,
+    "gate_open_fraction": null,
+    "median_text_tokens": 35.0
+   }
+  ],
+  "entropy_z_correlation": [
+   {
+    "method": "entropy_kgw",
+    "n": 1350,
+    "spearman_entropy_vs_z": -0.2975512437725458
+   },
+   {
+    "method": "kgw",
+    "n": 1350,
+    "spearman_entropy_vs_z": -0.2896918515553897
+   }
+  ]
+ },
+ "robustness": [
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.03777777777777778,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.06888888888888889
+    ]
+   },
+   "fpr": {
+    "value": 0.02666666666666667,
+    "n": 450,
+    "ci95": [
+     0.006666666666666667,
+     0.05333333333333334
+    ]
+   },
+   "mean_z": 0.02735885936342708,
+   "variant": "original",
+   "constraint_level": "medium",
+   "mean_token_change_fraction": 0.0,
+   "parse_failed": 0
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.03777777777777778,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.06888888888888889
+    ]
+   },
+   "fpr": {
+    "value": 0.02666666666666667,
+    "n": 450,
+    "ci95": [
+     0.006666666666666667,
+     0.05333333333333334
+    ]
+   },
+   "mean_z": 0.030011947994249135,
+   "variant": "original",
+   "constraint_level": "medium",
+   "mean_token_change_fraction": 0.0,
+   "parse_failed": 0
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "fpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "mean_z": 0.07990692333213842,
+   "variant": "original",
+   "constraint_level": "strong",
+   "mean_token_change_fraction": 0.0,
+   "parse_failed": 0
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "fpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "mean_z": 0.08551526610116625,
+   "variant": "original",
+   "constraint_level": "strong",
+   "mean_token_change_fraction": 0.0,
+   "parse_failed": 0
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.07111111111111111,
+    "n": 450,
+    "ci95": [
+     0.03333333333333333,
+     0.11555555555555555
+    ]
+   },
+   "fpr": {
+    "value": 0.06444444444444444,
+    "n": 450,
+    "ci95": [
+     0.028888888888888888,
+     0.10666666666666667
+    ]
+   },
+   "mean_z": 0.026039241961453043,
+   "variant": "original",
+   "constraint_level": "weak",
+   "mean_token_change_fraction": 0.0,
+   "parse_failed": 0
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.07111111111111111,
+    "n": 450,
+    "ci95": [
+     0.03333333333333333,
+     0.11555555555555555
+    ]
+   },
+   "fpr": {
+    "value": 0.06444444444444444,
+    "n": 450,
+    "ci95": [
+     0.028888888888888888,
+     0.10666666666666667
+    ]
+   },
+   "mean_z": 0.036641414318962305,
+   "variant": "original",
+   "constraint_level": "weak",
+   "mean_token_change_fraction": 0.0,
+   "parse_failed": 0
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.03777777777777778,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.06888888888888889
+    ]
+   },
+   "fpr": {
+    "value": 0.02666666666666667,
+    "n": 450,
+    "ci95": [
+     0.006666666666666667,
+     0.05333333333333334
+    ]
+   },
+   "mean_z": 0.02735885936342708,
+   "variant": "compact",
+   "constraint_level": "medium",
+   "mean_token_change_fraction": 0.0,
+   "parse_failed": 0
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.03777777777777778,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.06888888888888889
+    ]
+   },
+   "fpr": {
+    "value": 0.02666666666666667,
+    "n": 450,
+    "ci95": [
+     0.006666666666666667,
+     0.05333333333333334
+    ]
+   },
+   "mean_z": 0.030011947994249135,
+   "variant": "compact",
+   "constraint_level": "medium",
+   "mean_token_change_fraction": 0.0,
+   "parse_failed": 0
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "fpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "mean_z": 0.07990692333213842,
+   "variant": "compact",
+   "constraint_level": "strong",
+   "mean_token_change_fraction": 0.0,
+   "parse_failed": 0
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "fpr": {
+    "value": 0.042222222222222223,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07555555555555556
+    ]
+   },
+   "mean_z": 0.08551526610116625,
+   "variant": "compact",
+   "constraint_level": "strong",
+   "mean_token_change_fraction": 0.0,
+   "parse_failed": 0
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.07111111111111111,
+    "n": 450,
+    "ci95": [
+     0.03333333333333333,
+     0.11555555555555555
+    ]
+   },
+   "fpr": {
+    "value": 0.06444444444444444,
+    "n": 450,
+    "ci95": [
+     0.028888888888888888,
+     0.10666666666666667
+    ]
+   },
+   "mean_z": 0.026039241961453043,
+   "variant": "compact",
+   "constraint_level": "weak",
+   "mean_token_change_fraction": 0.0,
+   "parse_failed": 0
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.07111111111111111,
+    "n": 450,
+    "ci95": [
+     0.03333333333333333,
+     0.11555555555555555
+    ]
+   },
+   "fpr": {
+    "value": 0.06444444444444444,
+    "n": 450,
+    "ci95": [
+     0.028888888888888888,
+     0.10666666666666667
+    ]
+   },
+   "mean_z": 0.036641414318962305,
+   "variant": "compact",
+   "constraint_level": "weak",
+   "mean_token_change_fraction": 0.0,
+   "parse_failed": 0
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.057777777777777775,
+    "n": 450,
+    "ci95": [
+     0.02666666666666667,
+     0.09333333333333334
+    ]
+   },
+   "fpr": {
+    "value": 0.04,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07111111111111111
+    ]
+   },
+   "mean_z": 0.2643945325030783,
+   "variant": "indent2",
+   "constraint_level": "medium",
+   "mean_token_change_fraction": 0.3306873411399435,
+   "parse_failed": 0
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.057777777777777775,
+    "n": 450,
+    "ci95": [
+     0.02666666666666667,
+     0.09333333333333334
+    ]
+   },
+   "fpr": {
+    "value": 0.04,
+    "n": 450,
+    "ci95": [
+     0.013333333333333334,
+     0.07111111111111111
+    ]
+   },
+   "mean_z": 0.26844700058766097,
+   "variant": "indent2",
+   "constraint_level": "medium",
+   "mean_token_change_fraction": 0.3306873411399435,
+   "parse_failed": 0
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.09555555555555556,
+    "n": 450,
+    "ci95": [
+     0.05333333333333334,
+     0.14444444444444443
+    ]
+   },
+   "fpr": {
+    "value": 0.09111111111111111,
+    "n": 450,
+    "ci95": [
+     0.04888888888888889,
+     0.14
+    ]
+   },
+   "mean_z": 0.27349732012134287,
+   "variant": "indent2",
+   "constraint_level": "strong",
+   "mean_token_change_fraction": 0.33673873150900113,
+   "parse_failed": 0
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.10222222222222223,
+    "n": 450,
+    "ci95": [
+     0.057777777777777775,
+     0.15333333333333332
+    ]
+   },
+   "fpr": {
+    "value": 0.09111111111111111,
+    "n": 450,
+    "ci95": [
+     0.04888888888888889,
+     0.14
+    ]
+   },
+   "mean_z": 0.27654237497303974,
+   "variant": "indent2",
+   "constraint_level": "strong",
+   "mean_token_change_fraction": 0.33673873150900113,
+   "parse_failed": 0
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.15333333333333332,
+    "n": 450,
+    "ci95": [
+     0.10222222222222223,
+     0.2088888888888889
+    ]
+   },
+   "fpr": {
+    "value": 0.17555555555555555,
+    "n": 450,
+    "ci95": [
+     0.12222222222222222,
+     0.23333333333333334
+    ]
+   },
+   "mean_z": 0.2608080223974977,
+   "variant": "indent2",
+   "constraint_level": "weak",
+   "mean_token_change_fraction": 0.32747017434230374,
+   "parse_failed": 0
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.15777777777777777,
+    "n": 450,
+    "ci95": [
+     0.10444444444444445,
+     0.21333333333333335
+    ]
+   },
+   "fpr": {
+    "value": 0.17555555555555555,
+    "n": 450,
+    "ci95": [
+     0.12222222222222222,
+     0.23333333333333334
+    ]
+   },
+   "mean_z": 0.26355701733433845,
+   "variant": "indent2",
+   "constraint_level": "weak",
+   "mean_token_change_fraction": 0.32747017434230374,
+   "parse_failed": 0
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.06222222222222222,
+    "n": 450,
+    "ci95": [
+     0.028888888888888888,
+     0.1
+    ]
+   },
+   "fpr": {
+    "value": 0.06222222222222222,
+    "n": 450,
+    "ci95": [
+     0.028888888888888888,
+     0.1
+    ]
+   },
+   "mean_z": 0.08256743003617768,
+   "variant": "sort_keys",
+   "constraint_level": "medium",
+   "mean_token_change_fraction": 0.33586721115644763,
+   "parse_failed": 0
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.06222222222222222,
+    "n": 450,
+    "ci95": [
+     0.028888888888888888,
+     0.1
+    ]
+   },
+   "fpr": {
+    "value": 0.06222222222222222,
+    "n": 450,
+    "ci95": [
+     0.028888888888888888,
+     0.1
+    ]
+   },
+   "mean_z": 0.08757041197548301,
+   "variant": "sort_keys",
+   "constraint_level": "medium",
+   "mean_token_change_fraction": 0.33586721115644763,
+   "parse_failed": 0
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.05555555555555555,
+    "n": 450,
+    "ci95": [
+     0.022222222222222223,
+     0.09333333333333334
+    ]
+   },
+   "fpr": {
+    "value": 0.05555555555555555,
+    "n": 450,
+    "ci95": [
+     0.022222222222222223,
+     0.09333333333333334
+    ]
+   },
+   "mean_z": 0.07703136849950706,
+   "variant": "sort_keys",
+   "constraint_level": "strong",
+   "mean_token_change_fraction": 0.33838823108332877,
+   "parse_failed": 0
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.05555555555555555,
+    "n": 450,
+    "ci95": [
+     0.022222222222222223,
+     0.09333333333333334
+    ]
+   },
+   "fpr": {
+    "value": 0.05555555555555555,
+    "n": 450,
+    "ci95": [
+     0.022222222222222223,
+     0.09333333333333334
+    ]
+   },
+   "mean_z": 0.08274793920990028,
+   "variant": "sort_keys",
+   "constraint_level": "strong",
+   "mean_token_change_fraction": 0.33838823108332877,
+   "parse_failed": 0
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.09111111111111111,
+    "n": 450,
+    "ci95": [
+     0.051111111111111114,
+     0.13555555555555557
+    ]
+   },
+   "fpr": {
+    "value": 0.06888888888888889,
+    "n": 450,
+    "ci95": [
+     0.03333333333333333,
+     0.10666666666666667
+    ]
+   },
+   "mean_z": 0.06194245033344801,
+   "variant": "sort_keys",
+   "constraint_level": "weak",
+   "mean_token_change_fraction": 0.3365423949127084,
+   "parse_failed": 0
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.09111111111111111,
+    "n": 450,
+    "ci95": [
+     0.051111111111111114,
+     0.13555555555555557
+    ]
+   },
+   "fpr": {
+    "value": 0.06888888888888889,
+    "n": 450,
+    "ci95": [
+     0.03333333333333333,
+     0.10666666666666667
+    ]
+   },
+   "mean_z": 0.07199808818954122,
+   "variant": "sort_keys",
+   "constraint_level": "weak",
+   "mean_token_change_fraction": 0.3365423949127084,
+   "parse_failed": 0
+  }
+ ],
+ "per_family": [
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.13333333333333333,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.13333333333333333,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.7967802598235635,
+   "schema_family": "account_mixed",
+   "constraint_level": "medium",
+   "accuracy": 0.6666666666666666,
+   "baseline_accuracy": 0.6666666666666666
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.13333333333333333,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.13333333333333333,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.7967802598235635,
+   "schema_family": "account_mixed",
+   "constraint_level": "medium",
+   "accuracy": 0.6666666666666666,
+   "baseline_accuracy": 0.6666666666666666
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.14444444444444443,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.14444444444444443,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.903354851587977,
+   "schema_family": "account_mixed",
+   "constraint_level": "strong",
+   "accuracy": 0.7444444444444445,
+   "baseline_accuracy": 0.7444444444444445
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.14444444444444443,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.14444444444444443,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.903354851587977,
+   "schema_family": "account_mixed",
+   "constraint_level": "strong",
+   "accuracy": 0.7444444444444445,
+   "baseline_accuracy": 0.7444444444444445
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.06666666666666667,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.06666666666666667,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.514552091173769,
+   "schema_family": "account_mixed",
+   "constraint_level": "weak",
+   "accuracy": 0.6555555555555556,
+   "baseline_accuracy": 0.6555555555555556
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.06666666666666667,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.06666666666666667,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.514552091173769,
+   "schema_family": "account_mixed",
+   "constraint_level": "weak",
+   "accuracy": 0.6555555555555556,
+   "baseline_accuracy": 0.6555555555555556
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": -0.3161448840190686,
+   "schema_family": "incident_multi",
+   "constraint_level": "medium",
+   "accuracy": 0.7666666666666667,
+   "baseline_accuracy": 0.6777777777777778
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": -0.3028794408649583,
+   "schema_family": "incident_multi",
+   "constraint_level": "medium",
+   "accuracy": 0.7333333333333333,
+   "baseline_accuracy": 0.6777777777777778
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": -0.28360052512104417,
+   "schema_family": "incident_multi",
+   "constraint_level": "strong",
+   "accuracy": 0.7888888888888889,
+   "baseline_accuracy": 0.7
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": -0.2601674854747069,
+   "schema_family": "incident_multi",
+   "constraint_level": "strong",
+   "accuracy": 0.8111111111111111,
+   "baseline_accuracy": 0.7
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": -0.36811509971020157,
+   "schema_family": "incident_multi",
+   "constraint_level": "weak",
+   "accuracy": 0.7555555555555555,
+   "baseline_accuracy": 0.7222222222222222
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": -0.3118958313747965,
+   "schema_family": "incident_multi",
+   "constraint_level": "weak",
+   "accuracy": 0.7111111111111111,
+   "baseline_accuracy": 0.7222222222222222
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": -0.8902896628944618,
+   "schema_family": "order_flat",
+   "constraint_level": "medium",
+   "accuracy": 0.6888888888888889,
+   "baseline_accuracy": 0.6888888888888889
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": -0.8902896628944618,
+   "schema_family": "order_flat",
+   "constraint_level": "medium",
+   "accuracy": 0.6888888888888889,
+   "baseline_accuracy": 0.6888888888888889
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": -0.7607546009164371,
+   "schema_family": "order_flat",
+   "constraint_level": "strong",
+   "accuracy": 0.8,
+   "baseline_accuracy": 0.8888888888888888
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": -0.7607546009164371,
+   "schema_family": "order_flat",
+   "constraint_level": "strong",
+   "accuracy": 0.8,
+   "baseline_accuracy": 0.8888888888888888
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": -0.7799564105246559,
+   "schema_family": "order_flat",
+   "constraint_level": "weak",
+   "accuracy": 0.6555555555555556,
+   "baseline_accuracy": 0.6666666666666666
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": -0.7799564105246559,
+   "schema_family": "order_flat",
+   "constraint_level": "weak",
+   "accuracy": 0.6555555555555556,
+   "baseline_accuracy": 0.6666666666666666
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.022222222222222223,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.20233550901690697,
+   "schema_family": "shipment_items",
+   "constraint_level": "medium",
+   "accuracy": 0.9555555555555556,
+   "baseline_accuracy": 0.9666666666666667
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.022222222222222223,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.20233550901690697,
+   "schema_family": "shipment_items",
+   "constraint_level": "medium",
+   "accuracy": 0.9555555555555556,
+   "baseline_accuracy": 0.9666666666666667
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.15236836225219735,
+   "schema_family": "shipment_items",
+   "constraint_level": "strong",
+   "accuracy": 0.9666666666666667,
+   "baseline_accuracy": 0.9666666666666667
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.15236836225219735,
+   "schema_family": "shipment_items",
+   "constraint_level": "strong",
+   "accuracy": 0.9666666666666667,
+   "baseline_accuracy": 0.9666666666666667
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.07777777777777778,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.07777777777777778,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.22409386653777658,
+   "schema_family": "shipment_items",
+   "constraint_level": "weak",
+   "accuracy": 0.9666666666666667,
+   "baseline_accuracy": 0.9777777777777777
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.07777777777777778,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.07777777777777778,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.22088545998991785,
+   "schema_family": "shipment_items",
+   "constraint_level": "weak",
+   "accuracy": 0.9666666666666667,
+   "baseline_accuracy": 0.9777777777777777
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.03333333333333333,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.3441130748901953,
+   "schema_family": "ticket_nested",
+   "constraint_level": "medium",
+   "accuracy": 0.9222222222222223,
+   "baseline_accuracy": 0.9555555555555556
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.03333333333333333,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.0,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.3441130748901953,
+   "schema_family": "ticket_nested",
+   "constraint_level": "medium",
+   "accuracy": 0.9222222222222223,
+   "baseline_accuracy": 0.9555555555555556
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.06666666666666667,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.06666666666666667,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.388166528857999,
+   "schema_family": "ticket_nested",
+   "constraint_level": "strong",
+   "accuracy": 0.9555555555555556,
+   "baseline_accuracy": 0.9777777777777777
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.06666666666666667,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.06666666666666667,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.3927752030568009,
+   "schema_family": "ticket_nested",
+   "constraint_level": "strong",
+   "accuracy": 0.9444444444444444,
+   "baseline_accuracy": 0.9777777777777777
+  },
+  {
+   "method": "entropy_kgw",
+   "tpr": {
+    "value": 0.2111111111111111,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.17777777777777778,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.5396217623305771,
+   "schema_family": "ticket_nested",
+   "constraint_level": "weak",
+   "accuracy": 0.9222222222222223,
+   "baseline_accuracy": 0.9666666666666667
+  },
+  {
+   "method": "kgw",
+   "tpr": {
+    "value": 0.2111111111111111,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "fpr": {
+    "value": 0.17777777777777778,
+    "n": 90,
+    "ci95": [
+     null,
+     null
+    ]
+   },
+   "mean_z": 0.5396217623305771,
+   "schema_family": "ticket_nested",
+   "constraint_level": "weak",
+   "accuracy": 0.9222222222222223,
+   "baseline_accuracy": 0.9666666666666667
+  }
+ ],
+ "supporting": [
+  {
+   "method": "entropy_kgw",
+   "records": 1350,
+   "json_valid_rate": 1.0,
+   "schema_valid_rate": 1.0,
+   "truncated_rate": 0.0,
+   "mean_generated_tokens": 43.79925925925926,
+   "median_latency_ratio_vs_no_watermark": 0.9962791677568141,
+   "mean_effective_bias_fraction": 0.036443620349618476
+  },
+  {
+   "method": "kgw",
+   "records": 1350,
+   "json_valid_rate": 1.0,
+   "schema_valid_rate": 1.0,
+   "truncated_rate": 0.0,
+   "mean_generated_tokens": 43.79481481481481,
+   "median_latency_ratio_vs_no_watermark": 1.0012678432145807,
+   "mean_effective_bias_fraction": 0.6617457635484177
+  },
+  {
+   "method": "no_watermark",
+   "records": 1350,
+   "json_valid_rate": 1.0,
+   "schema_valid_rate": 1.0,
+   "truncated_rate": 0.0,
+   "mean_generated_tokens": 43.86074074074074,
+   "median_latency_ratio_vs_no_watermark": 1.0,
+   "mean_effective_bias_fraction": null
+  }
+ ],
+ "correctness_source": [
+  "external"
+ ]
+}
